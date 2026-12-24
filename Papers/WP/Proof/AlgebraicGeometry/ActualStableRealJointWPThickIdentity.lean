@@ -1,0 +1,80 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPThickAffine
+
+/-! Exact comparison of the punctured hyperbolic area with the affine trinion reading. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+namespace WP.AlgebraicGeometry.MarkedCurves.ComplexEtale.Forget
+
+open WP.Geometry.Prestable WP.Geometry.Cohomology Pieces StableMarkedFamilyOver
+open Clutch.Contract Filter
+open scoped _root_.Topology ContDiff
+local notation "k" => Spec (CommRingCat.of ℂ)
+
+variable {g n d e : ℕ} {ι κ : Type} {Y : ι → Family g n} {Z : κ → Family g (n + 1)}
+
+
+
+namespace Tail
+
+
+open SepTree.Cutting
+open WP.Geometry.SectionConormal WP.Geometry.SectionConormal.Comparison
+local notation "P" => Scheme.Modules.pullback
+
+
+variable (C : StableMarkedCurveFamily k 0 3) (A : Family 0 (n + 1))
+    [IsAffine A.base] [IsReduced A.base] (x : Point A.base)
+
+open WP.Geometry.SectionConormal.BaseChange WP.Geometry.IntrinsicConormalMatching.Coherence
+open WP.Geometry.ModuleHomSheaf.Pullback
+open Fibre.MarkDisk StableReal.Joint StableReal.Joint.Surface
+open Deligne Deligne.Sections Deligne.Retained Deligne.Retained.Valuation
+
+variable (X : StableMarkedCurveFamily k g (n + 1)) (Z : AtMark X)
+    (u : X.prestable.curve ⟶ C.prestable.curve)
+    (h : X.prestable.marks 0 ≫ u = 𝟙 k ≫ C.prestable.marks 0)
+    (a : Retained.Chart C 0) (b : Retained.Chart X 0)
+    (s : unit k ≅ markedCotangent C 0) (r : unit k ≅ markedCotangent X 0)
+
+local notation "σ" => C.prestable.marks 0
+local notation "τ" => X.prestable.marks 0
+local notation "e₀" => Iso.hom (Scheme.ΓSpecIso (CommRingCat.of ℂ))
+
+open scoped Manifold
+open Sphere Filter Metric
+local notation "h₃" => (of_decide_eq_true rfl : 2 < 2 * 0 + 3)
+variable [Smooth C.prestable.projection]
+
+local notation "ε" => actualMarkedOpenEvaluation
+local notation "F" => Derivative.image (σ) (τ) s u (𝟙 k) h
+
+variable (φ : ℂ → ℂ) (hd : DifferentiableAt ℂ φ 0)
+    (hφ : ∀ᶠ w in 𝓝 0, ∃ h : ⊤ ≤ (loc h₃ C false w).point ⁻¹ᵁ a.U.val,
+      φ w = ε (loc h₃ C false w).point a.U.val h a.t)
+    (t : ℂ → ℂ) (ht : DifferentiableAt ℂ t 0) (ht₀ : t 0 = 0)
+    (ht' : ∀ᶠ z in 𝓝 0, Z.D.point z ≫ u = (loc h₃ C false (t z)).point)
+
+
+variable (hr : 2 < 2 * g + n) (U : UniformizesCurves hr)
+    [Smooth X.prestable.projection]
+
+
+include ht ht₀ ht' hd hφ in
+theorem scalar_area :
+    Complex.normSq (deriv φ 0 * (a.psiUnit s : ℂ)) * Complex.normSq (deriv t 0) =
+      Complex.normSq (e₀ (unitCoefficient ((F) ≫ r.inv))) * cotangentWeight hr U r *
+        (2 * Real.exp (Z.logArea hr U)) := by
+  obtain ⟨b,hb⟩ := affine_scalar C X Z u h a s r φ hd hφ t ht ht₀ ht'
+  rw [any_weight hr U U r Z b,AtMark.weight]
+  have he : deriv φ 0 * (a.psiUnit s : ℂ) * deriv t 0 = _ := (mul_right_comm _ _ _).trans hb
+  rw [← Complex.normSq_mul,he,Complex.normSq_mul,← mul_div_assoc,
+    div_mul_cancel₀ _ (by positivity)]
+
+end Tail
+end WP.AlgebraicGeometry.MarkedCurves.ComplexEtale.Forget

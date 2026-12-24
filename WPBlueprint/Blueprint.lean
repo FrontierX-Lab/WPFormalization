@@ -1,76 +1,79 @@
 import VersoBlueprint.Commands.Graph
 import VersoBlueprint.Commands.Summary
-import WPBlueprint.Chapters.External
-import WPBlueprint.Chapters.Auxiliary
-import WPBlueprint.Chapters.C01
-import WPBlueprint.Chapters.C02
-import WPBlueprint.Chapters.C03
-import WPBlueprint.Chapters.C04
-import WPBlueprint.Chapters.C05
-import WPBlueprint.Chapters.C06
-import WPBlueprint.Chapters.C07
-import WPBlueprint.Chapters.C08
-import WPBlueprint.Chapters.C09
-import WPBlueprint.Chapters.C10
-import WPBlueprint.Chapters.C11
-import WPBlueprint.Chapters.C12
-import WPBlueprint.Chapters.C13
-import WPBlueprint.Chapters.C14
-import WPBlueprint.Chapters.C15
-import WPBlueprint.Chapters.C16
-import WPBlueprint.Chapters.C17
-import WPBlueprint.Chapters.C18
-import WPBlueprint.Chapters.C19
-import WPBlueprint.Chapters.C20
-import WPBlueprint.Chapters.C21
-import WPBlueprint.Chapters.C22
-import WPBlueprint.Chapters.ProofMap
-import WPBlueprint.Chapters.References
+import V3.Blueprint.External
+import WPBlueprint.Chapters.V5
+import WPBlueprint.Chapters.V5External
+import V3.Blueprint.Auxiliary
+import V3.Blueprint.C01
+import V3.Blueprint.C02
+import V3.Blueprint.C03
+import V3.Blueprint.C04
+import V3.Blueprint.C05
+import V3.Blueprint.C06
+import V3.Blueprint.C07
+import V3.Blueprint.C08
+import V3.Blueprint.C09
+import V3.Blueprint.C10
+import V3.Blueprint.C11
+import V3.Blueprint.C12
+import V3.Blueprint.C13
+import V3.Blueprint.C14
+import V3.Blueprint.C15
+import V3.Blueprint.C16
+import V3.Blueprint.C17
+import V3.Blueprint.C18
+import V3.Blueprint.C19
+import V3.Blueprint.C20
+import V3.Blueprint.C21
+import V3.Blueprint.C22
+import V3.Blueprint.ProofMap
+import V3.Blueprint.References
 
 open Verso.Genre Verso.Genre.Manual Informal
 
-#doc (Manual) "Weil–Petersson volumes: v3 mathematical blueprint" =>
+#doc (Manual) "Weil–Petersson volumes, v5 formalization" =>
 
-This document preserves the paper statements and proof exposition, with separate mathematical
-dependency edges and external inputs. As of the R35 audit, stage one is complete as a conditional
-formalization: all 57 numbered results and all 92 registered paper contributions are covered,
-with 7 VERIFIED and 85 CONDITIONAL paper contributions.
-No registered paper contribution remains open.
+The author-revised v5 passed conditional stage-one acceptance at G1.
+The stage-two proofs supply M.1 Step 4 on the original cuts. The v5 chapters link
+the paper statements to Lean declarations. The stage-two report records the individual
+proof checks, and the G2 audit records the result for the entire delivery.
 
-Stage two remains unfinished. The project retains 77 groups of classical inputs (50 explicit
-interfaces and 27 external-sorry groups), with 38 external sorry roots. Concrete DM/WP and other
-classical instances, and a machine proof that all interfaces can be satisfied together, remain
-unconstructed. The paper has therefore not yet received an unconditional formal verification.
+The following v3 chapters preserve their original source references. The historical R35 audit
+covered 57 numbered results and 92 paper contributions conditionally. Its stage-two record at
+commit eda0db2 includes two direct external proof admissions and open actual-object and
+common-realization obligations.
 
 Informal proofs are not checked Lean proofs. Original paper numbering appears in the source chips;
 Verso numbering is independent.
 
-{include 0 WPBlueprint.Chapters.External}
-{include 0 WPBlueprint.Chapters.Auxiliary}
-{include 0 WPBlueprint.Chapters.C01}
-{include 0 WPBlueprint.Chapters.C02}
-{include 0 WPBlueprint.Chapters.C03}
-{include 0 WPBlueprint.Chapters.C04}
-{include 0 WPBlueprint.Chapters.C05}
-{include 0 WPBlueprint.Chapters.C06}
-{include 0 WPBlueprint.Chapters.C07}
-{include 0 WPBlueprint.Chapters.C08}
-{include 0 WPBlueprint.Chapters.C09}
-{include 0 WPBlueprint.Chapters.C10}
-{include 0 WPBlueprint.Chapters.C11}
-{include 0 WPBlueprint.Chapters.C12}
-{include 0 WPBlueprint.Chapters.C13}
-{include 0 WPBlueprint.Chapters.C14}
-{include 0 WPBlueprint.Chapters.C15}
-{include 0 WPBlueprint.Chapters.C16}
-{include 0 WPBlueprint.Chapters.C17}
-{include 0 WPBlueprint.Chapters.C18}
-{include 0 WPBlueprint.Chapters.C19}
-{include 0 WPBlueprint.Chapters.C20}
-{include 0 WPBlueprint.Chapters.C21}
-{include 0 WPBlueprint.Chapters.C22}
-{include 0 WPBlueprint.Chapters.ProofMap}
-{include 0 WPBlueprint.Chapters.References}
+{include 0 V3.Blueprint.External}
+{include 0 WPBlueprint.Chapters.V5}
+{include 0 WPBlueprint.Chapters.V5External}
+{include 0 V3.Blueprint.Auxiliary}
+{include 0 V3.Blueprint.C01}
+{include 0 V3.Blueprint.C02}
+{include 0 V3.Blueprint.C03}
+{include 0 V3.Blueprint.C04}
+{include 0 V3.Blueprint.C05}
+{include 0 V3.Blueprint.C06}
+{include 0 V3.Blueprint.C07}
+{include 0 V3.Blueprint.C08}
+{include 0 V3.Blueprint.C09}
+{include 0 V3.Blueprint.C10}
+{include 0 V3.Blueprint.C11}
+{include 0 V3.Blueprint.C12}
+{include 0 V3.Blueprint.C13}
+{include 0 V3.Blueprint.C14}
+{include 0 V3.Blueprint.C15}
+{include 0 V3.Blueprint.C16}
+{include 0 V3.Blueprint.C17}
+{include 0 V3.Blueprint.C18}
+{include 0 V3.Blueprint.C19}
+{include 0 V3.Blueprint.C20}
+{include 0 V3.Blueprint.C21}
+{include 0 V3.Blueprint.C22}
+{include 0 V3.Blueprint.ProofMap}
+{include 0 V3.Blueprint.References}
 
 {blueprint_graph}
 {blueprint_summary}

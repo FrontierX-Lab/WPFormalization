@@ -1,0 +1,3 @@
+import Papers.WP.Proof.Spectral.Funnel.SchulzeReflection.Mirrors
+
+/-! Compatibility module. See MIGRATION.md for the canonical source path. -/

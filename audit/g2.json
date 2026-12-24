@@ -1,0 +1,23 @@
+{
+  "registry_valid": true,
+  "errors": [],
+  "warnings": [],
+  "counts": {
+    "targets": 1016,
+    "edges": 3753,
+    "declarations": 1830,
+    "external_inputs": 101,
+    "obligations": 138
+  },
+  "gate": "G2",
+  "gate_passed": true,
+  "gate_failures": [],
+  "gate_notes": [
+    "G2: native Verso graph validated for 1016 targets and 101 external inputs"
+  ],
+  "stage2_queues": {
+    "reverify_queue": [],
+    "ready_queue": [],
+    "unknown_dependency_obligations": []
+  }
+}

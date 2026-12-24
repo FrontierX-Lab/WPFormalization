@@ -1,0 +1,956 @@
+{
+  "repository": "https://github.com/rkirov/jordan_pick.git",
+  "commit": "b4f4970adf4d8b68b28be13f281a6419319123ff",
+  "license": "Apache-2.0",
+  "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "lean_version": "v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "entry_module": "Vendor.Uniformization.Surface.Dichotomy",
+  "external_imports": [
+    "Mathlib",
+    "Mathlib.Algebra.Order.Star.Real",
+    "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+    "Mathlib.Analysis.Analytic.Basic",
+    "Mathlib.Analysis.Analytic.Constructions",
+    "Mathlib.Analysis.Analytic.IsolatedZeros",
+    "Mathlib.Analysis.Analytic.Order",
+    "Mathlib.Analysis.CStarAlgebra.Classes",
+    "Mathlib.Analysis.Calculus.DSlope",
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+    "Mathlib.Analysis.Calculus.SmoothSeries",
+    "Mathlib.Analysis.Complex.CauchyIntegral",
+    "Mathlib.Analysis.Complex.Convex",
+    "Mathlib.Analysis.Complex.CoveringMap",
+    "Mathlib.Analysis.Complex.HasPrimitives",
+    "Mathlib.Analysis.Complex.LocallyUniformLimit",
+    "Mathlib.Analysis.Complex.MeanValue",
+    "Mathlib.Analysis.Complex.OpenMapping",
+    "Mathlib.Analysis.Complex.RemovableSingularity",
+    "Mathlib.Analysis.Complex.Schwarz",
+    "Mathlib.Analysis.Complex.TaylorSeries",
+    "Mathlib.Analysis.Complex.UnitDisc.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Harmonic.Basic",
+    "Mathlib.Analysis.Normed.Module.Connected",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+    "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+    "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+    "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+    "Mathlib.Geometry.Manifold.Diffeomorph",
+    "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+    "Mathlib.MeasureTheory.Function.Jacobian",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+    "Mathlib.MeasureTheory.Integral.Prod",
+    "Mathlib.RingTheory.Henselian",
+    "Mathlib.RingTheory.PicardGroup",
+    "Mathlib.RingTheory.RootsOfUnity.Complex",
+    "Mathlib.RingTheory.SimpleRing.Principal",
+    "Mathlib.Topology.Covering.Basic",
+    "Mathlib.Topology.Homotopy.Lifting",
+    "Mathlib.Topology.Homotopy.Path",
+    "Mathlib.Topology.Metrizable.Urysohn",
+    "Mathlib.Topology.Order.OrderClosed",
+    "Mathlib.Topology.Order.ProjIcc",
+    "Mathlib.Topology.TietzeExtension",
+    "Mathlib.Topology.UniformSpace.Ascoli"
+  ],
+  "sources": [
+    {
+      "path": "Rado/Complex/SubMean.lean",
+      "sha256": "5b4e063593da5bc2abe02587f5a9b098312672780460d97994c2e1e3fb22ab56",
+      "local": "Vendor/Uniformization/Rado/Complex/SubMean.lean",
+      "local_sha256": "5b4e063593da5bc2abe02587f5a9b098312672780460d97994c2e1e3fb22ab56",
+      "imports": [
+        "Mathlib"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Rado/Complex/Poisson.lean",
+      "sha256": "e07726944131d3f3ca14823d3cc0e147a3be5c5ae231eba836c199bfa6be1d74",
+      "local": "Vendor/Uniformization/Rado/Complex/Poisson.lean",
+      "local_sha256": "80d7fcdfee0677f978528b558414055771bdcb99e3ae3e7456b4aa6aa81422c0",
+      "imports": [
+        "Vendor.Uniformization.Rado.Complex.SubMean"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Complex/Dirichlet.lean",
+      "sha256": "27bdba08979181bd9d5795c96374eae5fa17012b53161717a2acea6bd800066c",
+      "local": "Vendor/Uniformization/Rado/Complex/Dirichlet.lean",
+      "local_sha256": "d5992ac10d756ff94fe51095368ff1f752db241b5b2e7ecc748e819827f19447",
+      "imports": [
+        "Vendor.Uniformization.Rado.Complex.Poisson"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Topology/SecondCountable.lean",
+      "sha256": "0b0acb97639ddfbe30ca84bfc690c745bb9e7bc6f36e3950ce96fc5c698daa6e",
+      "local": "Vendor/Uniformization/Rado/Topology/SecondCountable.lean",
+      "local_sha256": "0b0acb97639ddfbe30ca84bfc690c745bb9e7bc6f36e3950ce96fc5c698daa6e",
+      "imports": [
+        "Mathlib"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Rado/Surface/Charts.lean",
+      "sha256": "b0bee808980b57319b6c613c3b86906f896b0482343da85fd5d447872bc9d3ce",
+      "local": "Vendor/Uniformization/Rado/Surface/Charts.lean",
+      "local_sha256": "47fc9637889e25d807ab286903d3cc30daa5f1f03640cf973a1cd2fe32302744",
+      "imports": [
+        "Vendor.Uniformization.Rado.Topology.SecondCountable"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Surface/Harmonic.lean",
+      "sha256": "7280ca80ae6c96a1f5b2d363d49ac79a8e2614533385ae2cce6209f3043a7a10",
+      "local": "Vendor/Uniformization/Rado/Surface/Harmonic.lean",
+      "local_sha256": "07c4c3bee4a683ce0a32fdd2f85921f9f4e382ce7c9c79fb10d8b22d52681852",
+      "imports": [
+        "Vendor.Uniformization.Rado.Complex.Dirichlet",
+        "Vendor.Uniformization.Rado.Surface.Charts"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Surface/Perron.lean",
+      "sha256": "738752a9997a7e0e77bcfa54b37a78b287c641b1401aecd82d6087d082a14708",
+      "local": "Vendor/Uniformization/Rado/Surface/Perron.lean",
+      "local_sha256": "9477e9ba27e54d13e6392f66b2aabb5415c03c6f305dbbe9a6a094ed217b474d",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Harmonic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Complex/PlanarConnected.lean",
+      "sha256": "9485c17513daa5cc746e1a8dc0ea932a132f770dffca783d5db7bade604caf67",
+      "local": "Vendor/Uniformization/Rado/Complex/PlanarConnected.lean",
+      "local_sha256": "9485c17513daa5cc746e1a8dc0ea932a132f770dffca783d5db7bade604caf67",
+      "imports": [
+        "Mathlib"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Rado/Surface/Barriers.lean",
+      "sha256": "8589e29dbdcb89bb10199d3e4c24749b81154f4d78e7fe28da9125f3ef524e2d",
+      "local": "Vendor/Uniformization/Rado/Surface/Barriers.lean",
+      "local_sha256": "6d0f1566d298f11a97d4eac5a558a65336c4b76308fa00637a251bf160e08c44",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Perron",
+        "Vendor.Uniformization.Rado.Complex.PlanarConnected"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Regularity.lean",
+      "sha256": "c58753e12ba554b0c761a26ada4584bf00b35122340600072d0346d636f957e3",
+      "local": "Vendor/Uniformization/Surface/Regularity.lean",
+      "local_sha256": "2af5a4c2f818a83072a95ee6d2a8e3170155f221c064106419ddc1fc8fb6f137",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Barriers"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Piece/Data.lean",
+      "sha256": "23a774bf513e79c73537b14993c34a7535936196991dbd582934869c79155ed4",
+      "local": "Vendor/Uniformization/Surface/Piece/Data.lean",
+      "local_sha256": "cae43bc6ee34e91c37d23ddab2781e9ac68e50bcd7c26acbea5af256c347ec59",
+      "imports": [
+        "Vendor.Uniformization.Surface.Regularity"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Piece/Cover.lean",
+      "sha256": "014a2592ccb78b101f007832e5ff506569b336e70e690c64e73a51a2915d961b",
+      "local": "Vendor/Uniformization/Surface/Piece/Cover.lean",
+      "local_sha256": "0a8ae6d9aeb89c2943316a1e256659007e27f0097ac041594c2aff6083bb2431",
+      "imports": [
+        "Vendor.Uniformization.Surface.Piece.Data"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/HoleFill.lean",
+      "sha256": "e2490ce7dbb2c62a260833bfd0e9c63bf811af5783404ce00b39012f60cbfd44",
+      "local": "Vendor/Uniformization/Surface/Fill/HoleFill.lean",
+      "local_sha256": "79763365e1965fbcf9d28e7d9c022b4ef4c39944af042734b2b279c52e66bcb4",
+      "imports": [
+        "Vendor.Uniformization.Surface.Regularity"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Piece/Round.lean",
+      "sha256": "8338c4690cb95bff66cc5319a54c0c11a74fec82b3f45d09b3ec689076fac585",
+      "local": "Vendor/Uniformization/Surface/Piece/Round.lean",
+      "local_sha256": "a8cec2279da632c461a6549ae2f47a2014dc6583202d3d27bbc8fd8969cae903",
+      "imports": [
+        "Vendor.Uniformization.Surface.Piece.Cover",
+        "Vendor.Uniformization.Surface.Fill.HoleFill"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Level.lean",
+      "sha256": "4dfef1b8fb387e824354f13ac54b8d224a26f075e8d4f8dd0c83dd4932f7cffe",
+      "local": "Vendor/Uniformization/Surface/Level.lean",
+      "local_sha256": "4203239fcbefc65db997fd940e1f85dd2e67239fb0341127f36d296fc6fe2b6d",
+      "imports": [
+        "Vendor.Uniformization.Surface.Regularity",
+        "Vendor.Uniformization.Surface.Piece.Round",
+        "Vendor.Uniformization.Surface.Fill.HoleFill",
+        "Mathlib.Analysis.InnerProductSpace.Harmonic.Basic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Piece/Generic.lean",
+      "sha256": "8275618dbe963795d7fa8dda46e5c7d9fc03201d0670e86ed0ddbeab01f7f1e3",
+      "local": "Vendor/Uniformization/Surface/Piece/Generic.lean",
+      "local_sha256": "8275618dbe963795d7fa8dda46e5c7d9fc03201d0670e86ed0ddbeab01f7f1e3",
+      "imports": [
+        "Mathlib"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Rado/Surface/Germs.lean",
+      "sha256": "71efceea0d9493056525fd6dab390fe02166e8828c7e90624de61105632b98d4",
+      "local": "Vendor/Uniformization/Rado/Surface/Germs.lean",
+      "local_sha256": "e34749001c39fb5f657c52d067e06f9c37388dd342552b044fd1d6844d9f19c4",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Harmonic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Topology/PoincareVolterra.lean",
+      "sha256": "e644990a6386d6461d08f6f672d473b2c86a819e04569a3f786cf5313bee4233",
+      "local": "Vendor/Uniformization/Rado/Topology/PoincareVolterra.lean",
+      "local_sha256": "f7d2e2e737424140c0bfb987a07d6b54ce5ef99cb1262ccfe855406f81e7aad7",
+      "imports": [
+        "Vendor.Uniformization.Rado.Topology.SecondCountable"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Rado/Surface/Assembly.lean",
+      "sha256": "4fc1f585017fc1c283b1080069ec9d12abe83b794fc8c878fa2f3a1eff50b0c4",
+      "local": "Vendor/Uniformization/Rado/Surface/Assembly.lean",
+      "local_sha256": "a4ae264b05a18d4a3c06d030b5ea41750c784e9e4fb3b627c4c6a0202036bf59",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Barriers",
+        "Vendor.Uniformization.Rado.Surface.Germs",
+        "Vendor.Uniformization.Rado.Topology.PoincareVolterra"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/LevelRegular.lean",
+      "sha256": "34f52a687c29ddad63e3f2195aef7e1b9bea3707decf4a1c49c3158d1016c54a",
+      "local": "Vendor/Uniformization/Surface/LevelRegular.lean",
+      "local_sha256": "bdd707ffdb46274bdcf92f156266a87c66619400e4a2a6d40cb3a3f2a2d33a49",
+      "imports": [
+        "Vendor.Uniformization.Surface.Level",
+        "Vendor.Uniformization.Surface.Piece.Generic",
+        "Vendor.Uniformization.Rado.Surface.Germs",
+        "Vendor.Uniformization.Rado.Surface.Assembly"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/LevelChart.lean",
+      "sha256": "e3ecf8165bef9219fd4cf015b4541db2f39a8fcccf4dcf2ee94d5aa93a8c173e",
+      "local": "Vendor/Uniformization/Surface/LevelChart.lean",
+      "local_sha256": "cb853b021bf6407ec846bccefe0355f2ceb92318783a3f9eb6d314424110c615",
+      "imports": [
+        "Vendor.Uniformization.Surface.LevelRegular",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Collar.lean",
+      "sha256": "38b59069f607d05ea5fad8887ba56e7c7dd07546042101c3444ce999b1d4b3fd",
+      "local": "Vendor/Uniformization/Surface/Fill/Collar.lean",
+      "local_sha256": "76348901d0757e5ad9608f2d68ba3779a3a4f71e79ddcfd82452e3ffed34aae6",
+      "imports": [
+        "Vendor.Uniformization.Surface.LevelChart"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Retraction.lean",
+      "sha256": "4a1af724c87efb3832eb038fffc45bd1d47c9d3f7348d336aecf072da93795c8",
+      "local": "Vendor/Uniformization/Surface/Fill/Retraction.lean",
+      "local_sha256": "4a1af724c87efb3832eb038fffc45bd1d47c9d3f7348d336aecf072da93795c8",
+      "imports": [
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected",
+        "Mathlib.Topology.Homotopy.Path"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Push.lean",
+      "sha256": "0d422bbeef2052d4dd673025aaae80022045e0b12d41c23ac7115f1fb77a7350",
+      "local": "Vendor/Uniformization/Surface/Fill/Push.lean",
+      "local_sha256": "049acfc8a23c9dc55b441cc956ed69b8f4755696b05daf702d5d6becbc4c30d1",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Collar",
+        "Vendor.Uniformization.Surface.Fill.Retraction"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/BoundaryCircle.lean",
+      "sha256": "98888356f9634eddd21af42f4c9f18ee0b9bab2c1421f009b5d00e40276f265d",
+      "local": "Vendor/Uniformization/Surface/Fill/BoundaryCircle.lean",
+      "local_sha256": "0c4da891a17ae0aa9c747cea6f42df4acab2cc82830f900b49631b378d8cc732",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Push",
+        "Vendor.Uniformization.Surface.Fill.Collar"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/CircleChain.lean",
+      "sha256": "36da74ed99767fe5bfec6e48e306c907d7f3575bb067d6d70760b22c080c18b0",
+      "local": "Vendor/Uniformization/Surface/Fill/CircleChain.lean",
+      "local_sha256": "79d356438bdbe3d7f9b17f0f25f428eb01b15f9a42fd79f1f9a0ebe9f74540a0",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.BoundaryCircle"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/EndParity.lean",
+      "sha256": "b8d4b3d83cb2f3d6247b55165dccf4882ccb532b212ce3655b671204b10a3c00",
+      "local": "Vendor/Uniformization/Surface/Fill/EndParity.lean",
+      "local_sha256": "f145d58e3ad88ce0416932a92fdf4bad01d944678d4b3f0179db5f36b79c31b1",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.CircleChain",
+        "Vendor.Uniformization.Surface.Fill.HoleFill"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/CrossPhase.lean",
+      "sha256": "f8bd2bda544f37bd9b3906201c8ef957b07def9253cbca774882834726de8ba7",
+      "local": "Vendor/Uniformization/Surface/Fill/CrossPhase.lean",
+      "local_sha256": "ba2eeb02a4373a777c7f7d9a8dcd47c9209a20294053d078fbeaa70a1ef5024a",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.EndParity",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/EndConnected.lean",
+      "sha256": "e12551dd3d0cc3f7813f60fe0f6ddeb4b899481ee1f4bd00a6335fabaf49a980",
+      "local": "Vendor/Uniformization/Surface/Fill/EndConnected.lean",
+      "local_sha256": "d77d2ac1370e36453a43b34dd29c742d2666e13d36185b7a4f02981be4b9dfec",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.EndParity",
+        "Mathlib.Analysis.Complex.Convex"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Parity.lean",
+      "sha256": "1ee3e081e2b7f8675dc6f82345115677cfbc77511054f1ac950b4adbeeca5fa2",
+      "local": "Vendor/Uniformization/Surface/Fill/Parity.lean",
+      "local_sha256": "1ee3e081e2b7f8675dc6f82345115677cfbc77511054f1ac950b4adbeeca5fa2",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+        "Mathlib.Topology.Homotopy.Lifting",
+        "Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Uniformization/Surface/Fill/EndConnectedFinal.lean",
+      "sha256": "3b4cef3c18e04b28c6cdca5d39e38a1f369c65c939c29c9e68f35fd0fd0dea9c",
+      "local": "Vendor/Uniformization/Surface/Fill/EndConnectedFinal.lean",
+      "local_sha256": "688a5f5ecced51dd7d2ab0954e49712130708e5982b9dced7cbf918205705684",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.CrossPhase",
+        "Vendor.Uniformization.Surface.Fill.EndConnected",
+        "Vendor.Uniformization.Surface.Fill.Parity",
+        "Vendor.Uniformization.Surface.Fill.BoundaryCircle"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Ends.lean",
+      "sha256": "fb973b2593d6335330499d50a5b8883dbdbff6d1d9779879e3286ea9c3f25b0a",
+      "local": "Vendor/Uniformization/Surface/Fill/Ends.lean",
+      "local_sha256": "4582647bf6831ac4573357795d3f98fc4361bea9ad701cd66d6acfdd4e8a738d",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.EndConnectedFinal",
+        "Vendor.Uniformization.Rado.Surface.Assembly"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/PolyRay.lean",
+      "sha256": "2148a0a57710e0a33d2a973ea4e5db71492909fbda2b6c07de65dcf6637e0dd4",
+      "local": "Vendor/Uniformization/Surface/Fill/PolyRay.lean",
+      "local_sha256": "59f2f7a6c11b02948f98c6d184fa9594bbda24b1032f95327723fefe06f3f6dc",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Ends"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/ProperRay.lean",
+      "sha256": "c60bbd6bcbc70b9995af42890233ac34120218f0b220050fa7c97b438b0b5a8f",
+      "local": "Vendor/Uniformization/Surface/Fill/ProperRay.lean",
+      "local_sha256": "7ad3f78905958c5ee96488b9d6f8ca577736c2cc1b84d83722de15fc16594e71",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.PolyRay"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/CircleParam.lean",
+      "sha256": "e8a2c0c5adaad2fda2096f1de32f4ba2807f5335e448eb06de122d59d485a1a5",
+      "local": "Vendor/Uniformization/Surface/Fill/CircleParam.lean",
+      "local_sha256": "88bd1ad9c4b9b090face8f5ab116d9e47a40b6fe9bddef8b29cd707ec1101969",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.CircleChain",
+        "Vendor.Uniformization.Rado.Surface.Germs"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization.",
+        "Use AddSubgroup.dense_or_cyclic from the pinned Mathlib."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/BoundaryEntry.lean",
+      "sha256": "4039247529e89c8d1d228aaa8e50801de5953d93f997fff16e8c6e56bab39006",
+      "local": "Vendor/Uniformization/Surface/Fill/BoundaryEntry.lean",
+      "local_sha256": "7c6c65db7c58ce80d02a716ff753e843fa84c076f32d3cd1e10f8f44b97907c6",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Collar"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/Collapse.lean",
+      "sha256": "6e1b4247b2e934fc55d0ea947c04c4b0aea54235857d648476ee3f58a99ee145",
+      "local": "Vendor/Uniformization/Surface/Fill/Collapse.lean",
+      "local_sha256": "bd0318b6f7f6a29368e974c322be61ca129da77dcf47213132b4051d887af891",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Ends",
+        "Vendor.Uniformization.Surface.Fill.CircleParam",
+        "Vendor.Uniformization.Surface.Fill.BoundaryEntry"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/AnchoredRay.lean",
+      "sha256": "c5d245c45c2945a44d3611226ac7c01aedcea0777b6f2728b55e09541b4f0a4c",
+      "local": "Vendor/Uniformization/Surface/Fill/AnchoredRay.lean",
+      "local_sha256": "01fa1601c6829ba235ffa7de3f05bbaf7cae0630a0fbced220f87e17a8f63240",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.ProperRay",
+        "Vendor.Uniformization.Surface.Fill.Collapse"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/PolarSide.lean",
+      "sha256": "14779e9c42da7cc48ca452f24b8c2e53cc46a0bb386e212a311960a96766b6bb",
+      "local": "Vendor/Uniformization/Surface/Fill/PolarSide.lean",
+      "local_sha256": "fb02f920d25d092c81fac0afeb349a3cccdce82df271555f2cbca66cebaef9f3",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Charts",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Arg",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Topology.Order.ProjIcc"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/TubeChain.lean",
+      "sha256": "8e2791a9f4d401857593a3ed51dc209fb392f088a17613d448da4b6c84d6a6bf",
+      "local": "Vendor/Uniformization/Surface/Fill/TubeChain.lean",
+      "local_sha256": "e8926882fd5dc55f43a60d4a7a6b4bae01c2125e96a85e6eab30b5c806716661",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.AnchoredRay",
+        "Vendor.Uniformization.Surface.Fill.PolarSide"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/TubeBuild.lean",
+      "sha256": "249b47e50a43a250dc183aa3c090ce1990bb7d0c90988d3e7042fd124be5293a",
+      "local": "Vendor/Uniformization/Surface/Fill/TubeBuild.lean",
+      "local_sha256": "2972cad9a235cb5cdb3e430668a30737032a2015905360fca0b459df4418232d",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.TubeChain"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/RayCollar.lean",
+      "sha256": "41ec9407b11ceb037d7721129933a8ea23b8967b39b8844fd4250de44354bb0d",
+      "local": "Vendor/Uniformization/Surface/Fill/RayCollar.lean",
+      "local_sha256": "bc32555e65cc189e0ea643647ffd73085a84a3bb71ccf88097ebf1c24dc083e5",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.Ends",
+        "Vendor.Uniformization.Surface.Fill.CircleParam",
+        "Mathlib.Topology.TietzeExtension",
+        "Mathlib.Topology.Metrizable.Urysohn"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/RayBuild.lean",
+      "sha256": "1118f381ef52571a0a7b3a43949d02aab38603c0e70d58a0fbc65e1f3d6a58a9",
+      "local": "Vendor/Uniformization/Surface/Fill/RayBuild.lean",
+      "local_sha256": "c2d3cb329a829821e7573e3f686c60b7369acb8e0ce7d06fa40a92f3f7550635",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.RayCollar"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/TubeSets.lean",
+      "sha256": "3109190bb1c3a5da6c76ac779568517749a0831d2058e93f7d393bd4a77c04cd",
+      "local": "Vendor/Uniformization/Surface/Fill/TubeSets.lean",
+      "local_sha256": "863b39ad9322290f6b473ecfb8c544763c2692f91f5325366e6982554b589bd5",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.RayBuild"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/TubeCorner.lean",
+      "sha256": "96c91a04706cbdcd70379c4291a3662b7e11677657db6a1ba34e40f4c4d24303",
+      "local": "Vendor/Uniformization/Surface/Fill/TubeCorner.lean",
+      "local_sha256": "0173f7180d62ecbeb6bed89d82fcb539ba77c3ae614681941a0beed987ccca8d",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.BoundaryEntry"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill/EndCollapse.lean",
+      "sha256": "ad4aa3f4d3c47636a77a76be4f2fc49a8681e3a4adbed1b3b5dc59e13cc56829",
+      "local": "Vendor/Uniformization/Surface/Fill/EndCollapse.lean",
+      "local_sha256": "28cf6023ddf405f6076c85ec528eeab4ad216e2d5f7053d1593b27881cf6b3e2",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.TubeBuild",
+        "Vendor.Uniformization.Surface.Fill.TubeSets",
+        "Vendor.Uniformization.Surface.Fill.TubeCorner",
+        "Vendor.Uniformization.Surface.Fill.Collapse"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Fill.lean",
+      "sha256": "a71dd32c71047aa921e7d2526d3a46673460b1f5aae43760511a73425f633cd5",
+      "local": "Vendor/Uniformization/Surface/Fill.lean",
+      "local_sha256": "1e40637653d5f857f9c1df84586780cf5c9025587f8b963364337caefd92ff73",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill.EndCollapse"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/RemovableHarmonic.lean",
+      "sha256": "7a615fc3368757a5d500cf96b587b961af474d76efafdd5771bcda02b98d6e46",
+      "local": "Vendor/Uniformization/Complex/RemovableHarmonic.lean",
+      "local_sha256": "fe25ffca72fdb03c198f5cfcb2281d92592ab0578622cbc7a54581ee5ddf5888",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Germs"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Green.lean",
+      "sha256": "9dbd8de5eb097e41f1e4fb6bc61d90b345f1b23f413d16588fed466a46f090e9",
+      "local": "Vendor/Uniformization/Surface/Green.lean",
+      "local_sha256": "35b09504f4f2e725b813fc628e909ee0db921db185e911ffbb03da8f896afc26",
+      "imports": [
+        "Vendor.Uniformization.Surface.Regularity",
+        "Vendor.Uniformization.Complex.RemovableHarmonic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/PhiCover.lean",
+      "sha256": "39916993bfd748c9137897644a29fa849ee9c6ae437bb840a0b511a63a31c7fa",
+      "local": "Vendor/Uniformization/Surface/PhiCover.lean",
+      "local_sha256": "a6dcc818dae6199484044c17e60eb235c0626bf49ed4056f9b519ec5b44b991f",
+      "imports": [
+        "Vendor.Uniformization.Surface.Green"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Injective.lean",
+      "sha256": "798d075751a2999e2f0d596921e8871b351ac92a884ebcffbb748c9958fd8dd3",
+      "local": "Vendor/Uniformization/Surface/Injective.lean",
+      "local_sha256": "5ad740669b39e65a97d4f1eaa4fc39758f776879acc4c6f027293b83e8f18341",
+      "imports": [
+        "Vendor.Uniformization.Surface.PhiCover",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Analysis.Complex.OpenMapping"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/PhiEtale.lean",
+      "sha256": "c5d56679bf7ab7f63027f307539a701c51845367cbcc4e54062696ebb2dc1182",
+      "local": "Vendor/Uniformization/Surface/PhiEtale.lean",
+      "local_sha256": "267adf07972672359f85f9a4d691d31dbc84c9fe6a416a9c297df8d82087c72f",
+      "imports": [
+        "Vendor.Uniformization.Surface.PhiCover",
+        "Mathlib.Topology.Covering.Basic",
+        "Mathlib.Topology.Homotopy.Lifting"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Phi.lean",
+      "sha256": "eb3bc6c3f0fe3c7441664b9a83eeb31d12aaf0fe073d158505004b6d3e161abf",
+      "local": "Vendor/Uniformization/Surface/Phi.lean",
+      "local_sha256": "fa5fde141fd025bdbd1e0e7de7a738076a4b959b21babc0f6d6b382a541a4f28",
+      "imports": [
+        "Vendor.Uniformization.Surface.PhiEtale"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/RMT/Shift.lean",
+      "sha256": "0fa4ccd51a0882e830bbc2373868aa2f5a41a5dd43c428de89be71aff29adf20",
+      "local": "Vendor/Uniformization/RMT/Shift.lean",
+      "local_sha256": "0fa4ccd51a0882e830bbc2373868aa2f5a41a5dd43c428de89be71aff29adf20",
+      "imports": [
+        "Mathlib.Analysis.Complex.UnitDisc.Basic"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Uniformization/RMT/RiemannMapping.lean",
+      "sha256": "c7594bc82ecaaa8c7e1274ae7053abce60b3af6849b26c8a73233e928eece560",
+      "local": "Vendor/Uniformization/RMT/RiemannMapping.lean",
+      "local_sha256": "52e10f1e914553885aed3d17ebf1fbe91967d0a66ad790ecf40313af13394108",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.CStarAlgebra.Classes",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv",
+        "Mathlib.Analysis.Complex.CoveringMap",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Vendor.Uniformization.RMT.Shift",
+        "Mathlib.Analysis.Complex.Schwarz",
+        "Mathlib.Analysis.Normed.Module.Connected",
+        "Mathlib.Algebra.Order.Star.Real",
+        "Mathlib.RingTheory.Henselian",
+        "Mathlib.RingTheory.PicardGroup",
+        "Mathlib.RingTheory.SimpleRing.Principal",
+        "Mathlib.Topology.Homotopy.Lifting",
+        "Mathlib.Topology.UniformSpace.Ascoli"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization.",
+        "Reuse Mathlib's fully qualified metric ball connectivity lemmas."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Biholo.lean",
+      "sha256": "1ff72575e66e136390afa47804d42a1494f30c5a33c9d63e42b553b4a80190a1",
+      "local": "Vendor/Uniformization/Surface/Biholo.lean",
+      "local_sha256": "f78ec6181b34c6c52914744d736833b5d797dac42775426bb77f5aaaf632a51b",
+      "imports": [
+        "Vendor.Uniformization.Surface.Injective",
+        "Vendor.Uniformization.Surface.Phi",
+        "Vendor.Uniformization.Surface.Regularity",
+        "Vendor.Uniformization.RMT.RiemannMapping"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Packaging.lean",
+      "sha256": "f69b50453019e6a1e9394ee89eb990c3759b484d979759101f1b45702ffbd2dc",
+      "local": "Vendor/Uniformization/Surface/Packaging.lean",
+      "local_sha256": "fc23e1c76128fcd5025bb5c104eb1cfb32378de49fe2f9184cc5514342017159",
+      "imports": [
+        "Vendor.Uniformization.Rado.Surface.Charts",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Geometry.Manifold.Diffeomorph"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/AreaWinding.lean",
+      "sha256": "9b35f4fe4d04be8f9831e62fd7cccb4cc89f33f88899fd7bd698fbdc36c49f8f",
+      "local": "Vendor/Uniformization/Complex/AreaWinding.lean",
+      "local_sha256": "9b35f4fe4d04be8f9831e62fd7cccb4cc89f33f88899fd7bd698fbdc36c49f8f",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Constructions",
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "adaptations": []
+    },
+    {
+      "path": "Uniformization/Complex/AreaIntegral.lean",
+      "sha256": "2d2b14079ad1f9f64c24e4dbd3ae3dfff6d4baf971baab5220903f9c555ffb26",
+      "local": "Vendor/Uniformization/Complex/AreaIntegral.lean",
+      "local_sha256": "744471879fce1eef3efe3d3cd069cbf98760fc3e3f9a9fe33c6f98a614dc95b0",
+      "imports": [
+        "Vendor.Uniformization.Complex.AreaWinding",
+        "Mathlib.Analysis.Calculus.SmoothSeries",
+        "Mathlib.Analysis.Complex.MeanValue",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/AreaEval.lean",
+      "sha256": "9299bffb2ca6e88a8b0a2a93bfa21c1b8984ff18c428e31abc393dc01b068307",
+      "local": "Vendor/Uniformization/Complex/AreaEval.lean",
+      "local_sha256": "4d79a5bb08a1da8d117a241aa2b2885ed67435d48fb6ec697bc00a5acec3b892",
+      "imports": [
+        "Vendor.Uniformization.Complex.AreaIntegral",
+        "Mathlib.MeasureTheory.Function.Jacobian"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/AreaTheorem.lean",
+      "sha256": "689eebc0429aa78d8b00aa43ace31b27f38dc499f3aef0be9b175c19cbd44502",
+      "local": "Vendor/Uniformization/Complex/AreaTheorem.lean",
+      "local_sha256": "967298ffa4eca1bede694a4f889328c926ba90c4d1a9b10d886b5de6f676bfbc",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Basic",
+        "Mathlib.Analysis.SpecialFunctions.PolarCoord",
+        "Mathlib.MeasureTheory.Function.Jacobian",
+        "Mathlib.Topology.Order.OrderClosed",
+        "Vendor.Uniformization.Complex.AreaEval"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/Bieberbach.lean",
+      "sha256": "069927dcc0ed2beb2f47aad848fe6f94d218269b0937297a3dc1171571ee7a02",
+      "local": "Vendor/Uniformization/Complex/Bieberbach.lean",
+      "local_sha256": "bb93040195d385451d76fb288b5981158beacb7053e0571f92831cb3210a1da3",
+      "imports": [
+        "Mathlib.Analysis.Complex.TaylorSeries",
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Analysis.Calculus.DSlope",
+        "Mathlib.Analysis.Complex.RemovableSingularity",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Vendor.Uniformization.Complex.AreaTheorem"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/KoebeDistortion.lean",
+      "sha256": "904ad0ad2b099adb6a95e8c9a733c1de43400229ff14ffa989914542df683413",
+      "local": "Vendor/Uniformization/Complex/KoebeDistortion.lean",
+      "local_sha256": "4539342099209bf387372460c579719673aaf30309d367bb8cd88854f03c76fe",
+      "imports": [
+        "Mathlib.Analysis.Analytic.IsolatedZeros",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Complex",
+        "Mathlib.RingTheory.RootsOfUnity.Complex",
+        "Mathlib.Analysis.Calculus.FDeriv.Analytic",
+        "Mathlib.Analysis.Complex.OpenMapping",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Vendor.Uniformization.Complex.Bieberbach"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Complex/Koebe.lean",
+      "sha256": "126b136f1bf0956ec8d697570e095cd4b6cf9f07f9d761df08913632df2ddfe6",
+      "local": "Vendor/Uniformization/Complex/Koebe.lean",
+      "local_sha256": "589f8dbe19b6dee92bd8af66c9e73f076ba404ebfd3e6a150ab48a51a4e5503d",
+      "imports": [
+        "Mathlib.Analysis.Complex.Schwarz",
+        "Mathlib.Analysis.Analytic.Order",
+        "Vendor.Uniformization.RMT.RiemannMapping",
+        "Vendor.Uniformization.Complex.Bieberbach",
+        "Vendor.Uniformization.Complex.KoebeDistortion"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Limit.lean",
+      "sha256": "63e1ea4d375585723bedb04bbf0052bc05ff42dd8b35b6663dc0a005e83267fb",
+      "local": "Vendor/Uniformization/Surface/Limit.lean",
+      "local_sha256": "7b0ca18977f991d3e90f8132d21a141aa689d10dbcf885acd5d8f7451771be27",
+      "imports": [
+        "Vendor.Uniformization.Surface.Fill",
+        "Vendor.Uniformization.Surface.Biholo",
+        "Vendor.Uniformization.Surface.Packaging",
+        "Vendor.Uniformization.Complex.Koebe",
+        "Vendor.Uniformization.RMT.RiemannMapping"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization."
+      ]
+    },
+    {
+      "path": "Uniformization/Surface/Dichotomy.lean",
+      "sha256": "8805793a368d176962a885c997e023bd4c590fc9cb3390941371e0b92cfb8b8c",
+      "local": "Vendor/Uniformization/Surface/Dichotomy.lean",
+      "local_sha256": "ae540e49933532eceec2d939df8f5de2f805169e94bda9157fe412fb7305b106",
+      "imports": [
+        "Vendor.Uniformization.Surface.Limit",
+        "Vendor.Uniformization.RMT.RiemannMapping"
+      ],
+      "adaptations": [
+        "Relocate the upstream import paths to Vendor.Uniformization.",
+        "Expose the existing Cayley equivalence for the open unit disc model."
+      ]
+    }
+  ]
+}

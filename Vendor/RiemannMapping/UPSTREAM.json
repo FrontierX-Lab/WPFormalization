@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/openai/math",
+  "commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/LICENSE",
+  "lean_version": "v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "source": {
+    "path": "lean/OAI/Analysis/HotSpots/Riemann.lean",
+    "sha256": "da5db2d9e98c3374841dad6bdd8c7f2c75ab299cb3ea94be651007b4ea40f6ba",
+    "included_line_ranges": [
+      [
+        8,
+        758
+      ],
+      [
+        1106,
+        1106
+      ]
+    ],
+    "local": "Vendor/RiemannMapping/Biholomorphic.lean",
+    "local_sha256": "4883e98911a72328e7b6c10895886451d4f13bb354be168c8857a585e0c84e98"
+  },
+  "adaptations": [
+    "Replace the application-level Conformal import by the pinned Mathlib module imports.",
+    "Reproduce the upstream package option autoImplicit=false for the extracted file."
+  ],
+  "notes": [
+    "Preserve the original proof body and attribution for the adapted Mathlib conformal embedding.",
+    "The original pinned Mathlib embedding declarations are module-private."
+  ]
+}

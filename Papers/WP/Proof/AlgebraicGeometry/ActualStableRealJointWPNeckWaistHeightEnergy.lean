@@ -1,0 +1,66 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointCutLogCompactMajorant
+
+/-! Energy of a proper height on the smooth locus. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open Filter MeasureTheory Metric Set ContinuousAlternatingMap
+open scoped Topology ContDiff Convolution
+open WP.Geometry.Cohomology WP.External
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.Physical.Weak.Annuli
+
+open ComplexEtale Surface.Degree
+variable {d k l : ℕ}
+local notation "E" => RealModel d
+local notation "W" => actualRealContinuousWedge
+
+
+
+open Boundary Pieces Pieces.Moving Pieces.Moving.FibreIntegral SmoothCurves Physical.Liouville
+open scoped Real
+variable {g n : ℕ} {hr : 2 < 2 * g + n} {i : Index (families hr)}
+    {N : Scalar hr 0} {x : RealModel (WP.dimension g n)}
+    {ρ : RealModel (WP.dimension g n) → ℝ}
+local notation "d₀" => WP.dimension g n
+local notation "V" => RealModel d₀
+local notation "J" => SmoothCurves.rotation d₀
+
+def StrictHeight (ρ : V → ℝ) (x : V) (s : V → ℝ) (D : ℝ) :=
+  ‖s x‖ ≤ D ∧ ContDiffAt ℝ ∞ s x ∧ ∀ u, planeTrace s u (J u) x ≤
+    -(dir u ρ x) ^ 2 - ‖u‖ ^ 2
+
+def heightEnergy (N : Scalar hr 0) (i : Index (families hr))
+    (ρ : V → ℝ) (x : V) :=
+  axisMass (N.value i) ρ x
+
+theorem heightEnergy_control (hx : x ∈ smoothOpen hr i) (hp : Semipositive N i x) (ρ : V → ℝ) :
+    (∀ u, ‖u‖ ^ 2 ≤ heightEnergy N i ρ x u) ∧
+    (∀ u, ‖fderiv ℝ ρ x u‖ ^ 2 ≤ heightEnergy N i ρ x u) ∧
+    Controlled (heightEnergy N i ρ x) 1 (N.metrics.curvature 0 i x) := by
+  have h := mass_axis hx hp ρ
+  refine ⟨fun u => (h u).1,fun u => ?_,fun u v => ?_⟩
+  · rw [Real.norm_eq_abs,sq_abs]
+    exact (h u).2.1
+  rw [one_mul,N.curvature_apply i hx]
+  exact (semipositive_diagonal hx hp u v).trans (add_le_add (h u).2.2.2 (h v).2.2.2)
+
+theorem heightEnergy_trace (hx : x ∈ smoothOpen hr i) (hp : Semipositive N i x)
+    {M D : ℝ} (hm : 0 ≤ M) (hd : ‖N.value i x‖ ≤ D)
+    {s : V → ℝ} {B : ℝ} (hs : StrictHeight ρ x s B) (u : V) :
+    let f := combined D M (N.value i) s
+    planeTrace f u (J u) x ≤ 0 ∧ M * heightEnergy N i ρ x u ≤ extDeriv (dc J f) x ![u, J u] := by
+  intro f
+  have ht := combined_trace (h := ρ) hm (N.smooth i x hx) hs.2.1 hd u
+    (trace_nonpositive hx hp u) (hs.2.2 u)
+  have hn := (sq_nonneg _).trans ((heightEnergy_control hx hp ρ).1 u)
+  refine ⟨ht.trans (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (by positivity)) hn),?_⟩
+  rw [scalar_trace (combined_smooth (N.smooth i x hx) hs.2.1 D M)]
+  refine le_trans ?_ (mul_le_mul_of_nonpos_left ht (show -(4 * π)⁻¹ ≤ 0 by
+    exact neg_nonpos.mpr (by positivity)))
+  unfold heightEnergy
+  apply le_of_eq
+  field_simp
+
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.Physical.Weak.Annuli

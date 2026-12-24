@@ -1,0 +1,122 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPSliceFieldExtend
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPSliceFrameDiff
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPCuspSubGreen
+
+/-! A relative field for a clipped ratio, with all clipping confined to the marks. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open WP.Geometry.Cohomology Filter
+open scoped Topology ContDiff
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint
+
+open ComplexEtale MeasureTheory WP.External.TopPairing WP.External
+open OpenSmoothChartArrows WP.V5.GenuineChildCut Set
+
+variable {g n : ℕ} (hr : 2 < 2 * g + n)
+
+open WP.V5.Local WP.V5.Local.FN WP.V5.Local.Statements WP.V5.Local.Representation
+open WP.V5.Local.Joint
+open Forget Forget.Descent Pieces Pieces.Moving
+open Collision (stable_succ dimension_succ)
+open Collision.FibrePatch Forget.Fibre.System
+open Physical Physical.SmoothCurves Physical.Holonomy.Goldman.Periods
+namespace Drop
+
+attribute [local instance] finiteType
+local notation "hr₁" => stable_succ hr
+local notation "V" => RealModel (WP.dimension g n)
+local notation "Idx" => Index (families hr)
+local notation "d₀" => WP.dimension g n
+local notation "c₀" => complexify d₀
+local notation "R₀" => comparisons hr
+local notation "D₀" => dimension_succ hr
+
+open scoped Real
+
+open WP.Geometry.Prestable Physical.Boundary Surface Surface.Sphere Forget.Fibre
+open Physical.Liouville Moving.FibreIntegral Metric
+local notation "h₄" => (of_decide_eq_true rfl : 2 < 2 * 0 + 4)
+local notation "h₅" => (of_decide_eq_true rfl : 2 < 2 * 0 + 5)
+local notation "U₄" => genusZero_uniformizes h₄
+local notation "d₄" => WP.dimension 0 4
+local notation "d₅" => WP.dimension 0 5
+local notation "Q₅" => domains h₅
+local notation "B" => Model d₄ × ℂ
+local notation "R₄" => comparisons h₄
+local notation "D₄" => dimension_succ h₄
+variable {i : Index (families h₄)} {x y : Model d₄}
+local notation "Y" => Pieces.curve (domains h₄) i x
+local notation "Y'" => Pieces.curve (domains h₄) i y
+local notation "coords" => FramedChart.coordinates (domains h₄ i)
+local notation "base" => StableMarkedFamilyOver.family (Pieces.family (domains h₄) i)
+local notation "pr" => PointedPrestableFamily.projection (StableMarkedCurveFamily.prestable base)
+local notation "oldMark" => PointedPrestableFamily.marks (StableMarkedCurveFamily.prestable base)
+variable (hx : x ∈ (domains h₄ i).coordinates.domain)
+    [Smooth ((domains h₄).curve i x).prestable.projection]
+    (S : Forget.Fibre.System (forget h₄) ((domains h₄).curve i x))
+    (k : Fin S.size) {z : ℂ}
+local notation "D" => System.patch S k
+local notation "L" => Patch.sheet (D) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "H" => Patch.familyPoint (D) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "G" p:max => Pieces.curve (domains h₅) (Patch.i (D)) ((L) p)
+
+local notation "K" => prodJ (Hermitian.J d₄)
+
+
+local notation "J₄" => Hermitian.J d₄
+local notation "A₄" => ver (Model d₄) 1
+local notation "B₄" => ver (Model d₄) Complex.I
+local notation "Z₄" => (A₄, B₄)
+local notation "φ₄" => leafLog fourMetric hx S k
+local notation "w₄" => leafWeight fourMetric hx S k
+
+
+variable (l : Fin S.size)
+local notation "χ₄" => S.familyCover R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "T₄" => Relative.Cover.change (χ₄) k l
+local notation "F₄" => Relative.Change.F (T₄)
+local notation "L₁" => Patch.sheet (S.patch l) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "H₁" => Patch.familyPoint (S.patch l) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "w₁" => leafWeight fourMetric hx S l
+local notation "φ₁" => leafLog fourMetric hx S l
+
+variable (m : SourceMetric h₄)
+local notation "m₄" => logMetric m (Patch.i (D)) ∘ (L)
+local notation "F₀" a:max => frameDiff hx S a m
+
+def MarkClip (q : B → ℝ) : Prop :=
+  (∀ z ∈ closedBall (0 : ℂ) (S.disk k).r, ∀ᶠ p in 𝓝 (x, z), ContDiffAt ℝ ∞ q p) ∧
+  (∀ t, (S.disk k).point 0 = (Y).prestable.marks t → q =ᶠ[𝓝 (x, 0)] 0) ∧
+  (∀ l, k ≠ l → ∀ z ∈ ((S.disk k).small.change (S.disk l).small).source,
+    q =ᶠ[𝓝 (x, z)] 1)
+
+theorem frame_smooth (hz : z ∈ closedBall (0 : ℂ) (S.disk k).r)
+    (ho : ∀ t, (S.disk k).point z ≠ (Y).prestable.marks t) :
+    ∀ᶠ p in 𝓝 (x, z), ContDiffAt ℝ ∞ (F₀ k) p := by
+  have h₁ : (L) (x, z) ∈ valid h₅ (D).i := by
+    let D' := S.patch k
+    let T := Vertical.overPoint (forget h₄) D'.i D'.u (D'.lands z) (D'.projects z hz)
+    have hT : T.point = D'.disk.point z := D'.position z hz
+    have : IsIso T.contract := T.unchanged (fun t ht => ho t (hT.symm.trans ht))
+    have hu : Smooth T.source.prestable.projection := by
+      rw [← T.over_base]
+      infer_instance
+    rw [(D).sheet_at R₄ hx D₄ (atlas h₄) (atlas h₅) hz]
+    change complexify d₅ ((complexify d₅).symm (D'.a z)) ∈
+        (domains h₅ D'.i).coordinates.domain ∧
+      Smooth ((domains h₅).curve D'.i
+        (complexify d₅ ((complexify d₅).symm (D'.a z)))).prestable.projection
+    rw [ContinuousLinearEquiv.apply_symm_apply]
+    exact ⟨((select h₄).choose D'.i).inside (D'.lands z), hu⟩
+  obtain ⟨hl, ha⟩ := (D).sheet_near R₄ hx D₄ (atlas h₄) (atlas h₅) hz
+  filter_upwards [leaf_weight_smooth fourMetric hx S k hl h₁, ha,
+    hl.eventually_analyticAt] with p hp hq hr
+  exact hp.sub ((log_smooth m hq.1).comp p (hr.contDiffAt.restrict_scalars ℝ))
+
+end Drop
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint

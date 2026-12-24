@@ -1,0 +1,117 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointCutGaugeSectionVolume
+
+/-! Identify the cusp curvature and primitive exactly on the smaller presentation. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open WP.Geometry.Cohomology
+open scoped DirectSum
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint
+
+open ComplexEtale Forget Pieces Forget.Descent WP.External.TopPairing
+open Collision (stable_succ)
+variable {g n : ℕ} (hr : 2 < 2 * g + n)
+
+namespace Drop
+
+attribute [local instance] finiteType
+local notation "T₀" => markedProjection hr
+local notation "C₀" => sourceConnections hr
+local notation "S₀" => arrows hr
+local notation "E₀" => exceptionConnection (connections hr) C₀ T₀
+local notation "Y₀" => realDiagram S₀
+local notation "U₀" => baseCover hr
+local notation "V₀" => cover hr
+
+attribute [local instance] OpenSmoothChartArrows.evenCohomologyCommRing
+  OpenSmoothChartArrows.evenCohomologyAlgebra
+
+local notation "IC" => OpenSmoothChartArrows.integrateEven Y₀ (WP.dimension g (n + 1))
+  (FiniteCover.pair S₀ V₀)
+
+open Physical OpenSmoothChartArrows MeasureTheory WP.External
+
+local notation "d₀" => WP.dimension g (n + 1)
+local notation "W₀" => exceptionWeight U₀ V₀ T₀
+
+local notation "hr₁" => stable_succ hr
+
+local notation "J₀" => Index (families hr₁)
+local notation "R₁" => comparisons hr₁
+local notation "Z₁" => realDiagram R₁
+local notation "B₁" => Cutoffs.detConnection (FiniteCover.cutoffs (fullCover hr)) (R₁) (frames hr₁)
+local notation "V" => RealModel d₀
+
+open Filter
+open scoped _root_.Topology ContDiff
+open WP.V5.Local WP.V5.Local.FN WP.V5.Local.Statements WP.V5.Local.Representation
+open WP.V5.Local.Joint WPSource WP.V5.GenuineChildCut
+open WP.V5.Local.BorderedSource WP.V5.BoundaryRelabelProposal
+open Physical.Holonomy.Goldman.Periods Physical.SmoothCurves
+open BorderedWP Origin Physical.Surgery Filter
+open scoped _root_.Topology
+
+local notation "P₁" => actualWPPeripheral g (n + 1) (stable_succ hr)
+local notation "M₁" => actualGeometricMarkingGroup (P₁)
+local notation "C₁" => actualBorderedInversePrecompositionAction (P₁) 0 (M₁)
+local notation "D₁" => actualWPPants g (n + 1) (stable_succ hr)
+local notation "F₁" => actualWPStableFN g (n + 1) (stable_succ hr) 0 (fun _ => le_rfl)
+local notation "ν₁" => actualWPStableMeasure g (n + 1) (stable_succ hr) 0 (fun _ => le_rfl)
+
+open Physical.Boundary
+
+namespace MeasuredCut
+
+variable {hr} {t : Fin n} {a : ℝ} (K : MeasuredCut hr t a)
+
+local notation "X₁" => BorderedWP.MarkedClass (P₁) 0
+local notation "G₁" => actualWPReference g (n + 1) (stable_succ hr)
+local notation "mv" => BorderedWP.move (P₁) 0 (C₁)
+local notation "π₁" => forgetMarking (P₁) 0
+open Physical.Holonomy Weak
+
+
+open Surface.Realizable WP.V5.Local.WeilPetersson
+local notation "Lw" m:max w:max => (fun y => Outside.distance (m y) (Subtype.val w))
+
+local notation "Ω₁" i:max x:max => K.N.metrics.curvature 0 i x
+local notation "B₂" j:max i:max x:max => (K.N.metrics.curvature 0 + K.correctionForm j) i x
+
+local notation "W₁" => FiniteCover.tracePartition S₀ V₀
+local notation "Q₁" => K.N.metrics.curvature 0
+
+theorem level_pair (b : ℝ) (i : J₀) {x : V} (hx : x ∈ K.strip i) :
+    Differentials (K.atLevel b i) 0 x :=
+  level_closed (scalar_closed hr K.N i hx.1.2) (K.strip_pair i hx) (K.strip_smooth i hx) b
+
+theorem level_compatible (b : ℝ) : CompatibleOn (Y₀) K.strip (K.atLevel b) := by
+  intro e x hx hm
+  have hf : K.moment ((Y₀).source e) =ᶠ[𝓝 x] K.moment ((Y₀).target e) ∘ (Y₀).arrow e := by
+    filter_upwards [((Y₀).overlapOpen e).eventually_mem hx,
+      (K.strip_open _).eventually_mem hm] with y hy hy' using K.moment_change e y hy hy'.1
+  have hg := (K.strip_smooth _ ((K.strip_change e x hx).mp hm)).differentiableAt one_ne_zero
+  have hj := (((Y₀).smooth e).contDiffAt (((Y₀).overlapOpen e).mem_nhds hx)).differentiableAt
+    (by simp)
+  unfold atLevel frozen
+  rw [hf.fderiv_eq,fderiv_comp x hg hj,K.moment_change e x hx hm.1,
+    scalar_compatible hr K.N K.height e x hx hm.1,K.strip_fields.2 e x hx hm,
+    K.strip_fields.1 e x hx hm,level_change]
+
+theorem level_kernel (b c : ℝ) (i : J₀) {x : V} (hx : x ∈ K.strip i) :
+    ∃ τ : V, τ ≠ 0 ∧ Kernel (K.atLevel b i x) (K.atLevel c i x) (K.bending i x) τ := by
+  refine null_limit (K.level_pair b i hx).1 (K.level_pair c i hx).1
+    (K.strip_pair i hx).2.1 ((K.strip_direction 0 i hx).mono ?_)
+  rintro y ⟨τ,h₁,_,h₂,_,h₄⟩
+  have hn : τ ≠ 0 := fun ht' =>
+    zero_ne_one (((K.connection i y).toAlternatingMap.map_coord_zero 0 ht').symm.trans h₁)
+  exact ⟨τ,hn,level_horizontal _ _ _ _ _ _ h₁ h₂ h₄,
+    level_horizontal _ _ _ _ _ _ h₁ h₂ h₄,h₄⟩
+
+end MeasuredCut
+
+end Drop
+
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint

@@ -1,0 +1,575 @@
+--- a/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
++++ b/ClassificationOfSurfaces/CanonicalGeneratorMaps.lean
+@@ -15,6 +15,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces.NormalForm
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ open Complex
+ open SurfaceCellComplex
+--- a/ClassificationOfSurfaces/CanonicalPairings.lean
++++ b/ClassificationOfSurfaces/CanonicalPairings.lean
+@@ -4,6 +4,8 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.CanonicalWords
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-!
+ # Pairings in canonical normal-form words
+--- a/ClassificationOfSurfaces/CanonicalWords.lean
++++ b/ClassificationOfSurfaces/CanonicalWords.lean
+@@ -33,9 +33,14 @@
+     (wordEdgeOccurrences word e).card =
+       (word.map SignedDart.edgeName).count e := by
+   let v : List.Vector (SignedDart Edge) word.length := ⟨word, rfl⟩
+-  simpa [wordEdgeOccurrences, v, List.Vector.get, List.Vector.map, List.Vector.toList] using
+-    (Fin.card_filter_univ_eq_vector_get_eq_count e
+-      (v.map SignedDart.edgeName))
++  have hget (i : Fin word.length) :
++      (v.map SignedDart.edgeName).get i = SignedDart.edgeName (word.get i) := by
++    rw [List.Vector.get_map]
++    rfl
++  have h := Fin.card_filter_univ_eq_vector_get_eq_count e
++    (v.map SignedDart.edgeName)
++  simp only [hget] at h
++  exact h
+ 
+ end SurfaceCellComplex
+ 
+--- a/ClassificationOfSurfaces/CellComplex.lean
++++ b/ClassificationOfSurfaces/CellComplex.lean
+@@ -3,9 +3,14 @@
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: ClassificationOfSurfaces contributors
+ -/
+-import ClassificationOfSurfaces.Triangulation
++import Mathlib.Logic.Relation
+ import Mathlib.Data.Fintype.Sigma
++import Mathlib.Data.Fintype.Card
++import Mathlib.Data.Fintype.Fin
++import Mathlib.Data.Fintype.Sum
+ import Mathlib.Data.List.Rotate
++import Mathlib.Data.Sigma.Basic
++import Mathlib.Tactic.DeriveFintype
+ 
+ /-!
+ # Finite surface cell complexes
+@@ -226,23 +231,6 @@
+   cases g
+   exact Relation.ReflTransGen.refl
+ 
+-/-- Convert an oriented triangulation edge occurrence to a cell-complex signed dart. -/
+-def signedDartOfOrientedEdge {Edge : Type*} :
+-    OrientedEdge Edge → SignedDart Edge
+-  | OrientedEdge.pos e => SignedDart.pos e
+-  | OrientedEdge.neg e => SignedDart.neg e
+-
+-theorem signedDartOfOrientedEdge_injective {Edge : Type*} :
+-    Function.Injective
+-      (signedDartOfOrientedEdge : OrientedEdge Edge → SignedDart Edge) := by
+-  intro d e h
+-  cases d <;> cases e <;> simp_all [signedDartOfOrientedEdge]
+-
+-@[simp]
+-theorem signedDartOfOrientedEdge_edge {Edge : Type*} (d : OrientedEdge Edge) :
+-    (signedDartOfOrientedEdge d).edge = d.edge := by
+-  cases d <;> rfl
+-
+ /-- The sphere presented as two monogons with oppositely oriented copies of one edge.
+ 
+ The nonempty boundary presentation is equivalent to Gallier--Xu's empty-word sphere and is
+@@ -286,7 +274,10 @@
+     let o₁ : sphere.BoundaryOccurrence :=
+       ⟨true, ⟨0, by simp [sphere]⟩⟩
+     refine ⟨o₀, o₁, ?_, ?_, ?_, ?_⟩
+-    · simp [o₀, o₁]
++    · intro h
++      have hfst := congrArg Sigma.fst h
++      change false = true at hfst
++      cases hfst
+     · cases d with
+       | pos e =>
+           cases e
+@@ -330,194 +321,6 @@
+ 
+ end SurfaceCellComplex
+ 
+-/-- Raw compatibility bridge from the ledgered triangulation record to stored cell-presentation
+-data.
+-
+-This conversion does not prove `IsSurfaceValid` or `IsConnected`; in particular, those properties
+-do not follow from `FiniteSurfaceTriangulation.Valid`.  New geometric work should start from
+-`GeometricTriangulation`, and downstream cellulation work must separately certify the incidence
+-predicates. -/
+-def FiniteSurfaceTriangulation.toCellComplex {S : Type*} [TopologicalSpace S]
+-    (T : FiniteSurfaceTriangulation S) : SurfaceCellComplex where
+-  Face := T.Triangle
+-  Dart := SurfaceCellComplex.SignedDart T.Edge
+-  Vertex := T.Vertex
+-  faceFintype := inferInstance
+-  dartFintype := inferInstance
+-  vertexFintype := inferInstance
+-  inv := SurfaceCellComplex.SignedDart.flipEquiv T.Edge
+-  source := fun
+-    | SurfaceCellComplex.SignedDart.pos e => T.edgeSource e
+-    | SurfaceCellComplex.SignedDart.neg e => T.edgeTarget e
+-  target := fun
+-    | SurfaceCellComplex.SignedDart.pos e => T.edgeTarget e
+-    | SurfaceCellComplex.SignedDart.neg e => T.edgeSource e
+-  boundary := fun f => (T.triangleBoundary f).map SurfaceCellComplex.signedDartOfOrientedEdge
+-  inv_involutive := SurfaceCellComplex.SignedDart.flip_flip
+-  inv_source := by
+-    intro d
+-    cases d <;> rfl
+-  inv_target := by
+-    intro d
+-    cases d <;> rfl
+-
+-@[simp]
+-theorem FiniteSurfaceTriangulation.toCellComplex_sameEdge_iff
+-    {S : Type*} [TopologicalSpace S] (T : FiniteSurfaceTriangulation S)
+-    (d e : T.toCellComplex.Dart) :
+-    T.toCellComplex.SameEdge d e ↔ e.edge = d.edge := by
+-  change e = d ∨ e = SurfaceCellComplex.SignedDart.flip d ↔ e.edge = d.edge
+-  cases d <;> cases e <;>
+-    simp only [SurfaceCellComplex.SignedDart.flip,
+-      SurfaceCellComplex.SignedDart.edge, reduceCtorEq,
+-      false_or, or_false]
+-  all_goals
+-    constructor
+-    · intro h
+-      injection h
+-    · rintro rfl
+-      rfl
+-
+-namespace FiniteSurfaceTriangulation
+-
+-variable {S : Type*} [TopologicalSpace S]
+-
+-/-- Triangle-boundary positions are canonically the boundary occurrences of the converted cell
+-complex. -/
+-def boundaryPositionEquivCellOccurrence (T : FiniteSurfaceTriangulation S) :
+-    T.BoundaryPosition ≃ T.toCellComplex.BoundaryOccurrence :=
+-  Equiv.sigmaCongrRight fun _ =>
+-    (Fin.castOrderIso (by simp [toCellComplex])).toEquiv
+-
+-@[simp]
+-theorem boundaryPositionEquivCellOccurrence_apply_fst
+-    (T : FiniteSurfaceTriangulation S) (o : T.BoundaryPosition) :
+-    (T.boundaryPositionEquivCellOccurrence o).1 = o.1 :=
+-  rfl
+-
+-@[simp]
+-theorem boundaryPositionEquivCellOccurrence_apply_val
+-    (T : FiniteSurfaceTriangulation S) (o : T.BoundaryPosition) :
+-    (T.boundaryPositionEquivCellOccurrence o).2.val = o.2.val :=
+-  rfl
+-
+-@[simp]
+-theorem boundaryPositionEquivCellOccurrence_symm_apply_fst
+-    (T : FiniteSurfaceTriangulation S) (o : T.toCellComplex.BoundaryOccurrence) :
+-    (T.boundaryPositionEquivCellOccurrence.symm o).1 = o.1 :=
+-  rfl
+-
+-@[simp]
+-theorem boundaryPositionEquivCellOccurrence_symm_apply_val
+-    (T : FiniteSurfaceTriangulation S) (o : T.toCellComplex.BoundaryOccurrence) :
+-    (T.boundaryPositionEquivCellOccurrence.symm o).2.val = o.2.val :=
+-  rfl
+-
+-@[simp]
+-theorem boundaryPositionEquivCellOccurrence_dart
+-    (T : FiniteSurfaceTriangulation S) (o : T.BoundaryPosition) :
+-    (T.boundaryPositionEquivCellOccurrence o).dart =
+-      SurfaceCellComplex.signedDartOfOrientedEdge o.orientedEdge := by
+-  change
+-    ((T.triangleBoundary o.1).map
+-      SurfaceCellComplex.signedDartOfOrientedEdge).get
+-        ⟨o.2.val, by simp⟩ =
+-      SurfaceCellComplex.signedDartOfOrientedEdge
+-        ((T.triangleBoundary o.1).get o.2)
+-  simp
+-
+-theorem sameEdge_boundaryPositionEquivCellOccurrence_iff
+-    (T : FiniteSurfaceTriangulation S)
+-    (d : T.toCellComplex.Dart) (o : T.BoundaryPosition) :
+-    T.toCellComplex.SameEdge d (T.boundaryPositionEquivCellOccurrence o).dart ↔
+-      o.edge = d.edge := by
+-  rw [boundaryPositionEquivCellOccurrence_dart,
+-    FiniteSurfaceTriangulation.toCellComplex_sameEdge_iff]
+-  simp [BoundaryPosition.edge]
+-
+-private theorem occurs_once_or_twice_of_incidenceCertificate
+-    {T : FiniteSurfaceTriangulation S} (h : T.IncidenceCertificate)
+-    (d : T.toCellComplex.Dart) :
+-    T.toCellComplex.OccursExactlyOnce d ∨ T.toCellComplex.OccursExactlyTwice d := by
+-  let e := d.edge
+-  obtain ⟨o₀, ho₀⟩ := h.edge_used e
+-  classical
+-  by_cases hunique : ∀ o : T.BoundaryPosition, o.edge = e → o = o₀
+-  · left
+-    refine ⟨T.boundaryPositionEquivCellOccurrence o₀, ?_, ?_⟩
+-    · exact (T.sameEdge_boundaryPositionEquivCellOccurrence_iff d o₀).mpr ho₀
+-    · intro occurrence hoccur
+-      let o := T.boundaryPositionEquivCellOccurrence.symm occurrence
+-      have hedge : o.edge = e := by
+-        apply (T.sameEdge_boundaryPositionEquivCellOccurrence_iff d o).mp
+-        simpa only [SurfaceCellComplex.Occurs, o,
+-          Equiv.apply_symm_apply] using hoccur
+-      have ho : o = o₀ := hunique o hedge
+-      calc
+-        occurrence = T.boundaryPositionEquivCellOccurrence o := by
+-          simpa only [o] using
+-            (T.boundaryPositionEquivCellOccurrence.apply_symm_apply occurrence).symm
+-        _ = T.boundaryPositionEquivCellOccurrence o₀ :=
+-          congrArg T.boundaryPositionEquivCellOccurrence ho
+-  · push Not at hunique
+-    obtain ⟨o₁, ho₁, ho₁_ne⟩ := hunique
+-    right
+-    refine ⟨T.boundaryPositionEquivCellOccurrence o₀,
+-      T.boundaryPositionEquivCellOccurrence o₁, ?_, ?_, ?_, ?_⟩
+-    · exact T.boundaryPositionEquivCellOccurrence.injective.ne ho₁_ne.symm
+-    · exact (T.sameEdge_boundaryPositionEquivCellOccurrence_iff d o₀).mpr ho₀
+-    · exact (T.sameEdge_boundaryPositionEquivCellOccurrence_iff d o₁).mpr ho₁
+-    · intro occurrence hoccur
+-      let o₂ := T.boundaryPositionEquivCellOccurrence.symm occurrence
+-      have ho₂ : o₂.edge = e := by
+-        apply (T.sameEdge_boundaryPositionEquivCellOccurrence_iff d o₂).mp
+-        simpa only [SurfaceCellComplex.Occurs, o₂,
+-          Equiv.apply_symm_apply] using hoccur
+-      rcases h.edge_valence_le_two e o₀ o₁ o₂ ho₀ ho₁ ho₂ with
+-        h01 | h02 | h12
+-      · exact False.elim (ho₁_ne h01.symm)
+-      · left
+-        simpa [o₂] using congrArg T.boundaryPositionEquivCellOccurrence h02.symm
+-      · right
+-        simpa [o₂] using congrArg T.boundaryPositionEquivCellOccurrence h12.symm
+-
+-/-- An incidence-certified finite triangulation produces valid cell-complex incidence data. -/
+-theorem toCellComplex_isSurfaceValid_of_incidenceCertificate
+-    (T : FiniteSurfaceTriangulation S) (h : T.IncidenceCertificate) :
+-    T.toCellComplex.IsSurfaceValid := by
+-  refine ⟨h.triangle_nonempty, ?_, ?_, ?_⟩
+-  · intro f g hrotated
+-    apply h.boundary_rotated_injective f g
+-    obtain ⟨n, hn⟩ := hrotated
+-    refine ⟨n, ?_⟩
+-    apply SurfaceCellComplex.signedDartOfOrientedEdge_injective.list_map
+-    simpa [toCellComplex, List.map_rotate] using hn
+-  · intro d
+-    cases d <;> intro hd <;> cases hd
+-  · exact occurs_once_or_twice_of_incidenceCertificate h
+-
+-private theorem triangleAdjacent_to_faceAdjacent
+-    (T : FiniteSurfaceTriangulation S) {f g : T.Triangle}
+-    (h : T.TriangleAdjacent f g) : T.toCellComplex.FaceAdjacent f g := by
+-  rcases h with ⟨df, hdf, dg, hdg, hedge⟩
+-  refine ⟨SurfaceCellComplex.signedDartOfOrientedEdge df, ?_,
+-    SurfaceCellComplex.signedDartOfOrientedEdge dg, ?_, ?_⟩
+-  · exact List.mem_map_of_mem hdf
+-  · exact List.mem_map_of_mem hdg
+-  · rw [FiniteSurfaceTriangulation.toCellComplex_sameEdge_iff]
+-    simpa using hedge.symm
+-
+-/-- Dual connectivity of a certified triangulation gives cell-complex face connectivity. -/
+-theorem toCellComplex_isConnected_of_incidenceCertificate
+-    (T : FiniteSurfaceTriangulation S) (h : T.IncidenceCertificate) :
+-    T.toCellComplex.IsConnected := by
+-  refine ⟨h.triangle_nonempty, ?_⟩
+-  intro f g
+-  apply Relation.ReflTransGen.mono (fun _ _ ↦ T.triangleAdjacent_to_faceAdjacent)
+-  exact h.dual_connected f g
+-
+-end FiniteSurfaceTriangulation
+-
+ end ClassificationOfSurfaces
+ end Topology
+ end LeanEval
+--- a/ClassificationOfSurfaces/CellComplexQuotient.lean
++++ b/ClassificationOfSurfaces/CellComplexQuotient.lean
+@@ -584,12 +584,15 @@
+   source := spherePositiveOccurrence
+   target := sphereNegativeOccurrence
+   source_ne_target := by
+-    simp [spherePositiveOccurrence, sphereNegativeOccurrence]
++    intro h
++    have hface := congrArg Sigma.fst h
++    change false = true at hface
++    cases hface
+   source_not_boundary := sphere_not_isBoundaryDart _
+   target_not_boundary := sphere_not_isBoundaryDart _
+   direction := .opposite
+   compatible := by
+-    simp
++    rfl
+ 
+ theorem sphereBoundaryPairing_mem :
+     sphereBoundaryPairing.identification ∈
+--- a/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCancellation.lean
+@@ -15,6 +15,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -651,8 +653,8 @@
+                   (target X W).boundary
+                       (baseFaceEquiv X W k.succ) =
+                     W.get kW := by
+-                simp [target, baseFaceEquiv,
+-                  FiniteCyclicPresentation.boundary, kW]
++                change (X :: W).get kW.succ = W.get kW
++                rfl
+               rw [hsourceBoundary, htargetBoundary]
+               change
+                 (P2.retainWord (P2.retainWord (W.get kW))).IsRotated
+--- a/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCanonicalRealization.lean
+@@ -19,6 +19,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ open SurfaceCellComplex
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicCrosscap.lean
+@@ -20,6 +20,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicFaceMerge.lean
+@@ -15,6 +15,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -446,7 +448,6 @@
+       P2.retainWord U ++ [.pos (P1.freshEdge n)] := by
+   simp [source, selectedFace, targetCut, P2.selectedBoundary,
+     P2.selectedOrientedBoundary, P2.freshEdge, target]
+-  rfl
+ 
+ @[simp]
+ theorem source_boundary_right {n : ℕ}
+@@ -456,7 +457,6 @@
+       [.neg (P1.freshEdge n)] ++ P2.retainWord V := by
+   simp [source, rightFace, targetCut, P2.rightBoundary,
+     P2.rightOrientedBoundary, P2.freshEdge, target]
+-  rfl
+ 
+ @[simp]
+ theorem target_boundary_untouched {n : ℕ}
+--- a/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP1Realization.lean
+@@ -5,6 +5,7 @@
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicMoves
+ import ClassificationOfSurfaces.WeightedCircle
++import Mathlib.Tactic.IntervalCases
+ 
+ /-!
+ # Polygonal realization of Gallier--Xu P1
+@@ -15,6 +16,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicP2.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP2.lean
+@@ -4,6 +4,7 @@
+ Authors: ClassificationOfSurfaces contributors
+ -/
+ import ClassificationOfSurfaces.FiniteCyclicP1
++import Mathlib.Algebra.BigOperators.Fin
+ 
+ /-!
+ # Gallier--Xu P2 face subdivision
+@@ -31,6 +32,8 @@
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace FiniteCyclicPresentation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ open SurfaceCellComplex
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicP2Realization.lean
+@@ -17,6 +17,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicPresentation.lean
+@@ -7,6 +7,7 @@
+ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+ import Mathlib.Data.Bool.Basic
+ import Mathlib.Data.List.Count
++import Mathlib.Tactic.FinCases
+ 
+ /-!
+ # Finite cyclic surface presentations
+--- a/ClassificationOfSurfaces/FiniteCyclicRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicRealization.lean
+@@ -29,6 +29,8 @@
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace FiniteCyclicPresentation
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ open scoped BigOperators
+ open SurfaceCellComplex
+--- a/ClassificationOfSurfaces/FiniteCyclicReduction.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicReduction.lean
+@@ -15,6 +15,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -766,8 +768,7 @@
+   rw [show
+     (mergeFaceEquiv left right hfg g).val =
+       (lastFace P f).val by
+-    simp [mergeFaceEquiv]
+-    rfl]
++    simp [mergeFaceEquiv]]
+   change P.faces.length - 1 =
+     (mergeMiddleWords P e f g hfg).length + 1
+   rw [mergeMiddleWords_length]
+--- a/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicSphereRealization.lean
+@@ -16,6 +16,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicTerminalNormalization.lean
+@@ -15,6 +15,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+--- a/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicUnorientedRealization.lean
+@@ -21,6 +21,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ open Complex
+ open scoped ComplexConjugate
+--- a/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
++++ b/ClassificationOfSurfaces/FiniteCyclicWordReductionCore.lean
+@@ -17,6 +17,8 @@
+ -/
+ 
+ namespace LeanEval.Topology.ClassificationOfSurfaces
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace FiniteCyclicPresentation
+ 
+@@ -4336,6 +4338,8 @@
+         hfirstSecond)
+   boundary_rotated := by
+     intro face
++    have hface : face = 0 := Fin.eq_zero face
++    subst face
+     let loweredFirst :=
+       Cancellation.lowerEdge second first
+         hfirstSecond
+@@ -4363,10 +4367,13 @@
+           P1.freshEdge n := by
+       simp [Cancellation.moveToLast,
+         P1.freshEdge]
+-    rw [Dyck.oneFace_boundary,
+-      P1.expand_boundary, Dyck.oneFace_boundary]
++    change
++      ((sourceWord first second false false tail).map
++        (EdgeRelabeling.ofEquiv (Cancellation.moveToLast second)).mapDart).IsRotated
++      (P1.expandWord loweredFirst
++        (targetWord first second hfirstSecond tail))
+     rw [EdgeRelabeling.map_mapDart_ofEquiv]
+-    simp only [sourceWord, targetWord,
++    simp only [sourceWord, targetWord, loweredFirst, dart, SignedDart.mapEquiv_pos,
+       List.map_append, List.map_cons,
+       List.map_nil, P1.expandWord_cons,
+       P1.expandDart_pos_self]
+--- a/ClassificationOfSurfaces/RepresentativeCarrier.lean
++++ b/ClassificationOfSurfaces/RepresentativeCarrier.lean
+@@ -143,6 +143,7 @@
+   congr 1
+   unfold sideAngle
+   ring_nf
++  rfl
+ 
+ end PolygonCell
+ 
+--- a/ClassificationOfSurfaces/SignedPresentation.lean
++++ b/ClassificationOfSurfaces/SignedPresentation.lean
+@@ -23,6 +23,8 @@
+ namespace Topology
+ namespace ClassificationOfSurfaces
+ namespace SurfaceCellComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace SignedDart
+ 
+--- a/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
++++ b/ClassificationOfSurfaces/SphereQuotientHomeomorph.lean
+@@ -120,6 +120,8 @@
+ end PolygonCell
+ 
+ namespace SurfaceCellComplex
++
++set_option backward.isDefEq.respectTransparency false
+ 
+ /-- The sphere pre-map is constant on the equivalence relation generated by the side pairing. -/
+ theorem spherePreMap_eq_of_gluingRel

@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/alejandro-soto-franco/EllipticPDE",
+  "commit": "da8dd98903148c0d61b36fb65277c3bfc5edd298",
+  "license": "Apache-2.0",
+  "license_sha256": "45ce430f00a912198ec16884eadd8f79b52ab7f0c25cb215d87b4173c5d47e62",
+  "lean_version": "v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "sources": [
+    {
+      "upstream_path": "lean/EllipticPdes/Analysis/PoincareInequality.lean",
+      "upstream_sha256": "add71f896fa869627050b6707dcd0f055e79a12c40cedbc9b1ada00378349d8d",
+      "local_path": "Vendor/EllipticPdes/Analysis/PoincareInequality.lean",
+      "local_sha256": "add71f896fa869627050b6707dcd0f055e79a12c40cedbc9b1ada00378349d8d"
+    },
+    {
+      "upstream_path": "lean/EllipticPdes/Analysis/LpTranslation.lean",
+      "upstream_sha256": "16e45189b7a63568b63e80d76f82c7c20b5032830e5106a00b5d9e92d362454e",
+      "local_path": "Vendor/EllipticPdes/Analysis/LpTranslation.lean",
+      "local_sha256": "b9a080f6adf3d06dddc701082ae696ba5f2ced2d089a281f5db123f41552f7c8"
+    },
+    {
+      "upstream_path": "lean/EllipticPdes/Analysis/FrechetKolmogorov.lean",
+      "upstream_sha256": "03e88d3ee85172a5071c0a4f843b63e85605a10c9df7c2270388061f208e649b",
+      "local_path": "Vendor/EllipticPdes/Analysis/FrechetKolmogorov.lean",
+      "local_sha256": "1dca856b3e6d3e44ae7fe8908f5bd65dac706f66ba94a991519044b3c1f81326"
+    }
+  ],
+  "adaptations": [
+    "Redirect internal imports to Vendor.EllipticPdes. Proofs, declaration names, and original attribution are preserved.",
+    "Remove the trailing blank line in FrechetKolmogorov.lean for repository whitespace checks."
+  ]
+}

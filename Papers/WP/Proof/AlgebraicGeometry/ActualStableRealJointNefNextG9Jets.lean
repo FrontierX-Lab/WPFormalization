@@ -1,0 +1,132 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointNefNextG9Pairs2
+
+/-! Genus 9. Evaluate the projected derivatives from lower genera. -/
+
+noncomputable section
+set_option autoImplicit false
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.OnePointTop
+
+open Progression
+variable (P : PsiTheory)
+
+local notation "ρ" => (Real.pi ^ 2 / 2)
+
+theorem genus9_input_B :
+    projectedB P 8 2 = 51097859613695448671965042407064732635199 /
+      4003182480078124879169426817024000000 * ρ ^ 22 ∧
+    projectedB P 8 3 = 76266289515511707610921742676426503193427 /
+      400318248007812487916942681702400000 * ρ ^ 21 ∧
+    projectedB P 8 4 = 33794578058810733778352590807987366047637 /
+      21995508132297389445985861632000000 * ρ ^ 20 ∧
+    projectedB P 8 5 = 2154777001848839689301678049169851949764337 /
+      214456204289899547098362150912000000 * ρ ^ 19 ∧
+    projectedB P 8 6 = 121070041700439925329108019779386777021 / 2072941900245512996939366400000
+      * ρ ^ 18 ∧
+    projectedB P 8 7 = 273086528600661308699920568652797020517 / 877013880873101652551270400000
+      * ρ ^ 17 ∧
+    projectedB P 8 8 = 11379239807147962488084683554279200571 / 7369864545152114727321600000 * ρ
+      ^ 16 ∧
+    projectedB P 8 9 = 1246882708051312750269343985311150639 / 174010690649424931061760000 * ρ ^
+      15 ∧
+    projectedB P 8 10 = 106422328407275529535687857169131349 / 3411974326459312373760000 * ρ ^
+      14 ∧
+    projectedB P 8 11 = 477296213508182192558455201932151 / 3749422336768475136000 * ρ ^ 13 ∧
+    projectedB P 8 12 = 143578794271592096510295677311303 / 295409032593879859200 * ρ ^ 12 ∧
+    projectedB P 8 13 = 14191027775902566846055005851249 / 8205806460941107200 * ρ ^ 11 ∧
+    projectedB P 8 14 = 240022823700956725978315800227 / 42081058774056960 * ρ ^ 10 ∧
+    projectedB P 8 15 = 17348193738586481182181388577 / 1001929970810880 * ρ ^ 9 ∧
+    projectedB P 8 16 = 3202204192998622596966727795 / 66795331387392 * ρ ^ 8 ∧
+    projectedB P 8 17 = 999133718047759511107712393 / 8349416423424 * ρ ^ 7 ∧
+    projectedB P 8 18 = 9113728351415608227425657 / 34359738368 * ρ ^ 6 ∧
+    projectedB P 8 19 = 79117439176579558527118885 / 154618822656 * ρ ^ 5 ∧
+    projectedB P 8 20 = 129203035887108131700296545 / 154618822656 * ρ ^ 4 ∧
+    projectedB P 8 21 = 14294043381151796606268925 / 12884901888 * ρ ^ 3 ∧
+    projectedB P 8 22 = 4822380889196713514797125 / 4294967296 * ρ ^ 2 ∧
+    projectedB P 8 23 = 1654168806997277235039375 / 2147483648 * ρ ^ 1 ∧
+    projectedB P 8 24 = 577035630347887407571875 / 2147483648 := by
+  simp only [projectedB_from_Y, Nat.reduceSub, genus8_Y_0, genus8_Y_1, genus8_Y_2, genus8_Y_3,
+    and_self]
+
+theorem genus9_input_D :
+    projectedD P 8 2 = 3247020121917661228054213718321299878199 /
+      1401674537842480699989295104000000 * ρ ^ 21 ∧
+    projectedD P 8 3 = 5705055859564692705819610493072768847011 /
+      307937113852163452243802062848000 * ρ ^ 20 ∧
+    projectedD P 8 4 = 2172215637386697774650854294844625397301423 /
+      17871350357491628924863512576000000 * ρ ^ 19 ∧
+    projectedD P 8 5 = 1138385451654066132844475037240948636631 /
+      1607858781600686363010662400000 * ρ ^ 18 ∧
+    projectedD P 8 6 = 276268630281192043612316334712529732803 / 73084490072758471045939200000 *
+      ρ ^ 17 ∧
+    projectedD P 8 7 = 80685453267530987599601355979044052163 / 4299087651338733590937600000 * ρ
+      ^ 16 ∧
+    projectedD P 8 8 = 180646456957675585562521449194291483 / 2071555841064582512640000 * ρ ^ 15 ∧
+    projectedD P 8 9 = 324163263500440144547183393086740353 / 852993581614828093440000 * ρ ^ 14 ∧
+    projectedD P 8 10 = 6307466335255253366562624648474341 / 4061874198165848064000 * ρ ^ 13 ∧
+    projectedD P 8 11 = 1607448794796959031237895407925747 / 270791613211056537600 * ρ ^ 12 ∧
+    projectedD P 8 12 = 3337351641341166327305396180933 / 157803970402713600 * ρ ^ 11 ∧
+    projectedD P 8 13 = 734806738846554535055620245623 / 10520264693514240 * ρ ^ 10 ∧
+    projectedD P 8 14 = 124102589372121920482642776281 / 584459149639680 * ρ ^ 9 ∧
+    projectedD P 8 15 = 3277583352268204463349059933 / 5566277615616 * ρ ^ 8 ∧
+    projectedD P 8 16 = 1024373881314801822012165247 / 695784701952 * ρ ^ 7 ∧
+    projectedD P 8 17 = 252747063649371909611095421 / 77309411328 * ρ ^ 6 ∧
+    projectedD P 8 18 = 244275551505711311300900185 / 38654705664 * ρ ^ 5 ∧
+    projectedD P 8 19 = 133258933812310823270809055 / 12884901888 * ρ ^ 4 ∧
+    projectedD P 8 20 = 14777496964026225179625875 / 1073741824 * ρ ^ 3 ∧
+    projectedD P 8 21 = 14994912798400953824030625 / 1073741824 * ρ ^ 2 ∧
+    projectedD P 8 22 = 5157961894079882078065875 / 536870912 * ρ ^ 1 ∧
+    projectedD P 8 23 = 1804771014066796785384375 / 536870912 := by
+  simp (disch := decide) only [D_of_projected, rawJetB, low_pair_excess, edge1, edge2,
+    genus_three_origin, origin_4, origin_5, origin_6, origin_7, genus8_Y_4, genus8_Y_5,
+    genus8_Y_6, Finset.sum_range_succ, Finset.range_zero, Finset.sum_empty, Nat.reduceSub,
+    Nat.reduceAdd, projectedB_excess, four_input_B, five_input_B, genus6_input_B,
+    genus7_input_B, genus8_input_B, genus9_input_B, mul_zero, zero_mul, zero_add, add_zero]
+  repeat' constructor
+  all_goals ring
+
+theorem genus9_input_C :
+    projectedC P 7 2 = 80565357528548495328678690070842819521 /
+      4264754062583229629796974592000000 * ρ ^ 20 ∧
+    projectedC P 7 3 = 518232203155432785757789238425583098463 /
+      2814737681304931555666003230720000 * ρ ^ 19 ∧
+    projectedC P 7 4 = 4217102196967662431150863503573579829 / 3206582001942277917140582400000 *
+      ρ ^ 18 ∧
+    projectedC P 7 5 = 302393183746840777461500640680613059 / 37684190193766086633062400000 * ρ
+      ^ 17 ∧
+    projectedC P 7 6 = 1845556846656920852138069771423 / 41754930568558018560000 * ρ ^ 16 ∧
+    projectedC P 7 7 = 376675585129684300445553009099821 / 1679331113804192808960000 * ρ ^ 15 ∧
+    projectedC P 7 8 = 3760325073893581121301629357 / 3554139923395117056 * ρ ^ 14 ∧
+    projectedC P 7 9 = 37214934001185489621406208394799 / 7996814827639013376000 * ρ ^ 13 ∧
+    projectedC P 7 10 = 1027760928118751078259384340819 / 53850604899926016000 * ρ ^ 12 ∧
+    projectedC P 7 11 = 6416837297196930657354149881 / 88148311592140800 * ρ ^ 11 ∧
+    projectedC P 7 12 = 2535479544429079286954877637 / 9862748150169600 * ρ ^ 10 ∧
+    projectedC P 7 13 = 27456031726810928570100059 / 32875827167232 * ρ ^ 9 ∧
+    projectedC P 7 14 = 4519124662962195555391555 / 1826434842624 * ρ ^ 8 ∧
+    projectedC P 7 15 = 287453472544858585217801 / 43486543872 * ρ ^ 7 ∧
+    projectedC P 7 16 = 682252618424783102543015 / 43486543872 * ρ ^ 6 ∧
+    projectedC P 7 17 = 39173159985929507373935 / 1207959552 * ρ ^ 5 ∧
+    projectedC P 7 18 = 411596146000663226077475 / 7247757312 * ρ ^ 4 ∧
+    projectedC P 7 19 = 2715273344956379582375 / 33554432 * ρ ^ 3 ∧
+    projectedC P 7 20 = 369086643999445246875 / 4194304 * ρ ^ 2 ∧
+    projectedC P 7 21 = 2178833750744565789875 / 33554432 * ρ ^ 1 ∧
+    projectedC P 7 22 = 818490255812606251875 / 33554432 := by
+  have he (i : ℕ) (hi : 2 ≤ i) :
+      projectedC P 7 i = 4 * (Progression.W P 8 i + Progression.G P 8 (i - 1) 2) -
+        ∑ t ∈ Finset.range 9,
+          (q P t 0 * projectedB P (8 - t) i + projectedB P t i * q P (8 - t) 0) :=
+    C_of_projected P (g := 8) (by decide) hi
+  have hz : q P 0 0 = 0 := normalized_unstable P 0 [0] 0 (by simp [Stable])
+  simp (disch := decide) only [he, swap_G8, projected_G_one, genus8_scale, genus8_bottom, hz,
+    genus8_row_4, genus8_row_5, genus8_row_6, genus8_row_7, genus8_row_8, genus8_row_9,
+    genus8_row_10, genus8_row_11, genus8_row_12, genus8_row_13, genus8_row_14, genus8_row_15,
+    genus8_row_16, genus8_row_17, genus8_row_18, genus8_row_19, genus8_row_20, genus8_row_21,
+    genus8_row_22, genus8_row_23, low_q_one, low_q_two, low_q_three, low_q_four, low_q_five,
+    low_q_genus6, low_q_genus7, low_q_genus8, Finset.sum_range_succ, Finset.range_zero,
+    Finset.sum_empty, Nat.reduceSub, projectedB_excess, four_input_B, five_input_B,
+    genus6_input_B, genus7_input_B, genus8_input_B, genus9_input_B, mul_zero, zero_mul,
+    zero_add, add_zero]
+  repeat' constructor
+  all_goals ring
+
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.OnePointTop

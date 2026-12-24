@@ -1,0 +1,109 @@
+import Papers.WP.Proof.Spectral.CriticalMatching.LiteralCutTransplant.WPMovingSourceMatching
+import Papers.WP.Proof.Spectral.CriticalMatching.LiteralCutTransplant.WPMovingFrechetLaw
+import Papers.WP.Proof.Spectral.CriticalMatching.LiteralCutTransplant.WPMovingModelPoisson
+
+/-! Diagram closure for the Fréchet spectral-edge law (16.5) on one
+actual Weil–Petersson source, with the precise remaining geometry explicit. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+universe u v w uT
+
+namespace WP.V5.Stage1.LiteralCutTransplant
+
+open Set Filter MeasureTheory WP.Probability WP.RandomGeometry WP.External WP.External.HyperbolicPacking
+open WP.External.ShortFillingGeometry WP.External.ShortActualCutRealizationGeometry
+open WP.External.ShortIntrinsicCompletionGeometry WP.External.PlanarJordanGeometry WP.External.PlanarRegionGeometry
+open WP.V5.Local.Joint WP.V5.Local.WPSource WP.V5.Local.BorderedSource WP.V5.Local.CoreSL
+open WP.V5.Stage1.CoherentLift WP.V5.Stage1.CutNeighborhood WP.V5.PreassignedCut
+open WP.Geometry.HyperbolicModel PrimitiveAxisBridge FiniteCut
+open WP.V5.Spectral WP.V5.Spectral.NativeFullAssembly WP.V5.Spectral.ActualMeanCorrection
+open WP.V5.Spectral.CriticalCountProof WP.V5.Spectral.CriticalMeanProof WP.V5.Spectral.CriticalMeanSource
+open WP.V5.Task2.CriticalMoving WP.V5.Task2.CriticalMoving.Next WP.V5.Task2.CriticalMoving.Wrappers
+open WP.V5.Stage1.LocalizedLowerCount WP.V5.Stage1.GoodPantsLowerCount WP.V5.Critical.DisjointPants
+open WP.V5.Stage1.ActualPointProcessMatching
+open scoped UpperHalfPlane ENNReal _root_.Topology
+
+/-- The actual gap limit (16.5) with no separate Poisson law, mean or
+matching assumption. The original (K.11)–(K.12) retained tuple budget
+and the good funnel geometry remain open inputs on this same source. -/
+theorem wp_moving_actual_gap_frechet_of_original_geometry
+    {P : WP.PsiTheory} {G : WeilPeterssonGeometry.{u,v} P} {H : HyperbolicCurveGeometry.{u,v,w} G}
+    (A : HuangCarrierGeometry G H) (B : SourceBundle A.ambient A.complete_domain)
+    (W : ClassicalWPSource B) (D : ClassicalBorderedWPSource W A.bordered)
+    (T : MulticurveTopology.{u,v,w,uT} G H) (AC : AmbientCurveCompatibility A.ambient T)
+    (Cuts : ActualCutRealizationData A.ambient T AC.complete_domain) (MI : MirzakhaniIntegration G H T)
+    (FF : ActualFunnelFamily) (hs03 : WP.Stable 0 3)
+    (hG : SourceGraphCertificates W) (Q : SpectralClassicalRegularity W hG)
+    (S : SpectralGeometry H) (R : HuangSpectralRealization G H A S) (b : HuangBump)
+    (FS : SchulzeExact.NormalSourceFamily) (BG : ∀ s : Waist, CoreGeodesicBackground s)
+    (J : PlanarJordanClassics) (PC : PlanarRegionClassics)
+    (n : ℕ → ℕ)
+    (hc : Tendsto (fun g => cuspScale g (n g)) atTop (𝓝 0))
+    (hclog : Tendsto (fun g => cuspScale g (n g)*Real.log g) atTop atTop)
+    (hRetained : ∀ (a : ℝ), 0 < a →
+      ∃ Gd : ∀ g, G.Moduli g (n g) (fun _ => 0) → ℕ, (∀ᶠ g in atTop, Measurable (Gd g)) ∧
+      (∀ᶠ g in atTop, ∀ X : G.Moduli g (n g) (fun _ => 0),
+      ∃ γ : Fin (Gd g X) → H.Primitive g (n g) X,
+        Function.Injective γ ∧
+        (∀ i, modelEnergy (H.length (γ i)) ≤ 1/4-a*(cuspScale g (n g))^2) ∧
+        (∀ i, ∃ U : Finset (Fin (n g)), H.planarSide (γ i) = some U ∧ U.card = 2) ∧
+        (∀ i j, i ≠ j → T.disjoint (γ i) (γ j))) ∧
+      ∀ r : ℕ, 0 < r → Tendsto (fun g => ∫⁻ X : G.Moduli g (n g) (fun _ => 0),
+        let s := edgeWaistCutoff a (cuspScale g (n g))
+        ((windowCount T X s (fun _ : Fin r => Icc 0 s)-(Gd g X).descFactorial r : ℕ):ℝ≥0∞)
+        ∂wpProbability G g (n g)) atTop (𝓝 0))
+    (hGeometry : ∀ (a : ℝ), 0 < a → ∀ η > 0, ∃ E : ∀ g, Set (G.Moduli g (n g) (fun _ => 0)),
+      Tendsto (fun g => wpProbability G g (n g) (E g)) atTop (𝓝 0) ∧
+      ∀ᶠ g in atTop,
+        let c := cuspScale g (n g)
+        ∀ (hs : WP.Stable g (n g)) (X : G.Moduli g (n g) (fun _ => 0)), X ∉ E g →
+        let k := pantsEnergyCount H X (1/4-(a+η)*c^2)
+        ∃ (o : T.Orbit g (n g) k) (κ : Fin k → H.Primitive g (n g) X),
+          ∃ hκ : T.orbitMem o X κ, ∃ leaf : Fin k → Fin (T.cut o).components,
+          (∀ i, PantsLeafData (T.cut o) i (leaf i)) ∧
+          (∀ i, modelEnergy (H.length (κ i)) ≤ 1/4-(a+η)*c^2) ∧
+          let B₀ := A.ambient.model g (n g) X
+          let hc₀ := AC.complete_domain g (n g) X
+          let l := sourceLift W g (n g) hs X
+          let F := cutClasses B₀.surface hc₀ B₀.curves l (physicalCut A.ambient X κ)
+          ∀ (z : Fin k → ℍ), (∀ i,z i ∈ cutOpen l.group F) →
+          (∀ i, sourceImage B₀ hc₀ l F (z i) =
+            ((Cuts.cut o X κ hκ).piece (leaf i)).point '' intrinsicInterior ((Cuts.cut o X κ hκ).piece (leaf i)).model) →
+          Function.Injective (jointNeighborhoodProjection l.group (fun _ => F) z (fun _ => edgeGoodRadius g c))) :
+    LawConverges (fun g => wpProbability G g (n g))
+      (fun g X => (1/4-sourceActualGap W hG g (n g) X)/(cuspScale g (n g))^2)
+      (movingEdgeFrechetLaw : Measure ℝ) id := by
+  obtain ⟨hPos,hLog⟩ := original_moving_log_waist_regime n hc hclog
+  apply wp_moving_actual_gap_frechet_law_of_model_law hG Q n hPos
+  · intro a ha
+    obtain ⟨Gd,hMeas,hGood,hLoss⟩ := hRetained a ha
+    exact wp_moving_model_scalar_poisson_of_retained_tuple_loss T MI n hc hPos hLog a ha Gd hMeas hGood hLoss
+  · intro a ha
+    obtain ⟨Gd,hMeas,hGood,hLoss⟩ := hRetained a ha
+    have ht := (hc.pow 2).const_mul a
+    rw [zero_pow (by decide : (2:ℕ) ≠ 0),mul_zero] at ht
+    have hDiscard : Tendsto (fun g => ∫⁻ X : G.Moduli g (n g) (fun _=>0),
+        ((pantsEnergyCount H X (1/4-a*(cuspScale g (n g))^2)-Gd g X:ℕ):ℝ≥0∞)
+        ∂wpProbability G g (n g)) atTop (𝓝 0) := by
+      apply (hLoss 1 (by decide)).congr'
+      filter_upwards [hPos,ht.eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/4))] with g hg ht
+      simp_rw [moving_edge_one_window_eq_model_count T _ ha hg ht,Nat.descFactorial_one]
+    have hL := wp_moving_count_L1_of_original_discard_and_good_event A B W D T AC Cuts MI FF hs03
+      hG Q S R b FS BG J PC n hc hclog a ha Gd hMeas hGood hDiscard (hGeometry a ha)
+    have hI := (actual_source_moving_count_mean G H A B W D hG Q S R b FS BG J PC n hc hPos hLog a ha).1
+    have hJ := moving_edge_full_model_count_eventually_integrable T MI n hc hPos hLog a ha
+    have hE := (hI.and hJ).mono (fun _ h => (h.1.sub h.2).abs)
+    have hVector := wp_moving_joint_prefix_mismatch_tendsto_zero hG Q n hPos 1 (fun _ => a)
+      (fun _ => ha) (fun _ => hE) (fun _ => hL)
+    apply hVector.congr
+    intro g
+    congr 1
+    ext X
+    simp only [mem_ofPred_eq]
+    exact not_congr ⟨fun hm => congrFun hm 0,fun hm => funext fun (_ : Fin 1) => hm⟩
+
+end WP.V5.Stage1.LiteralCutTransplant

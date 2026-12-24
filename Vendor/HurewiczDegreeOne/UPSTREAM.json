@@ -1,0 +1,54 @@
+{
+  "repository": "https://github.com/Vilin97/homotopy-groups-lean",
+  "commit": "c66523531ff172d7f41913d94e56921e790a1b47",
+  "license": "Apache-2.0",
+  "license_sha256": "f29dae1e11ec0f9c3c6c29a5358c1703c936f3f2a2a16367ea3259ba9d3f71a2",
+  "notice_sha256": "106048858458de6c61a610396004012e773e11ad38b174722863b161cef203bd",
+  "lean_version": "v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "sources": [
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/SimplexGlue.lean",
+      "sha256": "72011754f980c81fe767dbde8da28d935ef527d5a642b8f0b10ff491ddcef469"
+    },
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/SimplexDict.lean",
+      "sha256": "ae60cc966861ef3413f4f43d08f4b1fe7c8b4d5d4509370789944f4111c3e217"
+    },
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/DegreeOne/Affine.lean",
+      "sha256": "f3a8beca90904064c439fcfe01ad780e5da5bd65ce2a7d5297e6ce7b1e361ee0"
+    },
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/DegreeOne/Boundaries.lean",
+      "sha256": "da2147a20763ff6c2430b16f8b4a686752142ffdf0ff60b32194253e96e40ea3"
+    },
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/DegreeOne/ArcClass.lean",
+      "sha256": "0e9cc3f660588bd7662efb4546bb8c8471b59e9a7d3b1ecf392a06cf911d96bf"
+    },
+    {
+      "path": "examples/submissions/sphere_lower_homotopy_subsingleton/Submission/Hurewicz/DegreeOne.lean",
+      "sha256": "1ebe9469c139d920448cbac6189d6ea131eef5e5caf6fc6683b3ddf20c428a1f"
+    }
+  ],
+  "local": [
+    {
+      "path": "Vendor/HurewiczDegreeOne/SingularLoopSimplexes.lean",
+      "sha256": "f5b8b32cb50c28c0139cfa74ad27c2a4e8faa27f560daeec86f702193b487649"
+    },
+    {
+      "path": "Vendor/HurewiczDegreeOne/SingularLoopBoundaries.lean",
+      "sha256": "bbd514ec1151f3c7d55684904bd637d1033ac603c17f235d3008740a29f90c70"
+    },
+    {
+      "path": "Vendor/HurewiczDegreeOne/RationalSingularLoopSpan.lean",
+      "sha256": "2ca87fb81dfdcf1740779355cf13b94fc91f01e10f5c843e5da358dd5db57b20"
+    }
+  ],
+  "adaptations": [
+    "Adapt the affine simplex and path-prism arguments to the pinned Finsupp standard simplex and the Mathlib singular simplex equivalence.",
+    "Use rational ModuleCat chains and identify cycles modulo boundaries with Mathlib homology via the specified three-term short complex.",
+    "Retain the loop map and rational spanning conclusion needed by the paper."
+  ]
+}

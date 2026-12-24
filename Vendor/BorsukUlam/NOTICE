@@ -1,0 +1,5 @@
+Mario Ullrich, Lean-ContMeasurements
+https://github.com/mario-ullrich/Lean-ContMeasurements/tree/d56282b3a994a2564cb509203e277fba822cfd89
+
+GridSimplex.lean, Tucker.lean and BorsukUlam.lean originate in BasicResults.
+The WPFormalization copy changes the two local module import paths.

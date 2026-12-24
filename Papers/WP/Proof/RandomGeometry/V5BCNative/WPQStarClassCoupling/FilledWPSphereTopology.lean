@@ -1,0 +1,201 @@
+import Papers.WP.Proof.RandomGeometry.V5BCNative.InfiniteAreaClassLaw.FilledTopology
+import Papers.WP.Proof.RandomGeometry.V5BCNative.FiniteWPAreaLaw.Dictionary
+import Papers.WP.Proof.RandomGeometry.V5BCNative.WPQStarClassCoupling.FilledNPSEndpoint
+
+/-! The original EP folds at one positive-probability moduli point
+determine the same type-preserving reference deck group. This proves
+simple connectivity of each literal filled WP sphere of that type. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 0
+open MeasureTheory Set Filter ProbabilityTheory
+open scoped UpperHalfPlane MatrixGroups ENNReal NNReal Topology
+
+universe u v w z
+
+namespace WP.V5.Brownian.BC.WPQStarClassCoupling
+open Common WP.V5.Brownian.BC.Geometry WP.V5.Local WP.V5.Local.Representation
+open WP.V5.Local.FN WP.V5.Local.Joint WP.V5.Local.WPSource
+open WP.V5.Local.ConformalWitness.CuspDiskFamily WP.V5.Brownian.BC.InfiniteAreaClassLaw
+open WP.V5.Spectral.ModifiedArea WP.V5.Spectral.ActualFilledNormal WP.External WP.External.HyperbolicPacking
+open WP.V5.Geometry.ConformalNormal WP.V5.MeasuredGeometry
+open VertexRoot WP.Probability.SpineClassicalProposal WP.V5.Local.Statements WP.V5.Local.BorderedSource
+
+private theorem generatedByParabolics_of_PSL_conjugacy {Γ Δ : SurfaceGroup}
+    (a : PSL2) (h : ∀ g : PSL2, g ∈ Deck Γ ↔ a*g*a⁻¹ ∈ Deck Δ)
+    (hΓ : GeneratedByParabolics Γ) : GeneratedByParabolics Δ := by
+  let f : Deck Γ →* Deck Δ :=
+    ((MulAut.conj a).toMonoidHom.comp (Deck Γ).subtype).codRestrict (Deck Δ)
+      (fun g => (h g).mp g.property)
+  have hf : Function.Bijective f := by
+    constructor
+    · intro x y he
+      apply Subtype.ext
+      exact (MulAut.conj a).injective (congrArg Subtype.val he)
+    · intro y
+      let x := a⁻¹ * (y : PSL2) * a
+      have hxy : a*x*a⁻¹ = (y : PSL2) := by dsimp only [x]; group
+      have hx : x ∈ Deck Γ := (h x).mpr (hxy.symm ▸ y.property)
+      exact ⟨⟨x,hx⟩,Subtype.ext hxy⟩
+  let e := MulEquiv.ofBijective f hf
+  exact generatedByParabolics_of_mulEquiv e
+    (fun g hg => (isParabolicPSL_conjugate_iff a (g : PSL2)).mpr hg) hΓ
+
+private theorem generatedByParabolics_iff_of_PSL_conjugacy {Γ Δ : SurfaceGroup}
+    (a : PSL2) (h : ∀ g : PSL2, g ∈ Deck Γ ↔ a*g*a⁻¹ ∈ Deck Δ) :
+    GeneratedByParabolics Γ ↔ GeneratedByParabolics Δ := by
+  refine ⟨generatedByParabolics_of_PSL_conjugacy a h, ?_⟩
+  apply generatedByParabolics_of_PSL_conjugacy a⁻¹
+  intro g
+  have he : a*(a⁻¹*g*(a⁻¹)⁻¹)*a⁻¹ = g := by group
+  rw [h,he]
+
+private theorem markedImage_generatedByParabolics_iff {R : CofiniteSurfaceGroup} {n : ℕ}
+    {P : PeripheralSystem R.val n} (ρ : MarkedRepresentation P) :
+    GeneratedByParabolics R.val ↔ GeneratedByParabolics (markedImage ρ) := by
+  let h : Deck R.val →* Deck (markedImage ρ) := ρ.val.hom.rangeRestrict
+  have hBij : Function.Bijective h := by
+    constructor
+    · intro a b he
+      exact ρ.property.faithful (congrArg Subtype.val he)
+    · intro a
+      obtain ⟨b,hb⟩ := a.property
+      exact ⟨b,Subtype.ext hb⟩
+  let e := MulEquiv.ofBijective h hBij
+  refine ⟨generatedByParabolics_of_mulEquiv e
+    (fun a ha => (ρ.property.typePreserving a).mpr ha), ?_⟩
+  apply generatedByParabolics_of_mulEquiv e.symm
+  intro b hb
+  have he : ρ.val.hom (e.symm b) = (b : PSL2) := congrArg Subtype.val (e.apply_symm_apply b)
+  exact (ρ.property.typePreserving (e.symm b)).mp (he.symm ▸ hb)
+
+private theorem finite_geometry_generatedByParabolics
+    (F : ClassicalFiniteGeometrySource) (t : StrictFiniteTree 0) :
+    GeneratedByParabolics (FiniteWPAreaLaw.finiteCofiniteGroup F t).val := by
+  let R := (F.realize t).geometry
+  let Γ := (FiniteWPAreaLaw.finiteCofiniteGroup F t).val
+  apply generatedByParabolics_of_ambient Γ
+    {a | ∃ v : Vertex (.inl t.val), IsLeaf (.inl t.val) v ∧ a = foldGenerator R.atlas v} rfl
+  rintro _ ⟨v,_,rfl⟩
+  exact (isParabolicPSL_conjugate_iff (R.atlas.chart v) leafTranslation).mpr leafTranslation_parabolic
+
+variable {P : WP.PsiTheory} {G : WeilPeterssonGeometry.{u,v} P}
+  {H : HyperbolicCurveGeometry.{u,v,w} G} {A : AmbientRealization H}
+  {hc : CompleteAmbient A} {B : SourceBundle A hc}
+
+/-- The topology of every X is tied to the same marked reference group. -/
+theorem wp_deck_generatedByParabolics_iff_reference {n : ℕ} {hs : WP.Stable 0 n}
+    (W : ClassicalWPTypeSource B 0 n hs) (X : G.Moduli 0 n (fun _ => 0)) :
+    GeneratedByParabolics (B.group 0 n hs X) ↔ GeneratedByParabolics W.reference.val := by
+  obtain ⟨ρ,hρ⟩ := Quot.exists_rep (W.moduli.symm X)
+  have hX : W.moduli (toUnmarkedClass ρ) = X := by
+    change Quot.mk _ ρ = _ at hρ
+    rw [show toUnmarkedClass ρ = W.moduli.symm X from hρ,MeasurableEquiv.apply_symm_apply]
+  have hSource := W.sameSource ρ
+  rw [hX] at hSource
+  obtain ⟨a,hGroup,_⟩ := hSource
+  exact (generatedByParabolics_iff_of_PSL_conjugacy a hGroup).trans
+    (markedImage_generatedByParabolics_iff ρ).symm
+
+/-- The old PSL deck group of each moduli point is generated by
+parabolics. The a.e. EP construction provides one point of the common
+marked reference type. -/
+theorem actual_wp_deck_generatedByParabolics {N : ℕ} (hN : 0 < N)
+    {hs : WP.Stable 0 (N+2)} (W : ClassicalWPTypeSource B 0 (N+2) hs)
+    (F : ClassicalFiniteGeometrySource) (D : ClassicalFiniteWPDictionary B N hs W F)
+    (X : G.Moduli 0 (N+2) (fun _ => 0)) :
+    GeneratedByParabolics (B.group 0 (N+2) hs X) := by
+  let μ := wpProbability G 0 (N+2)
+  let : IsProbabilityMeasure μ :=
+    WP.V5.CoefficientsVolume.actual_wp_probability P G 0 (N+2) hs (by omega)
+  have hGeo := Measure.ae_smul_measure D.geometry_ae
+    ((G.wpMeasure 0 (N+2) (fun _ => 0) univ)⁻¹ : ℝ≥0∞)
+  change ∀ᵐ X ∂μ, _ at hGeo
+  obtain ⟨Y,ht,_,a,hGroup,_⟩ := hGeo.exists
+  let t : StrictFiniteTree 0 := ⟨(D.encode Y).1,ht⟩
+  let Δ := (FiniteWPAreaLaw.finiteCofiniteGroup F t).val
+  have hY : GeneratedByParabolics (B.group 0 (N+2) hs Y) :=
+    (generatedByParabolics_iff_of_PSL_conjugacy (Δ := Δ) a hGroup).mpr
+      (finite_geometry_generatedByParabolics F t)
+  exact (wp_deck_generatedByParabolics_iff_reference W X).mpr
+    ((wp_deck_generatedByParabolics_iff_reference W Y).mp hY)
+
+/-- Every original filled WP surface in this type is simply connected
+on its own filled carrier and its own cofinite coherent lift. -/
+theorem actual_wp_filled_simplyConnected {N : ℕ} (hN : 0 < N)
+    {hs : WP.Stable 0 (N+2)} (W : ClassicalWPSource B)
+    (F : ClassicalFiniteGeometrySource)
+    (D : ClassicalFiniteWPDictionary B N hs (W.typeData 0 (N+2) hs) F)
+    (X : G.Moduli 0 (N+2) (fun _ => 0)) :
+    let C := (W.typeData 0 (N+2) hs).sourceCusps X
+    let := C.discrete
+    let := C.free
+    SimplyConnectedSpace (FilledWPSphere W hs X) := by
+  let C := (W.typeData 0 (N+2) hs).sourceCusps X
+  let := C.discrete
+  let := C.free
+  exact filled_simplyConnected_of_parabolic_generation _ C.lift
+    (actual_wp_deck_generatedByParabolics hN (W.typeData 0 (N+2) hs) F D X)
+
+/-- Ordinary closed-surface classification restricted to compact simply
+connected surfaces with their own smooth Riemann surface charts. -/
+def SimplyConnectedCompactRiemannSurfaceSphereTarget : Prop :=
+  ∀ (X : ProperPointedMeasured) (_ : SmoothRealization X), CompactSpace X →
+    SimplyConnectedSpace X → Nonempty (WP.Topology.StandardOrientable.PairModel X ∅ 0 0)
+
+/-- The standard sphere type is identified using the proved simply
+connectedness of the same actual filled moduli point. -/
+theorem actual_wp_filled_sphere_pairModel
+    (hClassification : SimplyConnectedCompactRiemannSurfaceSphereTarget)
+    {N : ℕ} (hN : 0 < N) {hs : WP.Stable 0 (N+2)} (W : ClassicalWPSource B)
+    (F : ClassicalFiniteGeometrySource)
+    (D : ClassicalFiniteWPDictionary B N hs (W.typeData 0 (N+2) hs) F)
+    (X : G.Moduli 0 (N+2) (fun _ => 0)) :
+    let C := (W.typeData 0 (N+2) hs).sourceCusps X
+    let := C.discrete
+    let := C.free
+    Nonempty (WP.Topology.StandardOrientable.PairModel (FilledWPSphere W hs X) ∅ 0 0) := by
+  let C := (W.typeData 0 (N+2) hs).sourceCusps X
+  let := C.discrete
+  let := C.free
+  let p := oldPoint C.lift.group
+    (WP.Geometry.HyperbolicModel.OrbitSurface.projection C.lift.group UpperHalfPlane.I)
+  exact hClassification (sourcePointed C p) (sourceGeometry C p)
+    (WP.V5.Spectral.SourceCuspFilling.normal_source_filling_compact C)
+    (actual_wp_filled_simplyConnected hN W F D X)
+
+/-- The compactness and deterministic limit inputs use the actual
+smooth filled spheres, while the old mark is the original BC area mark. -/
+theorem actual_wp_qstar_native_parabolic_support_of_nps_and_classification
+    (hClassification : SimplyConnectedCompactRiemannSurfaceSphereTarget)
+    (hCompactness : UniformClosedSurfaceGHPCompactnessTarget)
+    (hNPS : ∀ K : ℝ, 0 < K → NPSUniformSphereGHPTargetAtBound K) :
+    ∃ σ : ℝ, 0 < σ ∧
+      ∀ (_Q : QuotientClassicalGeometry) (F : ClassicalFiniteGeometrySource)
+        (R : SupportedRealizations) (B : SourceBundle A hc)
+        (hs : ∀ k : ℕ, WP.Stable 0 (k+3)) (W : ClassicalWPSource B)
+        (_D : ∀ k : ℕ, ClassicalFiniteWPDictionary B (k+1) (hs k)
+          (W.typeData 0 (k+3) (hs k)) F)
+        (T : MulticurveTopology.{u,v,w,z} G H) (_MI : MirzakhaniIntegration G H T)
+        (_Slices : ClassicalBorderedSlices W) (S : ClassicalSpineSource halfType)
+        (ΩB : Type) [MeasurableSpace ΩB] (νB : Measure ΩB) [IsProbabilityMeasure νB]
+        (BB : ℝ≥0 → ΩB → ℝ), IsBrownianReal BB νB →
+        ∀ Z : ΩB → Path, AEMeasurable Z νB →
+        (∀ᵐ ω ∂νB, ∀ t : Time, (Z ω).val t = σ * BB ⟨t.val,t.property.1⟩ ω) →
+        (∀ μ : ProbabilityMeasure ProperGHP,
+          NullMeasurableSet {c : ProperGHP | ¬ ParabolicClass c} (μ : Measure ProperGHP)) →
+        ∀ᵐ c ∂nativeFilledClassLaw R S, ParabolicClass c := by
+  obtain ⟨σ,hσ,hTransfer⟩ := actual_wp_qstar_native_parabolic_support_of_nps
+    (G := G) (H := H) (A := A) (hc := hc) hCompactness hNPS
+  refine ⟨σ,hσ,?_⟩
+  intro Q F R B hs W D T MI Slices S ΩB _ νB _ BB hBM Z hZ hScale hEvent
+  apply hTransfer Q F R B hs W D T MI Slices S ΩB νB BB hBM Z hZ hScale _ hEvent
+  intro n hn X
+  have hn' : 2 < n := by simpa [WP.Stable] using hn
+  obtain ⟨k,rfl⟩ : ∃ k : ℕ, n = k+3 := ⟨n-3,by omega⟩
+  exact actual_wp_filled_sphere_pairModel hClassification (N := k+1)
+    (by omega) W F (D k) X
+
+end WP.V5.Brownian.BC.WPQStarClassCoupling

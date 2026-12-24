@@ -1,0 +1,98 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualComplexForgetMarkRefine
+import Papers.WP.Proof.AlgebraicGeometry.ActualComplexDelignePassagePath
+
+/-! An affine refinement following an arbitrary local lift of the comparison. -/
+
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+namespace WP.AlgebraicGeometry.MarkedCurves.ComplexEtale.Forget
+
+open WP.Geometry.Prestable WP.Geometry.Cohomology Pieces StableMarkedFamilyOver
+open Clutch.Contract Filter
+open scoped _root_.Topology ContDiff
+local notation "k" => Spec (CommRingCat.of ℂ)
+
+variable {g n d e : ℕ} {ι κ : Type} {Y : ι → Family g n} {Z : κ → Family g (n + 1)}
+
+namespace Fibre
+
+open Tail SepTree.Cutting
+
+open Metric
+
+variable {hr : 2 < 2 * g + n} {P : Pieces Y d} {Q : Pieces Z e}
+    {F : Projection (stableSystem hr) Q P} {C : StableMarkedCurveFamily k g n}
+
+namespace Passage
+
+variable (F : Projection (stableSystem hr) Q P) (R : P.Pairs)
+    (i : Index Z) (j : Index Y)
+
+local notation "J" => F.onIndex i
+local notation "A" => R J j
+
+local notation:max "pt " B:max => Spec (CommRingCat.of B)
+variable {B : Type} [CommRing B] (p : pt B ⟶ (P.family j).base)
+local notation "pr" => PointedPrestableFamily.projection
+  (StableMarkedCurveFamily.prestable (StableMarkedFamilyOver.family (P.family j)))
+local notation "G" => cartesianStableFamily (StableMarkedFamilyOver.family (P.family j)) p
+
+open Deligne.MarkTest
+
+local notation "L" => MarkedChartSpan.right (ComparisonChart.span (Landing.chart (F i)))
+local notation "M" => MarkedChartSpan.left (Pair.span A)
+local notation "B₁" => pullback.fst L M
+local notation "V₁" => pullback.snd L M
+
+open Vertical Position
+local notation "E₁" => ComparisonChart.span (Landing.chart (F i))
+local notation "E₂" => Pair.span A
+local notation "σ" => pullback.snd pr p
+local notation "ρ" => pullback.fst pr p
+
+
+variable [IsOpenImmersion p]
+    {z : Model e} (γ : Model e → Point
+      (pullback (F i).chart.span.right (R (F.onIndex i) j).span.left))
+    (q : Model e → Point (pullback (P.family j).family.prestable.projection p))
+
+theorem refine_lift
+    (hγ : letI := (A).affine
+          letI := (P J).affine
+          AnalyticPoints γ z)
+    (hc : ∀ᶠ y in 𝓝 z, γ y ≫ B₁ = (F i).point y)
+    (hq : ∀ᶠ y in 𝓝 z, γ y ≫ place F R i j = q y ≫ ρ)
+    {W : Scheme.{0}} (w : W ⟶ pullback pr p) [IsOpenImmersion w]
+    (a : Point W) (ha : a ≫ w = q z) :
+    ∃ (U : Scheme.{0}) (_ : IsAffine U) (r : U ⟶ pullback L M)
+      (l : U ⟶ W) (b : Model e → Point U),
+      r ≫ place F R i j = l ≫ w ≫ ρ ∧ AnalyticPoints b z ∧
+      ∀ᶠ v in 𝓝 z, b v ≫ r = γ v ∧
+        b v ≫ r ≫ B₁ = (F i).point v ∧ b v ≫ l ≫ w = q v := by
+  let _ := (A).affine
+  let _ := (P J).affine
+  let f := pullback.fst pr p
+  have hh : a ≫ w ≫ f = γ z ≫ place F R i j := by
+    rw [← Category.assoc, ha, hq.self_of_nhds]
+  obtain ⟨U, hU, r, l, b, hr, hb, he⟩ := Position.immersed_lift (place F R i j) (𝟙 _)
+    (w ≫ f) hγ (Eventually.of_forall fun _ =>
+      ⟨_, (Category.comp_id _).symm⟩) a (by rw [Category.comp_id]; exact hh.symm)
+  rw [Category.comp_id] at hr
+  refine ⟨U, hU, r, l, b, hr, hb, ?_⟩
+  filter_upwards [he, hq, hc] with v hv hv' hl
+  refine ⟨hv, ?_, ?_⟩
+  · rw [← Category.assoc, hv, hl]
+  · apply (cancel_mono f).mp
+    rw [Category.assoc, Category.assoc, ← hr, ← Category.assoc, hv]
+    exact hv'
+
+end Passage
+end Fibre
+
+end WP.AlgebraicGeometry.MarkedCurves.ComplexEtale.Forget

@@ -1,0 +1,119 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointCubicFadeSide
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointCubicFadeMoment
+
+/-! Vanishing of the proper-height boundary term in every homogeneous coefficient. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open WP.Geometry.Cohomology Filter
+open scoped _root_.Topology
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint
+
+open ComplexEtale Forget Pieces Forget.Descent WP.External.TopPairing
+open Collision (stable_succ)
+variable {g n : ℕ} (hr : 2 < 2 * g + n)
+
+namespace Drop
+
+attribute [local instance] finiteType
+local notation "S₀" => arrows hr
+local notation "Y₀" => realDiagram S₀
+local notation "V₀" => cover hr
+local notation "d₀" => WP.dimension g (n + 1)
+local notation "V" => RealModel d₀
+local notation "b₀" => Fin (Exists.choose (finite hr))
+local notation "i₀" b:max => Cutoff.target (FiniteCover.piece V₀ b)
+
+open Physical OpenSmoothChartArrows MeasureTheory WP.External Weak
+
+namespace MeasuredCut
+
+variable {hr} {t : Fin n} {a : ℝ} (K : MeasuredCut hr t a)
+
+open Boundary SmoothCurves Physical.Weak.Annuli
+
+local notation "hr₁" => stable_succ hr
+
+variable (H : Height (stable_succ hr))
+
+theorem fade_side_meas (R b ε : ℝ) {u : ℝ → ℝ} (hu : Continuous u) (l : b₀) :
+    AEStronglyMeasurable (K.fadeSide H R b ε u l) volume := by
+  let i := i₀ l
+  let G := fun y => flux (K.N.metrics.curvature 0 i y)
+    (b • (-(localized hr t ε).curvature.val i y)) (b • collisionAngular hr t ε i y)
+    (fderiv ℝ (heightWeight (hr := hr) H R i) y)
+  have hc : ContinuousOn G (interior hr i) := by
+    intro y hy
+    have hq := scalar_closed hr K.N i hy.2
+    have hp := residue_weak hr t (-b) ε i hy.1 hy.2
+    rw [neg_neg, neg_smul] at hp
+    have hξ := (height_smooth H R hy).continuousAt_fderiv (by simp)
+    simp only [G, smul_neg]
+    exact (continuous_flux_at hq.1 hp.2.1 hp.1 hξ).continuousWithinAt
+  have hm : Measurable ((interior hr i).indicator G) := by
+    classical
+    exact hc.measurable_piecewise continuousOn_const (interior_open hr _).measurableSet
+  have hw := ((V₀).normalized S₀ l).smoothReal.continuous.measurable
+  apply (hw.mul ((hu.measurable.comp (K.moment_measurable i)).mul hm)).aestronglyMeasurable.congr
+  filter_upwards [small_full hr l] with y hy
+  by_cases h : ((V₀).normalized S₀ l).realWeight y = 0
+  · simp only [fadeSide, Pi.mul_apply, h, zero_mul]
+  have he : y ∈ interior hr i := hy h
+  simp only [Pi.mul_apply, Set.indicator_of_mem he]
+  rfl
+
+theorem fade_side_limit (hN : GoodPotential hr₁ K.N) (hb : K.HeightBound H)
+    (b ε : ℝ) {u : ℝ → ℝ} (hu : Continuous u) {s C : ℝ} (hs : 0 < s)
+    (hz : ∀ z, z ≤ s → u z = 0) (hm : ∀ z, ‖u z‖ ≤ C) :
+    (∀ᶠ R in atTop, ∀ l, Integrable (K.fadeSide H R b ε u l)) ∧
+      Tendsto (fun R => ∑ l, ∫ y, K.fadeSide H R b ε u l y) atTop (𝓝 0) := by
+  have hh (l : b₀) : (∀ᶠ R in atTop, Integrable (K.fadeSide H R b ε u l)) ∧
+      Tendsto (fun R => ∫ y, K.fadeSide H R b ε u l y) atTop (𝓝 0) := by
+    obtain ⟨B, hi, hB⟩ := K.fade_side_bound H hN hb b ε hs hz hm l
+    have hM := fun R => K.fade_side_meas H R b ε hu l
+    refine ⟨hB.mono fun R hR => hi.mono' (hM R) hR, ?_⟩
+    rw [← show (∫ _ : V, (0 : ℝ)) = 0 by simp]
+    refine tendsto_integral_filter_of_dominated_convergence B
+      (Eventually.of_forall hM) hB hi ?_
+    filter_upwards [small_full hr l] with y hy
+    apply tendsto_const_nhds.congr'
+    by_cases hw : ((V₀).normalized S₀ l).realWeight y = 0
+    · filter_upwards with R
+      rw [fadeSide, hw, zero_mul]
+    filter_upwards [height_stationary H (hy hw)] with R hR
+    rw [fadeSide, hR, flux_zero, mul_zero, mul_zero]
+  refine ⟨eventually_all.mpr fun l => (hh l).1, ?_⟩
+  simpa only [Finset.sum_const_zero] using tendsto_finsetSum Finset.univ fun l _ => (hh l).2
+
+theorem height_cap_edge_expand (R ε : ℝ) (u : ℝ → ℝ) {k : ℕ} (hk : k < d₀) (l : b₀) :
+    K.heightCapEdge H R k ε u l = fun y => ∑ j : Fin d₀,
+      probeWeight a k j * K.fadeSide H R (positiveNode a j) ε u l y := by
+  funext y
+  rw [heightCapEdge, ← probe_flux K.positive _ _ _ _ hk, Finset.mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [fadeSide]
+  ring
+
+theorem height_cap_edge_limit (hN : GoodPotential hr₁ K.N) (hb : K.HeightBound H)
+    (ε : ℝ) {u : ℝ → ℝ} (hu : Continuous u) {s C : ℝ} (hs : 0 < s)
+    (hz : ∀ z, z ≤ s → u z = 0) (hm : ∀ z, ‖u z‖ ≤ C) {k : ℕ} (hk : k < d₀) :
+    (∀ᶠ R in atTop, ∀ l, Integrable (K.heightCapEdge H R k ε u l)) ∧
+      Tendsto (fun R => ∑ l, ∫ y, K.heightCapEdge H R k ε u l y) atTop (𝓝 0) := by
+  have h := fun j : Fin d₀ =>
+    K.fade_side_limit H hN hb (positiveNode a j) ε hu hs hz hm
+  have hi := eventually_all.mpr fun j => (h j).1
+  have ht := tendsto_finsetSum Finset.univ fun j _ => ((h j).2).const_mul (probeWeight a k j)
+  simp only [mul_zero, Finset.sum_const_zero] at ht
+  simp_rw [K.height_cap_edge_expand H _ ε u hk]
+  refine ⟨hi.mono fun R hR => (finite_average (probeWeight a k)
+    (fun j => K.fadeSide H R (positiveNode a j) ε u) hR).1, ht.congr' ?_⟩
+  filter_upwards [hi] with R hR
+  exact (finite_average (probeWeight a k)
+    (fun j => K.fadeSide H R (positiveNode a j) ε u) hR).2.symm
+
+end MeasuredCut
+end Drop
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint

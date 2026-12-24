@@ -1,0 +1,104 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPNeckWaistTube
+
+/-! Local tests for logarithms along a transverse waist orbit. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open Set Function Filter Metric
+open scoped Topology ContDiff
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.Drop.Cycles
+
+open _root_.AlgebraicGeometry CategoryTheory CategoryTheory.Limits WP.Geometry.Cohomology
+open WP.Geometry.Prestable ComplexEtale Forget Pieces Forget.Descent
+open Collision (stable_succ)
+variable {g n : ℕ} (hr : 2 < 2 * g + n)
+attribute [local instance] finiteType
+local notation "S₀" => arrows hr
+local notation "Y₀" => realDiagram S₀
+local notation "d₀" => WP.dimension g (n + 1)
+local notation "J₀" => Index (families (stable_succ hr))
+local notation "V" => Model d₀
+local notation "c₁" => complexify d₀
+local notation "c₂" => ContinuousLinearEquiv.symm c₁
+local notation "Q" => source hr
+local notation "D₀" i:max => LocalChart.domain (FramedChart.coordinates (Q i))
+local notation "H₀" => cover hr
+variable (t : Fin n)
+
+open WP.External.TopPairing WP.External OpenSmoothChartArrows WP.V5.GenuineChildCut
+open WP.V5.Local WP.V5.Local.FN WP.V5.Local.Statements WP.V5.Local.Representation
+open WP.V5.Local.Joint WPSource
+open WP.V5.Local.BorderedWP
+open WP.V5.Local.BorderedSource WP.V5.BoundaryRelabelProposal
+open Physical.Holonomy.Goldman.Periods Physical.Holonomy.Goldman.Periods.Filling
+open Surface Surface.Realizable Physical Physical.Surgery ShortExit
+open Reflection Developing.Mirror Origin Origin.Observation
+open scoped UpperHalfPlane MatrixGroups
+local notation "h₁" => stable_succ hr
+local notation "P₁" => actualWPPeripheral g (n + 1) h₁
+local notation "R₁" => actualWPReference g (n + 1) h₁
+local notation "Raw" => BorderedWP.MarkedRepresentation P₁ 0
+local notation "X₁" => BorderedWP.MarkedClass P₁ 0
+local notation "I₁" => Fin d₀
+local notation "β" => Deck (Subtype.val (R₁))
+local notation "PM" y:max => pairMoment 0 (Fin.succ t) (forgetMarking (P₁) 0 y)
+
+open WP.V5.Local.ConformalWitness.ScreenedFiniteCap WP.Geometry.HyperbolicModel
+
+open Physical.Boundary Physical.SmoothCurves Physical.Weak
+open WP.V5.Local.WeilPetersson
+variable {hr} {t} {a : ℝ} (K : MeasuredCut hr t a)
+local notation "A" => Fin d₀ → ℝ
+local notation "E" => RealModel d₀
+local notation "π₁" => forgetMarking (P₁) 0
+local notation "J" l:max => Cutoff.target (FiniteCover.piece (H₀) l)
+local notation "σ" i:max => OpenLineSection.coord (sectionAt hr t) i
+local notation "N" => Fin (Exists.choose (Drop.finite hr))
+local notation "Y" i:max x:max => Pieces.curve (Q) i (c₁ x)
+open Physical.Holonomy
+variable (hr)
+variable {D : ReferencePants (actualWPReference g (n + 1) (stable_succ hr))
+    (actualWPPeripheral g (n + 1) (stable_succ hr)) g} (F : ClassicalFNCoordinates D 0)
+
+theorem tubePoint_eq (S : List I₁) (hS : S.Nodup) (m₀ : X₁) {k : ℝ} (hk : 0 < k)
+    (m n' : X₁) : tubePoint hr F S m₀ k m = tubePoint hr F S m₀ k n' ↔
+      ∃ z : I₁ → ℤ, (∀ j ∉ S, z j = 0) ∧
+        waistStack hr F S (fun j => k * z j) m = n' := by
+  constructor
+  · intro he
+    obtain ⟨hu, hv⟩ := tubePoint_read hr F S hS m₀ k m
+    obtain ⟨hu', hv'⟩ := tubePoint_read hr F S hS m₀ k n'
+    rw [he, hu'] at hu
+    rw [he, hv'] at hv
+    let z := fun i => ⌊motion hr F S m₀ n' i / k⌋ - ⌊motion hr F S m₀ m i / k⌋
+    refine ⟨z, ?_, ?_⟩
+    · intro i hi
+      simp [z, motion, hi]
+    have h : motion hr F S m₀ m + (fun i => k * (z i : ℝ)) = motion hr F S m₀ n' := by
+      funext i
+      have hi := congrFun hu i
+      simp only [deckReduce] at hi
+      simp only [Pi.add_apply, z, Int.cast_sub]
+      linarith
+    calc
+      _ = waistStack hr F S (fun i => k * z i)
+          (waistStack hr F S (motion hr F S m₀ m) (slice hr F S m₀ m)) :=
+        congrArg _ (slice_recover hr F S m₀ m).symm
+      _ = n' := by rw [← waistStack_add, h, ← hv, slice_recover]
+  rintro ⟨z, hz, rfl⟩
+  exact (tubePoint_stack hr F S hS m₀ hk m z hz).symm
+
+theorem waistStack_integer (S : List I₁) (z : I₁ → ℤ) (m : X₁) :
+    π₁ (waistStack hr F S (fun i => (z i : ℝ)) m) = π₁ m := by
+  induction S with
+  | nil => rfl
+  | cons i S ih =>
+    rw [waistStack]
+    refine Eq.trans ?_ ih
+    have h := (waistTurn_periodic F i (waistStack hr F S (fun i => (z i : ℝ)) m)).zsmul (z i) 0
+    simpa [waistTurn_zero] using h
+
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.Drop.Cycles

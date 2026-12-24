@@ -1,0 +1,28 @@
+{
+  "proof_commit": "75e801b2c66b97fb667348e6871804986cc84773",
+  "g2_archive_sha256": "ce3d73ee543ec37238eb9b8481950d09aa4bf5186037627afafaa3497c0c44e8",
+  "g2_receipt_sha256": "4e034de1ca75c81429f00c12c919f68973cd3d1a6f8189ded24557609a970436",
+  "independent_replay_sha256": "d1a7e37a776397430817e3547ac177048274c97653c1d05afa83f1f0faf6448e",
+  "replay_matches_excluding_working_directory": true,
+  "scan": {
+    "files_scanned": 46872,
+    "core_sorries": [],
+    "external_sorries": [],
+    "def_sorries": [],
+    "custom_axioms": [],
+    "suspicious_trivial": [],
+    "import_cycles": []
+  },
+  "build": {
+    "passed": true,
+    "returncode": 0,
+    "elapsed_sec": 1164.44
+  },
+  "build_targets": 1062,
+  "blueprint_passed": true,
+  "references": {
+    "paper-v5.pdf": "d3516c997e8018be17b90fd76eff0c95066908bb32a889886b118fbe7695293a",
+    "paper_v5_new.pdf": "70095d1f9c8412cb3698c10c56084572ad3ee55bac564c6e99e1ce9e72fb2cad",
+    "paper-v5-author-V4-2026-12-01.pdf": "6c040b7dea272aa678d1944104da3ef958eeac7c63d4c2a42b98fa56580dac05"
+  }
+}

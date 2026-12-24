@@ -1,0 +1,3 @@
+import Papers.WP.Proof.Geometry.ConformalRiemannianNormal.RerootGHP
+
+/-! Compatibility module. See MIGRATION.md for the canonical source path. -/

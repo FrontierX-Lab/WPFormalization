@@ -1,0 +1,2118 @@
+{
+  "obligations": [
+    {
+      "id": "EXT-v5-exists-gikm-data-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.External.PainleveAnalytic.exists_gikm_data",
+        "module": "Papers.WP.Proof.External.PainleveGIKM",
+        "path": "Papers/WP/Proof/External/PainleveGIKM.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-classical-onepoint-nef-realization-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-dvv-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "IFACE-v5-external-intersectionrealization-classes-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-algebra-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.classical_onepoint_nef_realization",
+        "module": "Papers.WP.Proof.External.NefIntersection",
+        "path": "Papers/WP/Proof/External/NefIntersection.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-bordered-geodesic-classics-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-planar-invariance-of-domain-001"
+      ],
+      "lean": {
+        "declaration": "WP.Geometry.Classical.bordered_geodesic_classics",
+        "module": "Papers.WP.Proof.External.BorderedGeodesicClassics",
+        "path": "Papers/WP/Proof/External/BorderedGeodesicClassics.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-closed-surface-local-analysis-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Geometry.Classical.closed_surface_local_analysis",
+        "module": "Papers.WP.Proof.External.Classical.ClosedSurfaceLocalAnalysis",
+        "path": "Papers/WP/Proof/External/Classical/ClosedSurfaceLocalAnalysis.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-normal-weak-h1-density-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.Geometry.Classical.compact_normal_weak_h1_density",
+        "module": "Papers.WP.Proof.External.Classical.CompactNormalWeakH1Density",
+        "path": "Papers/WP/Proof/External/Classical/CompactNormalWeakH1Density.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-test-divergence-boundary-bound-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Geometry.Classical.compact_test_divergence_boundary_bound",
+        "module": "Papers.WP.Proof.Geometry.Classical.CompactTestGaussGreen",
+        "path": "Papers/WP/Proof/Geometry/Classical/CompactTestGaussGreen.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-fixed-genus-bounded-boundary-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Geometry.Classical.fixed_genus_bounded_boundary",
+        "module": "Papers.WP.Proof.External.Classical.FixedGenusBoundedBoundary",
+        "path": "Papers/WP/Proof/External/Classical/FixedGenusBoundedBoundary.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-classical-finite-step-path-coupling-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Probability.SpineClassical.classical_finite_step_path_coupling",
+        "module": "Papers.WP.Proof.Probability.V5SpineClassical.PathCoupling",
+        "path": "Papers/WP/Proof/Probability/V5SpineClassical/PathCoupling.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-classical-whitt-discrete-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Probability.SpineClassical.classical_whitt_discrete",
+        "module": "Papers.WP.Proof.Probability.V5SpineClassical.Whitt",
+        "path": "Papers/WP/Proof/Probability/V5SpineClassical/Whitt.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-fixed-genus-cusp-asymptotic-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Task2.CoefficientsWindows.fixed_genus_cusp_asymptotic",
+        "module": "Papers.WP.Proof.Statements.V5.CoefficientsWindows.FixedGenusPrimitiveDefinitions",
+        "path": "Papers/WP/Proof/Statements/V5/CoefficientsWindows/FixedGenusPrimitiveDefinitions.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-planar-invariance-of-domain-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Topology.Classical.PlanarInvarianceOfDomain.planar_invariance_of_domain",
+        "module": "Papers.WP.Proof.Topology.Classical.PlanarInvarianceOfDomain",
+        "path": "Papers/WP/Proof/Topology/Classical/PlanarInvarianceOfDomain.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-retained-standard-pants-boundary-chart-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.Topology.Classical.retained_standard_pants_boundary_chart",
+        "module": "Papers.WP.Proof.Topology.Classical.RetainedStandardPantsChart",
+        "path": "Papers/WP/Proof/Topology/Classical/RetainedStandardPantsChart.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-all-face-joint-borel-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-raw-fricke-standard-borel-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-unmarked-fricke-countably-separated-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.AllFaceOrbital.Classical.actual_all_face_joint_borel",
+        "module": "Papers.WP.Proof.External.Classical.HuangAllFaceOrbitalBorel",
+        "path": "Papers/WP/Proof/External/Classical/HuangAllFaceOrbitalBorel.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-smooth-compression-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.AmbientSpectral.Classical.smooth_compression",
+        "module": "Papers.WP.Proof.External.Classical.HuangAmbientTraceScopes",
+        "path": "Papers/WP/Proof/External/Classical/HuangAmbientTraceScopes.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-stable-boundary-relabel-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-labelled-fricke-core-metric-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-finitelygenerated-core-geometry-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.BoundaryRelabelProposal.Classical.stable_boundary_relabel",
+        "module": "Papers.WP.Proof.Local.BorderedSource.BoundaryRelabel.Classical",
+        "path": "Papers/WP/Proof/Local/BorderedSource/BoundaryRelabel/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-finite-cut-midpoint-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.Classical.published_finite_cut_midpoint",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.Classical.FiniteCutMidpoint",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/Classical/FiniteCutMidpoint.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-finite-forest-base-coding-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.Classical.published_finite_forest_base_coding",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.Classical.FiniteForestBaseCoding",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/Classical/FiniteForestBaseCoding.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-finite-origin-cactus-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.Classical.published_finite_origin_cactus",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.Classical.FiniteOriginCactus",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/Classical/FiniteOriginCactus.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-grafted-deterministic-realization-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.Classical.published_grafted_deterministic_realization",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.Classical.GraftedDeterministicRealization",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/Classical/GraftedDeterministicRealization.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-local-poincare-smooth-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.Classical.published_local_poincare_smooth",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.QuotientLocalSmooth.Classical",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/QuotientLocalSmooth/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-ordinary-singular-inverse-composition-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.CoefficientRoot.Classical.ordinary_singular_inverse_composition",
+        "module": "Papers.WP.Proof.External.BCSingularInverseComposition",
+        "path": "Papers/WP/Proof/External/BCSingularInverseComposition.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-published-finite-anyside-base-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Brownian.BC.FiniteAnySideBaseProposal.Classical.published_finite_anyside_base",
+        "module": "Papers.WP.Proof.RandomGeometry.V5BCNative.PublishedFiniteAnySideBase.Published",
+        "path": "Papers/WP/Proof/RandomGeometry/V5BCNative/PublishedFiniteAnySideBase/Published.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-besselj0-positive-zero-enumeration-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.FoundationsClassical.besselJ0_positive_zero_enumeration",
+        "module": "Papers.WP.Proof.External.V5Foundations.ClassicalBesselZeroEnumeration",
+        "path": "Papers/WP/Proof/External/V5Foundations/ClassicalBesselZeroEnumeration.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-genuine-child-cut-disintegration-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-labelled-fricke-core-metric-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-reference-pants-finite-type-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.GenuineChildCut.Classical.genuine_child_cut_disintegration",
+        "module": "Papers.WP.Proof.External.GenuineChildCutDisintegration",
+        "path": "Papers/WP/Proof/External/GenuineChildCutDisintegration.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-smooth-compact-metric-dictionary-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Geometry.ConformalNormal.MetricConstruction.Classical.smooth_compact_metric_dictionary",
+        "module": "Papers.WP.Proof.External.Classical.CompactSmoothConformalMetric",
+        "path": "Papers/WP/Proof/External/Classical/CompactSmoothConformalMetric.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-volume-injectivity-comparison-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Geometry.ConformalNormal.VolumeInjectivity.Classical.compact_volume_injectivity_comparison",
+        "module": "Papers.WP.Proof.External.Classical.CompactVolumeInjectivity",
+        "path": "Papers/WP/Proof/External/Classical/CompactVolumeInjectivity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-marked-pants-boundary-trace-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.BorderedWP.Classical.marked_pants_boundary_trace",
+        "module": "Papers.WP.Proof.Local.BorderedWP.Classical.PantsTraceCoordinates",
+        "path": "Papers/WP/Proof/Local/BorderedWP/Classical/PantsTraceCoordinates.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-subsurface-classification-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryCompactClassification.compact_subsurface_classification",
+        "module": "Papers.WP.Proof.External.CompactOrientedSubsurfaceClassification",
+        "path": "Papers/WP/Proof/External/CompactOrientedSubsurfaceClassification.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-essential-annulus-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryEssentialAnnulus.essential_annulus",
+        "module": "Papers.WP.Proof.External.ArbitraryQuotientEssentialAnnulus",
+        "path": "Papers/WP/Proof/External/ArbitraryQuotientEssentialAnnulus.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-first-handle-crossing-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryModelDictionary.first_handle_crossing",
+        "module": "Papers.WP.Proof.External.ConformalStandardFirstHandleCrossing",
+        "path": "Papers/WP/Proof/External/ConformalStandardFirstHandleCrossing.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-genus-zero-parity-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryModelDictionary.genus_zero_parity",
+        "module": "Papers.WP.Proof.External.ConformalStandardPlanarParity",
+        "path": "Papers/WP/Proof/External/ConformalStandardPlanarParity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-null-simple-disk-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryNullJordan.null_simple_disk",
+        "module": "Papers.WP.Proof.External.ArbitraryQuotientNullJordanDisk",
+        "path": "Papers/WP/Proof/External/ArbitraryQuotientNullJordanDisk.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-single-crossing-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-first-handle-crossing-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinarySingleCrossing.single_crossing",
+        "module": "Papers.WP.Proof.External.GenericAndStandardSingleCrossing",
+        "path": "Papers/WP/Proof/External/GenericAndStandardSingleCrossing.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-stock-half-atlas-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.ConformalWitness.OrdinaryStandardHalfAtlas.stock_half_atlas",
+        "module": "Papers.WP.Proof.External.ConformalStandardHalfAtlas",
+        "path": "Papers/WP/Proof/External/ConformalStandardHalfAtlas.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-two-generator-core-marking-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-rational-degree-one-loop-span-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.CoreEnds.Classical.two_generator_core_marking",
+        "module": "Papers.WP.Proof.Local.CoreEnds.Classical",
+        "path": "Papers/WP/Proof/Local/CoreEnds/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-fixed-reference-marking-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.MarkedReference.Classical.fixed_reference_marking",
+        "module": "Papers.WP.Proof.Local.MarkedReference.Classical",
+        "path": "Papers/WP/Proof/Local/MarkedReference/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-quotientclass-eq-iff-full-conjugacy-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.Statements.quotientClass_eq_iff_full_conjugacy",
+        "module": "Papers.WP.Proof.Local.Targets.OrientationDictionary",
+        "path": "Papers/WP/Proof/Local/Targets/OrientationDictionary.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-labelled-fricke-core-metric-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.WeilPetersson.Classical.labelled_fricke_core_metric",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.Classical.FrickeCoreCalibration",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/Classical/FrickeCoreCalibration.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-raw-fricke-standard-borel-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.WeilPetersson.Classical.raw_fricke_standard_borel",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.Classical.RawFrickeRegularity",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/Classical/RawFrickeRegularity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-reference-pants-finite-type-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.WeilPetersson.Classical.reference_pants_finite_type",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.Classical.FrickeCoreCalibration",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/Classical/FrickeCoreCalibration.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-unmarked-fricke-countably-separated-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.WeilPetersson.Classical.unmarked_fricke_countably_separated",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.Classical.UnmarkedFrickeSeparation",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/Classical/UnmarkedFrickeSeparation.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-simply-connected-uniformization-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.simply_connected_uniformization",
+        "module": "Papers.WP.Proof.Local.V5Uniformization",
+        "path": "Papers/WP/Proof/Local/V5Uniformization.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-measured-ghp-polish-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.MeasuredGeometry.Classical.measured_ghp_polish",
+        "module": "Papers.WP.Proof.Geometry.Classical.MeasuredGHPPolish",
+        "path": "Papers/WP/Proof/Geometry/Classical/MeasuredGHPPolish.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-smooth-chebyshev-approximation-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Chebyshev.Classical.smooth_chebyshev_approximation",
+        "module": "Papers.WP.Proof.External.SmoothChebyshevApproximation",
+        "path": "Papers/WP/Proof/External/SmoothChebyshevApproximation.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_normal_bordered_intrinsic_fibre",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualBorderedIntrinsicFibre",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualBorderedIntrinsicFibre.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-pointwise-binomial-count-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_pointwise_binomial_count",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualPointwiseBinomialCount",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualPointwiseBinomialCount.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-source-coefficient-norm-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+        "EXT-v5-actual-source-orbital-expansion-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-original-nonseparating-volume-exists-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_source_coefficient_norm",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualCoefficientNorm",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualCoefficientNorm.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-source-exceptional-radon-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-smooth-chebyshev-approximation-001",
+        "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+        "EXT-v5-actual-source-coefficient-norm-001",
+        "EXT-v5-actual-source-first-correction-polynomiality-001",
+        "EXT-v5-actual-source-orbital-expansion-001",
+        "EXT-v5-numerical-nonseparating-first-residual-limit-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-original-nonseparating-volume-exists-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_source_exceptional_radon",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualExceptionalRadon",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualExceptionalRadon.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-source-first-correction-polynomiality-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+        "EXT-v5-numerical-nonseparating-first-residual-limit-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-original-nonseparating-volume-exists-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_source_first_correction_polynomiality",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualCuspQuadratic",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualCuspQuadratic.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-source-fixed-three-exceptional-measures-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-smooth-chebyshev-approximation-001",
+        "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+        "EXT-v5-actual-source-coefficient-norm-001",
+        "EXT-v5-actual-source-orbital-expansion-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-original-nonseparating-volume-exists-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_source_fixed_three_exceptional_measures",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualFixedThreeRadon",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualFixedThreeRadon.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-source-orbital-expansion-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-actual-normal-bordered-intrinsic-fibre-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-original-nonseparating-volume-exists-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.actual_source_orbital_expansion",
+        "module": "Papers.WP.Proof.External.Classical.HuangActualExpansion",
+        "path": "Papers/WP/Proof/External/Classical/HuangActualExpansion.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-pants-bottom-eigenvalue-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.pants_bottom_eigenvalue",
+        "module": "Papers.WP.Proof.Spectral.Classical.PantsBottomEigenvalue",
+        "path": "Papers/WP/Proof/Spectral/Classical/PantsBottomEigenvalue.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-pants-small-spectrum-bound-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-pants-bottom-eigenvalue-001",
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.pants_small_spectrum_bound",
+        "module": "Papers.WP.Proof.Spectral.Classical.PantsSmallSpectrum",
+        "path": "Papers/WP/Proof/Spectral/Classical/PantsSmallSpectrum.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-patterson-sullivan-spectral-bottom-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-weak-coordinate-change-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.Classical.patterson_sullivan_spectral_bottom",
+        "module": "Papers.WP.Proof.Spectral.Classical.HyperbolicSpectralBottom",
+        "path": "Papers/WP/Proof/Spectral/Classical/HyperbolicSpectralBottom.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-weak-h1-positive-minmax-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.CompactPositiveMinmax.Classical.compact_weak_h1_positive_minmax",
+        "module": "Papers.WP.Proof.Spectral.CompactPositiveMinmax.Classical",
+        "path": "Papers/WP/Proof/Spectral/CompactPositiveMinmax/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-smooth-compression-domination-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.CriticalMeanProof.smooth_compression_domination",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.SmoothCompressionClassical",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/SmoothCompressionClassical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-smooth-trace-measurable-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.CriticalMeanProof.smooth_trace_measurable",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.SmoothCompressionClassical",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/SmoothCompressionClassical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-fixed-disk-point-removability-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.CuspPointH1.Classical.fixed_disk_point_removability",
+        "module": "Papers.WP.Proof.External.Classical.CuspPointWeakH1",
+        "path": "Papers/WP/Proof/External/Classical/CuspPointWeakH1.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-numerical-nonseparating-first-residual-limit-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.NonseparatingFirstProof.numerical_nonseparating_first_residual_limit",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.NumericalNonseparatingFirst",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/NumericalNonseparatingFirst.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-nonnegative-selfadjoint-form-core-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.OperatorFormCore.Classical.nonnegative_selfAdjoint_form_core",
+        "module": "Papers.WP.Proof.Spectral.OperatorFormCore.Classical",
+        "path": "Papers/WP/Proof/Spectral/OperatorFormCore/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-positive-actual-bottom-eigenstate-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.PositiveActualGroundClassical.positive_actual_bottom_eigenstate",
+        "module": "Papers.WP.Proof.Spectral.Classical.PositiveActualGround",
+        "path": "Papers/WP/Proof/Spectral/Classical/PositiveActualGround.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-local-shifted-volume-classical-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.RetainedProof.local_shifted_volume_classical",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.LocalShiftedVolume",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/LocalShiftedVolume.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-original-nonseparating-volume-exists-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-local-shifted-volume-classical-001",
+        "EXT-v5-closed-kappa-descendant-sum-pos-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.RetainedProof.original_nonseparating_volume_exists",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.NonseparatingVolumeClassical",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/NonseparatingVolumeClassical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-full-small-regularization-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-actual-full-small-point-count-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-finite-area-eigenspaces-001",
+        "EXT-v5-finite-area-subquarter-finite-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-hecke-exponent-estimates-001",
+        "EXT-v5-laplacian-selfadjoint-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-pants-bottom-eigenvalue-001",
+        "EXT-v5-pants-small-spectrum-bound-001",
+        "EXT-v5-patterson-sullivan-spectral-bottom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.SchulzePrior.full_small_regularization",
+        "module": "Papers.WP.Proof.External.Classical.SchulzeFunnel.FullSmall",
+        "path": "Papers/WP/Proof/External/Classical/SchulzeFunnel/FullSmall.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-joint-normalized-continuity-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-actual-full-small-point-count-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-finite-area-eigenspaces-001",
+        "EXT-v5-finite-area-subquarter-finite-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-hecke-exponent-estimates-001",
+        "EXT-v5-laplacian-selfadjoint-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-pants-bottom-eigenvalue-001",
+        "EXT-v5-pants-small-spectrum-bound-001",
+        "EXT-v5-patterson-sullivan-spectral-bottom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Spectral.SchulzePrior.joint_normalized_continuity",
+        "module": "Papers.WP.Proof.External.Classical.SchulzeFunnel.Continuity",
+        "path": "Papers/WP/Proof/External/Classical/SchulzeFunnel/Continuity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-local-primitive-count-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.SchulzePrior.local_primitive_count",
+        "module": "Papers.WP.Proof.External.Classical.SchulzeFunnel.PrimitiveCount",
+        "path": "Papers/WP/Proof/External/Classical/SchulzeFunnel/PrimitiveCount.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-polynomial-trace-domination-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.SharpFirstMoment.polynomial_trace_domination",
+        "module": "Papers.WP.Proof.Spectral.Huang.Classical.SharpTracePrimitives",
+        "path": "Papers/WP/Proof/Spectral/Huang/Classical/SharpTracePrimitives.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-fixed-open-pants-pi1-noncyclic-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Spectral.WaistComplement.Classical.fixed_open_pants_pi1_noncyclic",
+        "module": "Papers.WP.Proof.Spectral.Funnel.WaistFillingComplement.Classical",
+        "path": "Papers/WP/Proof/Spectral/Funnel/WaistFillingComplement/Classical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-c2-eigenfunction-local-smoothness-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.C2EigenfunctionProposal.actual_c2_eigenfunction_local_smoothness",
+        "module": "Papers.WP.Proof.Spectral.Huang.SourceEigenfunctionRealization.ClassicalRegularity",
+        "path": "Papers/WP/Proof/Spectral/Huang/SourceEigenfunctionRealization/ClassicalRegularity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-exists-real-lifting-hom-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.CoherentLift.Classical.exists_real_lifting_hom",
+        "module": "Papers.WP.Proof.External.CoherentFuchsianLift",
+        "path": "Papers/WP/Proof/External/CoherentFuchsianLift.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-rational-degree-one-loop-span-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.CoreGenerator.rational_degree_one_loop_span",
+        "module": "Papers.WP.Proof.External.RationalDegreeOneHurewicz",
+        "path": "Papers/WP/Proof/External/RationalDegreeOneHurewicz.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-completeness-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.EisensteinResidualClassical.completeness",
+        "module": "Papers.WP.Proof.External.ActualEisensteinResidualCompleteness",
+        "path": "Papers/WP/Proof/External/ActualEisensteinResidualCompleteness.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-complete-form-minmax-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.actual_complete_form_minmax",
+        "module": "Papers.WP.Proof.Geometry.ActualFermiNeumann.ApprovedActualCompleteFormMinmax",
+        "path": "Papers/WP/Proof/Geometry/ActualFermiNeumann/ApprovedActualCompleteFormMinmax.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-form-dictionary-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.actual_form_dictionary",
+        "module": "Papers.WP.Proof.Geometry.ActualFermiNeumann.ApprovedDictionaries",
+        "path": "Papers/WP/Proof/Geometry/ActualFermiNeumann/ApprovedDictionaries.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-cylinder-h1-completion-gluing-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.cylinder_h1_completion_gluing",
+        "module": "Papers.WP.Proof.Geometry.ActualFermiNeumann.ApprovedCylinderH1Trace",
+        "path": "Papers/WP/Proof/Geometry/ActualFermiNeumann/ApprovedCylinderH1Trace.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-cylinder-h1-density-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.cylinder_h1_density",
+        "module": "Papers.WP.Proof.Geometry.ActualCylinderH1Trace.ApprovedCylinderH1Density",
+        "path": "Papers/WP/Proof/Geometry/ActualCylinderH1Trace/ApprovedCylinderH1Density.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-neumann-realization-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.neumann_realization",
+        "module": "Papers.WP.Proof.Geometry.ActualFermiNeumann.ApprovedDictionaries",
+        "path": "Papers/WP/Proof/Geometry/ActualFermiNeumann/ApprovedDictionaries.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-weak-coordinate-change-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.FermiCollar.ApprovedClassical.weak_coordinate_change",
+        "module": "Papers.WP.Proof.Geometry.ActualFermiNeumann.ApprovedWeakCoordinateChange",
+        "path": "Papers/WP/Proof/Geometry/ActualFermiNeumann/ApprovedWeakCoordinateChange.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-analytic-lagrange-normalized-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.InverseCusp.Classical.analytic_lagrange_normalized",
+        "module": "Papers.WP.Proof.External.V5InverseAnalyticInputs",
+        "path": "Papers/WP/Proof/External/V5InverseAnalyticInputs.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-besselj1-positive-zero-product-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.InverseCusp.Classical.besselJ1_positive_zero_product",
+        "module": "Papers.WP.Proof.External.V5InverseAnalyticInputs",
+        "path": "Papers/WP/Proof/External/V5InverseAnalyticInputs.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-marked-parabolic-pants-transport-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.MarkedPantsTransportClassical.compact_marked_parabolic_pants_transport",
+        "module": "Papers.WP.Proof.Geometry.Classical.CompactMarkedParabolicPantsTransport",
+        "path": "Papers/WP/Proof/Geometry/Classical/CompactMarkedParabolicPantsTransport.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-small-area-container-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.NonsimpleArea.Classical.small_area_container",
+        "module": "Papers.WP.Proof.External.NonsimpleAreaContainer",
+        "path": "Papers/WP/Proof/External/NonsimpleAreaContainer.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-intrinsic-fibre-source-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-actual-all-face-joint-borel-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-raw-fricke-standard-borel-001",
+        "EXT-v5-reference-pants-finite-type-001",
+        "EXT-v5-unmarked-fricke-countably-separated-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-small-area-container-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.NonsimpleFunctional.Classical.intrinsic_fibre_source",
+        "module": "Papers.WP.Proof.External.SourceIdentifiedIntrinsicFibre",
+        "path": "Papers/WP/Proof/External/SourceIdentifiedIntrinsicFibre.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-parabolic-tail-in-core-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.ParabolicCoreTailClassical.actual_parabolic_tail_in_core",
+        "module": "Papers.WP.Proof.Geometry.Classical.ParabolicCoreTail",
+        "path": "Papers/WP/Proof/Geometry/Classical/ParabolicCoreTail.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-eisenstein-residue-gram-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.RegularizedHeat.Classical.actual_eisenstein_residue_gram",
+        "module": "Papers.WP.Proof.External.ActualResidualScattering",
+        "path": "Papers/WP/Proof/External/ActualResidualScattering.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-full-small-point-count-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-finite-area-eigenspaces-001",
+        "EXT-v5-finite-area-subquarter-finite-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.RegularizedHeat.Classical.actual_full_small_point_count",
+        "module": "Papers.WP.Proof.External.ActualResidualScattering",
+        "path": "Papers/WP/Proof/External/ActualResidualScattering.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-residual-pole-decomposition-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-weak-coordinate-change-001",
+        "EXT-v5-actual-critical-scattering-positive-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.RegularizedHeat.Classical.actual_residual_pole_decomposition",
+        "module": "Papers.WP.Proof.External.ActualResidualScattering",
+        "path": "Papers/WP/Proof/External/ActualResidualScattering.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-selberg-heat-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-weak-coordinate-change-001",
+        "EXT-v5-actual-full-small-point-count-001",
+        "EXT-v5-actual-residual-pole-decomposition-001",
+        "EXT-v5-actual-critical-scattering-positive-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-finite-area-eigenspaces-001",
+        "EXT-v5-finite-area-subquarter-finite-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.RegularizedHeat.Classical.actual_selberg_heat",
+        "module": "Papers.WP.Proof.External.ActualSelbergHeat",
+        "path": "Papers/WP/Proof/External/ActualSelbergHeat.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-actual-critical-scattering-positive-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-laplacian-selfadjoint-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-weak-coordinate-change-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.RegularizedHeat.CriticalScatteringClassical.actual_critical_scattering_positive",
+        "module": "Papers.WP.Proof.External.ActualCriticalScattering",
+        "path": "Papers/WP/Proof/External/ActualCriticalScattering.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-closed-kappa-descendant-sum-pos-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.ShortTight.ClassicalClosedKappa.closed_kappa_descendant_sum_pos",
+        "module": "Papers.WP.Proof.External.ClosedKappaPositivity",
+        "path": "Papers/WP/Proof/External/ClosedKappaPositivity.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-finitelygenerated-core-geometry-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Stage1.StrongFGCore.Classical.finitelyGenerated_core_geometry",
+        "module": "Papers.WP.Proof.Geometry.FinitelyGeneratedCore.StrongClassical",
+        "path": "Papers/WP/Proof/Geometry/FinitelyGeneratedCore/StrongClassical.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-collared-small-regular-neighborhood-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-planar-invariance-of-domain-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.SupportRelativeClassical.collared_small_regular_neighborhood",
+        "module": "Papers.WP.Proof.External.GeodesicCollaredRegularNeighborhood",
+        "path": "Papers/WP/Proof/External/GeodesicCollaredRegularNeighborhood.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-subsurface-relative-exterior-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-planar-invariance-of-domain-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.SupportRelativeClassical.compact_subsurface_relative_exterior",
+        "module": "Papers.WP.Proof.External.RelativeCompactSubsurfaceComplement",
+        "path": "Papers/WP/Proof/External/RelativeCompactSubsurfaceComplement.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-eigenspace-carrier-eq-pde-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.ActualOperator.eigenspace_carrier_eq_pde",
+        "module": "Papers.WP.Proof.Spectral.V5LaplacianClassicalBridges",
+        "path": "Papers/WP/Proof/Spectral/V5LaplacianClassicalBridges.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-finite-area-eigenspaces-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.ActualOperator.finite_area_eigenspaces",
+        "module": "Papers.WP.Proof.Spectral.V5FiniteAreaSpectralStatements",
+        "path": "Papers/WP/Proof/Spectral/V5FiniteAreaSpectralStatements.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-finite-area-noncompact-spectrum-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.ActualOperator.finite_area_noncompact_spectrum",
+        "module": "Papers.WP.Proof.Spectral.V5FiniteAreaSpectralStatements",
+        "path": "Papers/WP/Proof/Spectral/V5FiniteAreaSpectralStatements.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-finite-area-subquarter-finite-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.ActualOperator.finite_area_subquarter_finite",
+        "module": "Papers.WP.Proof.Spectral.V5FiniteAreaSpectralStatements",
+        "path": "Papers/WP/Proof/Spectral/V5FiniteAreaSpectralStatements.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-laplacian-selfadjoint-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.ActualOperator.laplacian_selfAdjoint",
+        "module": "Papers.WP.Proof.Spectral.V5LaplacianClassicalBridges",
+        "path": "Papers/WP/Proof/Spectral/V5LaplacianClassicalBridges.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-compact-distribution-cauchy-jump-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.compact_distribution_cauchy_jump",
+        "module": "Papers.WP.Proof.Spectral.V5CauchyJumpStatements",
+        "path": "Papers/WP/Proof/Spectral/V5CauchyJumpStatements.lean"
+      }
+    },
+    {
+      "id": "EXT-v5-hecke-exponent-estimates-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Task2.CriticalMoving.hecke_exponent_estimates",
+        "module": "Papers.WP.Proof.Spectral.Hecke.ClassicalEstimates",
+        "path": "Papers/WP/Proof/Spectral/Hecke/ClassicalEstimates.lean"
+      }
+    },
+    {
+      "id": "OBJ-v5-stable-dm-moduli-001",
+      "type": "OBJ",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001",
+        "IFACE-v5-external-dmclasses-carrier-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "IFACE-v5-external-dmclasses-algebra-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-dimension-vanish-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.actual_dm_pairing",
+        "module": "Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPActualFields",
+        "path": "Papers/WP/Proof/AlgebraicGeometry/ActualStableRealJointWPActualFields.lean"
+      }
+    },
+    {
+      "id": "OBJ-v5-actual-hyperbolic-objects-001",
+      "type": "OBJ",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-bordered-geodesic-classics-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-planar-invariance-of-domain-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Stage1.NativeQuotient.quotientClassicalGeometry",
+        "module": "Papers.WP.Proof.Geometry.NativeQuotientGeometry.Complete",
+        "path": "Papers/WP/Proof/Geometry/NativeQuotientGeometry/Complete.lean"
+      }
+    },
+    {
+      "id": "OBJ-v5-wp-moduli-measure-001",
+      "type": "OBJ",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-actual-hyperbolic-objects-001",
+        "IFACE-v5-reference-marking-action-001",
+        "IFACE-v5-reference-marking-orbit-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.GenuineChildCut.exists_actual_stable_WP_measure",
+        "module": "Papers.WP.Proof.Local.GenuineCutModuli.ActualStableWPMeasure",
+        "path": "Papers/WP/Proof/Local/GenuineCutModuli/ActualStableWPMeasure.lean"
+      }
+    },
+    {
+      "id": "OBJ-v5-actual-spectral-operators-001",
+      "type": "OBJ",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-actual-hyperbolic-objects-001",
+        "EXT-v5-nonnegative-selfadjoint-form-core-001",
+        "EXT-v5-actual-form-dictionary-001",
+        "EXT-v5-weak-coordinate-change-001",
+        "EXT-v5-eigenspace-carrier-eq-pde-001",
+        "EXT-v5-laplacian-selfadjoint-001"
+      ],
+      "lean": null
+    },
+    {
+      "id": "OBJ-v5-actual-probability-spaces-001",
+      "type": "OBJ",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001",
+        "OBJ-v5-actual-hyperbolic-objects-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.GenuineChildCut.actualRandomGeometryProbabilitySpaces",
+        "module": "Papers.WP.Proof.RandomGeometry.ActualBorderedProbability.ActualRandomGeometryProbabilitySpaces",
+        "path": "Papers/WP/Proof/RandomGeometry/ActualBorderedProbability/ActualRandomGeometryProbabilitySpaces.lean"
+      }
+    },
+    {
+      "id": "TGT-v5-m1-step4-001",
+      "type": "TGT",
+      "status": "resolved",
+      "dependencies": [
+        "EXT-v5-riemann-disk-biholomorphism-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.EndpointCuts.sourceFiniteCutM1Step4_actual",
+        "module": "Papers.WP.Proof.Critical.SupercriticalEndpoint.PruningM1TerminalInputs",
+        "path": "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningM1TerminalInputs.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-reference-geometric-marking-group-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.WPSource.actualGeometricMarkingGroup",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.ActualGeometricMarkingGroup",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/ActualGeometricMarkingGroup.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-symmetry-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-psi-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.symmetry",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-base1-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.PsiTheory.base₁",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-dvv-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-stable-dm-moduli-001",
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-psitheory-symmetry-001",
+        "IFACE-v5-psitheory-string-001",
+        "IFACE-v5-psitheory-dilaton-001",
+        "OBJ-v5-wp-moduli-measure-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "IFACE-v5-psitheory-vanish-001",
+        "IFACE-v5-external-weilpeterssongeometry-wpmeasure-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-psitheory-base0-001",
+        "IFACE-v5-psitheory-base1-001",
+        "IFACE-v5-external-dmclasses-dimension-vanish-001",
+        "IFACE-v5-external-dmclasses-carrier-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "IFACE-v5-external-weilpeterssongeometry-finite-volume-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-intersectionrealization-classes-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.dvv",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-string-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-psitheory-symmetry-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.string",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-dilaton-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-psitheory-symmetry-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.dilaton",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-base0-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.PsiTheory.base₀",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-vanish-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-psi-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.vanish",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-psitheory-psi-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-psi-001"
+      ],
+      "lean": {
+        "declaration": "WP.PsiTheory.psi",
+        "module": "Papers.WP.Proof.Statements.IntersectionInterface",
+        "path": "Papers/WP/Proof/Statements/IntersectionInterface.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-algebra-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-ring-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.algebra",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-wpclass-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-stable-dm-moduli-001",
+        "IFACE-v5-external-dmclasses-carrier-001",
+        "IFACE-v5-external-dmclasses-algebra-001",
+        "OBJ-v5-wp-moduli-measure-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-weilpeterssongeometry-wpmeasure-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "IFACE-v5-external-weilpeterssongeometry-moduli-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.wpClass",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-kappa1-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-carrier-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.kappa₁",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-wolpert-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-stable-dm-moduli-001",
+        "IFACE-v5-external-dmclasses-wpclass-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-carrier-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.wolpert",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-dimension-vanish-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-kappa1-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.dimension_vanish",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-ring-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-carrier-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.ring",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-integral-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-algebra-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.integral",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-carrier-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.External.DMClasses.Carrier",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-dmclasses-psi-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-carrier-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.DMClasses.psi",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.IntersectionRealization.kappa_psi_transform",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-intersectionrealization-classes-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-stable-dm-moduli-001",
+        "IFACE-v5-external-dmclasses-wpclass-001",
+        "IFACE-v5-external-dmclasses-wolpert-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-dimension-vanish-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.IntersectionRealization.classes",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-intersectionrealization-pure-identification-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-psitheory-psi-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.IntersectionRealization.pure_identification",
+        "module": "Papers.WP.Proof.External.IntersectionTheory",
+        "path": "Papers/WP/Proof/External/IntersectionTheory.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-wpmeasure-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.wpMeasure",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-tointersectionrealization-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001",
+        "IFACE-v5-psitheory-dvv-001",
+        "IFACE-v5-external-intersectionrealization-classes-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "IFACE-v5-external-dmclasses-wpclass-001",
+        "IFACE-v5-external-dmclasses-wolpert-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.toIntersectionRealization",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-measurable-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.measurable",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-volume-polynomial-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001",
+        "IFACE-v5-external-weilpeterssongeometry-wpmeasure-001",
+        "IFACE-v5-external-weilpeterssongeometry-tointersectionrealization-001",
+        "IFACE-v5-external-dmclasses-wpclass-001",
+        "IFACE-v5-external-dmclasses-wolpert-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-weilpeterssongeometry-finite-volume-001",
+        "IFACE-v5-external-weilpeterssongeometry-measurable-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "IFACE-v5-psitheory-dilaton-001",
+        "IFACE-v5-psitheory-string-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "IFACE-v5-external-weilpeterssongeometry-moduli-001",
+        "IFACE-v5-external-dmclasses-dimension-vanish-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-psitheory-base0-001",
+        "IFACE-v5-psitheory-base1-001",
+        "IFACE-v5-psitheory-symmetry-001",
+        "IFACE-v5-psitheory-vanish-001",
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-psitheory-dvv-001",
+        "IFACE-v5-external-intersectionrealization-classes-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.volume_polynomial",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-finite-volume-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.finite_volume",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-external-weilpeterssongeometry-moduli-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "OBJ-v5-wp-moduli-measure-001"
+      ],
+      "lean": {
+        "declaration": "WP.External.WeilPeterssonGeometry.Moduli",
+        "module": "Papers.WP.Proof.External.WeilPeterssonGeometry",
+        "path": "Papers/WP/Proof/External/WeilPeterssonGeometry.lean"
+      }
+    },
+    {
+      "id": "ID-v5-common-realization-001",
+      "type": "ID",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-psitheory-symmetry-001",
+        "IFACE-v5-psitheory-base1-001",
+        "IFACE-v5-psitheory-dvv-001",
+        "IFACE-v5-psitheory-string-001",
+        "IFACE-v5-psitheory-dilaton-001",
+        "IFACE-v5-psitheory-base0-001",
+        "IFACE-v5-psitheory-vanish-001",
+        "IFACE-v5-psitheory-psi-001",
+        "IFACE-v5-external-dmclasses-algebra-001",
+        "IFACE-v5-external-dmclasses-wpclass-001",
+        "IFACE-v5-external-dmclasses-kappa1-001",
+        "IFACE-v5-external-dmclasses-wolpert-001",
+        "IFACE-v5-external-dmclasses-dimension-vanish-001",
+        "IFACE-v5-external-dmclasses-ring-001",
+        "IFACE-v5-external-dmclasses-integral-001",
+        "IFACE-v5-external-dmclasses-carrier-001",
+        "IFACE-v5-external-dmclasses-psi-001",
+        "IFACE-v5-external-intersectionrealization-kappa-psi-transform-001",
+        "IFACE-v5-external-intersectionrealization-classes-001",
+        "IFACE-v5-external-intersectionrealization-pure-identification-001",
+        "IFACE-v5-external-weilpeterssongeometry-wpmeasure-001",
+        "IFACE-v5-external-weilpeterssongeometry-tointersectionrealization-001",
+        "IFACE-v5-external-weilpeterssongeometry-measurable-001",
+        "IFACE-v5-external-weilpeterssongeometry-volume-polynomial-001",
+        "IFACE-v5-external-weilpeterssongeometry-finite-volume-001",
+        "IFACE-v5-external-weilpeterssongeometry-moduli-001",
+        "OBJ-v5-stable-dm-moduli-001",
+        "OBJ-v5-wp-moduli-measure-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint.Sparse.Cubic.joint_identifier",
+        "module": "Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointCubicCloseGeometry",
+        "path": "Papers/WP/Proof/AlgebraicGeometry/ActualStableRealJointCubicCloseGeometry.lean"
+      }
+    },
+    {
+      "id": "INST-v5-theorem-1-1-001",
+      "type": "INST",
+      "status": "resolved",
+      "dependencies": [
+        "ID-v5-common-realization-001",
+        "EXT-v5-exists-gikm-data-001",
+        "EXT-v5-collared-small-regular-neighborhood-001",
+        "EXT-v5-compact-subsurface-relative-exterior-001",
+        "EXT-v5-compact-test-divergence-boundary-bound-001",
+        "EXT-v5-exists-real-lifting-hom-001",
+        "EXT-v5-finitelygenerated-core-geometry-001",
+        "EXT-v5-fixed-reference-marking-001",
+        "EXT-v5-planar-invariance-of-domain-001",
+        "EXT-v5-rational-degree-one-loop-span-001",
+        "EXT-v5-retained-standard-pants-boundary-chart-001",
+        "EXT-v5-simply-connected-uniformization-001",
+        "EXT-v5-stock-half-atlas-001"
+      ],
+      "lean": {
+        "declaration": "WP.actual_theorem_one_one",
+        "module": "Papers.WP.MainResult",
+        "path": "Papers/WP/MainResult.lean",
+        "conditionalDeclaration": "WP.V5.Task2.HigherOrder.absolute_expansion"
+      }
+    },
+    {
+      "id": "EXT-v5-riemann-disk-biholomorphism-001",
+      "type": "EXT",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "OAI.StrictHotSpots.Riemann.exists_disk_biholomorphism",
+        "module": "Vendor.RiemannMapping.Biholomorphic",
+        "path": "Vendor/RiemannMapping/Biholomorphic.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-reference-marking-action-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [
+        "IFACE-v5-reference-geometric-marking-group-001"
+      ],
+      "lean": {
+        "declaration": "WP.V5.Local.WPSource.actualInversePrecompositionAction",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.ActualGeometricMarkingGroup",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/ActualGeometricMarkingGroup.lean"
+      }
+    },
+    {
+      "id": "IFACE-v5-reference-marking-orbit-001",
+      "type": "IFACE",
+      "status": "resolved",
+      "dependencies": [],
+      "lean": {
+        "declaration": "WP.V5.Local.WPSource.actualOrbitDictionary",
+        "module": "Papers.WP.Proof.Local.WeilPetersson.ActualGeometricMarkingGroup",
+        "path": "Papers/WP/Proof/Local/WeilPetersson/ActualGeometricMarkingGroup.lean"
+      }
+    }
+  ]
+}

@@ -14,5 +14,12 @@ def main (args : List String) : IO UInt32 := do
     for mode in ["html-multi", "html-single"] do
       let dir := output / mode / "source"
       IO.FS.createDirAll dir
-      IO.FS.writeBinFile (dir / "paper.pdf") (← IO.FS.readBinFile "source/paper.pdf")
+      for name in ["paper.pdf", "paper-v5.pdf", "paper_v5_new.pdf",
+          "paper-v5-author-V4-2026-12-01.pdf"] do
+        IO.FS.writeBinFile (dir / name) (← IO.FS.readBinFile ((System.FilePath.mk "source") / name))
+      let texDir := dir / "arxiv-v5"
+      IO.FS.createDirAll texDir
+      for entry in ← (System.FilePath.mk "source/arxiv-v5").readDir do
+        if entry.path.extension == some "tex" then
+          IO.FS.writeBinFile (texDir / entry.fileName) (← IO.FS.readBinFile entry.path)
   return result

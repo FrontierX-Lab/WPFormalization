@@ -1,7 +1,7 @@
 name = "WPFormalization"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["WPFormalization", "WPBlueprint"]
+defaultTargets = ["Common", "Math.Analysis", "Math.Geometry", "Math.Probability", "Math.Topology"]
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -15,6 +15,11 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.34.1"
 
+[[require]]
+name = "hatcher"
+git = "https://github.com/Deicyde/hatcher-at.git"
+rev = "ba282e1196da6f1eff318f913a4b95b7a95532ea"
+
 [[lean_lib]]
 name = "WPFormalization"
 
@@ -25,6 +30,73 @@ rev = "a1cf70667112dcffe15faea9f8783e63dd9644e8"
 
 [[lean_lib]]
 name = "WPBlueprint"
+
+[[lean_lib]]
+name = "WPMonitor"
+
+[[lean_lib]]
+name = "Papers.WP"
+roots = ["Papers.WP.Main", "Papers.WP.MainResult", "Papers.WP.Proof"]
+globs = ["Papers.WP.Main", "Papers.WP.MainResult", "Papers.WP.Proof.*", "Papers.WP.Challenge.+"]
+
+[[lean_lib]]
+name = "Common"
+globs = ["Common.+"]
+
+[[lean_lib]]
+name = "Math.Analysis"
+globs = ["Math.Analysis.+"]
+
+[[lean_lib]]
+name = "Math.Geometry"
+globs = ["Math.Geometry.+"]
+
+[[lean_lib]]
+name = "Math.Probability"
+globs = ["Math.Probability.+"]
+
+[[lean_lib]]
+name = "Math.Topology"
+globs = ["Math.Topology.+"]
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "WPArchive"
+srcDir = "Archive"
+roots = ["V3.Blueprint"]
+globs = ["V3.Blueprint.+"]
+
+# The established subject commands remain available through the forwarding modules.
+[[lean_lib]]
+name = "WPFormalization.Analysis"
+globs = ["WPFormalization.Analysis.+"]
+
+[[lean_lib]]
+name = "WPFormalization.Geometry"
+globs = ["WPFormalization.Geometry.+"]
+
+[[lean_lib]]
+name = "WPFormalization.Local"
+globs = ["WPFormalization.Local.+"]
+
+[[lean_lib]]
+name = "WPFormalization.Probability"
+globs = ["WPFormalization.Probability.+"]
+
+[[lean_lib]]
+name = "WPFormalization.RandomGeometry"
+globs = ["WPFormalization.RandomGeometry.+"]
+
+[[lean_lib]]
+name = "WPFormalization.Spectral"
+globs = ["WPFormalization.Spectral.+"]
+
+[[lean_lib]]
+name = "WPFormalization.Topology"
+globs = ["WPFormalization.Topology.+"]
 
 [[require]]
 name = "plausible"

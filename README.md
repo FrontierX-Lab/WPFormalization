@@ -1,59 +1,61 @@
 # WPFormalization
 
-A Lean 4 and Mathlib formalization of Li–Wang's [*Uniform large-genus asymptotics of Weil–Petersson volumes*](https://arxiv.org/abs/2610.35492).
+Lean 4 proofs for [*Uniform large-genus asymptotics of Weil–Petersson volumes*](https://arxiv.org/abs/2610.35492v5), version 5.
 
-**Full dependency graph**
+[Theorem 1.1](Papers/WP/MainResult.lean#L12) · [Results by paper number](docs/RESULTS.md) · [Verification and scope](docs/VERIFICATION.md) · [中文导读](docs/README.zh-CN.md)
 
-[![Full Blueprint dependency graph](docs/assets/dependency-graph.svg)](docs/assets/dependency-graph.svg)
+**Stage two passed the project's G2 checks.** All 689 results classified as `paper_new` have status `VERIFIED`. The registry also contains 327 entries outside that set. The [G2 record](audit/g2.json) covers the registered checks. The [scope notes](docs/VERIFICATION.md) explain the manuscript revisions and the limits of the correspondence.
 
-## Stage one: current results
+## Read the proof
 
-Stage one is complete: the paper's core proofs have been formalized under explicitly registered classical premises. The formalization covers all 57 numbered results and the registered additional derivations, comprising 92 result targets. Of these, 7 are proved without unproved external inputs, and 85 have conditional proofs. The [target table](docs/TARGETS.md) relates the paper's statements to their Lean declarations.
+Theorem 1.1 gives an expansion of the normalized Weil–Petersson volume at large genus, uniformly in the number of cusps. The factorial bound on the remainder yields an exponentially small error when the truncation order grows linearly with the genus.
 
-The project has passed `lake build`, an axiom-dependency audit, and an audit of explicit theorem parameters, with no unregistered uses of `sorry` or additional mathematical axioms found. See the [audit summary](audit/summary.json) and [validation record](audit/validation.json). Some classical proofs, the construction of the intended geometric objects, and their compatibility remain outstanding; the current result is therefore a conditional formalization.
+1. Read the [quantified statement](Papers/WP/Challenge/Main.lean#L16) for an intersection theory and a geometric model.
+2. Follow [the geometric construction](Papers/WP/Main.lean#L16) to see which objects realize those parameters.
+3. Inspect [`WP.actual_theorem_one_one`](Papers/WP/MainResult.lean#L12) and the [cutoff at ⌊tg⌋](Papers/WP/MainResult.lean#L18). The latter works for every sufficiently small positive `t`.
 
-Build with the versions pinned in `lean-toolchain` and `lake-manifest.json`:
+## Check a checkout
 
-```bash
+Run these commands at the repository root. The first check uses Python 3.9+ and the files in this checkout. It checks the snapshot and recorded evidence without compiling Lean.
+
+```sh
+python3 scripts/check_release.py
+python3 scripts/lookup.py 1.1
+```
+
+For a Lean build, use elan with the [pinned toolchain](lean-toolchain) and [dependency revisions](lake-manifest.json). The first build needs network access and substantial local storage.
+
+```sh
 lake exe cache get
-lake build
+lake build +Papers.WP.MainResult
+lake env lean --stdin <<'LEAN'
+import Papers.WP.MainResult
+#check WP.actual_theorem_one_one
+#print axioms WP.actual_theorem_one_one
+#print axioms WP.actual_theorem_one_one_linear_floor
+LEAN
 ```
 
-Run `./scripts/ci-blueprint.sh` for the full checks; Python 3 and Node.js are also required.
-
-## Interactive Blueprint
-
-After building the project, run the following commands from the repository root:
-
-```bash
-lake exe vbp build
-python3 scripts/export_blueprint.py
-python3 -m http.server 8000 --bind 127.0.0.1 --directory blueprint
-```
-
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The first export requires network access.
-
-## Stage two: remaining work
-
-Stage two aims to remove the unproved external dependencies and obtain complete proofs about the mathematical objects in the paper. The project registers 77 groups of external dependencies: 27 groups contain a total of 38 uses of `sorry`, and 50 groups supply assumptions through explicit interfaces. The remaining work falls into three categories.
-
-### 1. Complete the proofs of classical results
-
-Reuse Mathlib and other existing formalizations wherever possible to prove the required results on intersection numbers, Gamma and Bessel functions, complex analysis, Painlevé I, classical volume estimates, and probability limits. Replace each deferred `sorry` with a proof that respects the registered hypotheses, normalizations, and range of validity.
-
-### 2. Construct the intended mathematical objects and implement the interfaces
-
-Construct the relevant Deligne–Mumford moduli spaces, psi and kappa classes, integration, Weil–Petersson measures, hyperbolic surfaces, geodesics, and spectra. Prove that these objects satisfy the existing abstract interfaces. Declaring an interface does not construct an instance for the intended objects; these constructions are part of stage two.
-
-### 3. Establish compatibility and instantiate the main theorems
-
-Realize the intersection, volume, curve, cutting, spectral, and probability interfaces on a common family of mathematical objects. Prove the required identifications, normalizations, and compatibility results, then instantiate the conditional theorems to recover the paper's geometric conclusions. Finally, repeat the full build, axiom and explicit-premise audits, and comparison of every target with the paper to verify that no unproved mathematical assumptions specific to the project remain.
-
-The following documents organize these tasks:
-
-| Document | Purpose |
+| Goal | Command |
 | --- | --- |
-| [Classical results](docs/CLASSICAL_RESULTS.md) | Records the precise statements, hypotheses, references, and uses of all external dependencies, including deferred proofs and explicit interfaces. |
-| [Remaining infrastructure](docs/INFRASTRUCTURE.md) | Lists the outstanding proofs, object constructions, and compatibility requirements for stage two. |
+| Compile the paper library | `lake build Papers.WP` |
+| Compile the 1,062 targets in the archived build list | `python3 scripts/check_release.py --build` |
+| Compile the Verso blueprint | `lake build WPBlueprint` |
+| Check the vendored Jordan–Schönflies sources | `python3 scripts/check_planar_jordan_vendor.py` |
 
-Licensed under the [MIT License](LICENSE).
+Bare `lake build` selects only the shared default libraries. Rebuilding the recorded targets is one part of the original [verification process](docs/VERIFICATION.md).
+
+## Source map
+
+| Location | Contents |
+| --- | --- |
+| [Papers/WP/Proof](Papers/WP/Proof) | Proof modules, geometric realizations and applications |
+| [Common](Common) and [Math](Math) | Shared infrastructure and mathematical libraries |
+| [WPBlueprint](WPBlueprint/Blueprint.lean) | Verso chapters and dependency references |
+| [WPFormalization](WPFormalization) | Compatibility imports for earlier names. See [module migration](MIGRATION.md). |
+| [audit](audit) | Targets, declarations, obligations, dependencies, source hashes and recorded checks |
+| [Vendor](Vendor/README.md) | Adapted upstream Lean sources with attribution and licenses |
+
+The [earlier v3 stage-one snapshot](https://github.com/FrontierX-Lab/WPFormalization/tree/a4cbfea43f77f03170195cdf3518333b8576f5c2) is preserved in Git history. This branch contains the v5 buildable snapshot, its verification data and reading guides. Paper attachments, generated sites and local build products are omitted.
+
+See the [repository license](LICENSE) and the [third-party notices](Vendor/README.md).

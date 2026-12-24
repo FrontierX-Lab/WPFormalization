@@ -1,0 +1,37 @@
+{
+  "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthCoefficients.checkpoint.json": {
+    "sha256": "2bf8f2fb404297a5f86cd5eb46b980c32dcbdd9adf0548a6f3875f39cd189d07",
+    "importer": "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthCoefficients.lean",
+    "sourceSha256": "e9e1226ac32ead91f6469a2da466a85e2b3bd5b7a9b41dc0fa4c4fbc9eedc4e7"
+  },
+  "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthOrbit.checkpoint.json": {
+    "sha256": "ba9de47af3821a24fb6fcf0349d14dce7e9c5c626ecceb59a1dd55d1ffd984be",
+    "importer": "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthOrbit.lean",
+    "sourceSha256": "01300e836155a9ec15d559d49f150e1d4db48ddc20d5db78d718ef8d51d25f39"
+  },
+  "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthSkeleton.checkpoint.json": {
+    "sha256": "28fe15642e24a6ae7deb4fc47a1530eb7d813824a125643e049dfcb5db2a3f93",
+    "importer": "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningDepthSkeleton.lean",
+    "sourceSha256": "bd97245eb6544107de1771f203f660c65b88f3c5ad52aa6f4c19bc883b04c649"
+  },
+  "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningRegions.checkpoint.json": {
+    "sha256": "f04633428534d5208c4526152b3ce0d3f398057a3ae4cd77c0a4622511f0f1a9",
+    "importer": "Papers/WP/Proof/Critical/SupercriticalEndpoint/PruningRegions.lean",
+    "sourceSha256": "5da81cda69aad56017c7dffd50dcac59919c4cb7e17e1ca2c9e3551623508366"
+  },
+  "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicGraph.checkpoint.json": {
+    "sha256": "4d36818c8b9b30df5f077ecb4ba9fa4a7787a5c06f68396e3f5e05a79a16386d",
+    "importer": "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicGraph.lean",
+    "sourceSha256": "f54c57c2fe9cb5d8cd86b233e763c00e05c4a24c5cabadd79a4fb2a3c29fa1f7"
+  },
+  "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicPhysical.checkpoint.json": {
+    "sha256": "ccb6f63574b9768ac78997794abebe93f823ae6865dc13979fa49127668a9129",
+    "importer": "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicPhysical.lean",
+    "sourceSha256": "ba82f88fa87dd183ddbc9ea54c5f1fbedc3a52c7f437e85f2e570c911f912363"
+  },
+  "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicReduction.checkpoint.json": {
+    "sha256": "38454e06e348a5736aa471938441e5d9da12c5e3c4afa2ca6992e4daf372a902",
+    "importer": "Papers/WP/Proof/Spectral/Cheeger/RelativeGeodesicReduction.lean",
+    "sourceSha256": "16f1ea284469b1273ed718ab16e5b31dd906d1e999a9b73ba9d97d83c9f38b5e"
+  }
+}

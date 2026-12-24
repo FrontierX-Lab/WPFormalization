@@ -1,2 +1,9 @@
-# Frozen declaration headers preserve original whitespace.
-audit/*-frozen-type.txt -whitespace
+# Checkouts must reproduce the bytes used for the source manifest.
+*.lean -text
+*.checkpoint.json -text
+lake-manifest.json -text
+lean-toolchain -text
+lakefile.toml -text
+audit/* text eol=lf
+*.py text eol=lf
+*.md text eol=lf

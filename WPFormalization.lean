@@ -1,2 +1,3 @@
-import WPFormalization.Basic
-import WPFormalization.Statements
+import Papers.WP.Proof
+
+/-! Compatibility module. See MIGRATION.md for the canonical source path. -/

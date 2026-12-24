@@ -1,0 +1,75 @@
+import Papers.WP.Proof.Local.TwoRootSourceWeights.Source
+import Papers.WP.Proof.Local.FullTwoCarrierSource.EmptyVectors
+
+/-! Discharge the actual constant-on-complete-matching weight condition:
+the original pieceWP product equals the independent joint allocation kernel. -/
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+universe u v w
+open Set MeasureTheory
+open scoped UpperHalfPlane MatrixGroups Classical ENNReal BigOperators
+namespace WP.V5.Stage1.FullPairSource
+open WP.External WP.External.HyperbolicPacking WP.External.ShortFillingGeometry
+open WP.V5.Local WP.V5.Local.Joint WP.V5.Local.Representation
+open WP.V5.Local.WPSource WP.V5.Local.BorderedWP WP.V5.Local.BorderedSource WP.V5.Local.TupleIntegral
+open WP.V5.ActualSignedFibre WP.V5.ActualCutFibres WP.V5.RawFibre WP.V5.GenuineChildCut
+open WP.V5.Local.CutSlot WP.V5.Stage1.CutBoundary WP.V5.SourceSlotRealization WP.V5.CutEdgeReindex
+open WP.V5.ActualSupportFunctor WP.V5.Stage1.JointMatching
+open WP.V5.CutSupport
+open WP.V5.Stage1.PairSourceWeight WP.V5.Stage1.PairSigned
+open WP.V5.Stage1.TwoRootSkeleton
+open WP.V5.Stage1.TwoRootContraction WP.V5.Stage1.FullJointMatching
+variable {P : WP.PsiTheory} {G : WeilPeterssonGeometry.{u,v} P}
+  {H : HyperbolicCurveGeometry.{u,v,w} G} {A : AmbientRealization H} {hcA : CompleteAmbient A}
+  {SB : SourceBundle A hcA} (W0 : ClassicalWPSource SB) (S0 : ClassicalBorderedSlices W0)
+  (F : FibreFamily G)
+  (hF : ∀(g n : ℕ)(st : WP.Stable g n)(L : Fin n→ℝ)(hL : ∀i,0≤L i)
+    (R : ℝ)(hR : 0≤R)(j : ℕ)(hj : 0<j)(f : BorelWindowTest R j)
+    (rho : MarkedRepresentation (W0.typeData g n st).referencePeripheral L),
+    F g n st L hL R hR j hj f ((S0.typeSource g n st).toOriginal L hL (toModuli rho))=
+      signedFibre (representedCoreGroup (W0.typeData g n st).referencePeripheral L rho)
+        R j (extendWindowTest f.val))
+
+include hF in
+/-- Genuine same-piece source product in the previously omitted b=0 branch.
+The full matching forces exactly the two original roots; outside mass is
+one by proof. Shared physical seams retain ONE coordinate and Jacobian. -/
+theorem actual_empty_matching_source_product {n r k1 k2:ℕ}
+    (D:MulticurveCutData n r)(st:∀v,WP.Stable (D.genus v) (D.boundaryCount v))
+    (c d:Fin D.components)(p:WP.V5.SourceUnbox.FullSlotPattern (k1+k2))
+    (hEmpty:p.blocks=∅)(M:EmptyMatching D c d p hEmpty)(x:PositiveLengths r)
+    (R S:ℝ)(hR:0≤R)(hS:0≤S)(j k:ℕ)(hj:0<j)(hk:0<k)
+    (f:BorelWindowTest R j)(q:BorelWindowTest S k):
+    Integrable (fun Y:PieceTuple (G:=G) D x.val=>
+      signedCoordinate W0 S0 D st R j f.val x c (Y c)*
+        signedCoordinate W0 S0 D st S k q.val x d (Y d)) (pieceWP (G:=G) D x.val) ∧
+    (∫Y:PieceTuple (G:=G) D x.val,
+      signedCoordinate W0 S0 D st R j f.val x c (Y c)*
+        signedCoordinate W0 S0 D st S k q.val x d (Y d) ∂pieceWP (G:=G) D x.val)=
+      sourceWPIntegral F (D.genus c) (cuspCount D c) k1
+        (stable_cusp_first D c (emptyPhysicalFirst D c d p hEmpty M) (st c))
+        (emptyFirstSourceLengths p hEmpty (positiveLengthEquiv M.2.1.symm x)).val
+        (emptyFirstSourceLengths p hEmpty (positiveLengthEquiv M.2.1.symm x)).property R hR j hj f*
+      sourceWPIntegral F (D.genus d) (cuspCount D d) k2
+        (stable_cusp_first D d (emptyPhysicalSecond D c d p hEmpty M) (st d))
+        (emptySecondSourceLengths p hEmpty (positiveLengthEquiv M.2.1.symm x)).val
+        (emptySecondSourceLengths p hEmpty (positiveLengthEquiv M.2.1.symm x)).property S hS k hk q:=by
+  have hout:(Finset.univ.erase c).erase d=∅:=by
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro v hv
+    obtain ⟨hvd,hv⟩:=Finset.mem_erase.mp hv
+    obtain ⟨hvc,_⟩:=Finset.mem_erase.mp hv
+    rcases emptyMatching_all_roots D c d p hEmpty M v with h|h
+    · exact hvc h
+    · exact hvd h
+  have h:=actual_two_source_root_integrals W0 S0 F hF D st c d
+    (empty_matching_roots_distinct D c d p hEmpty M)
+    (emptyPhysicalFirst D c d p hEmpty M) (emptyPhysicalSecond D c d p hEmpty M)
+    x R S hR hS j k hj hk f q
+  simpa only [hout,Finset.prod_empty,one_mul,
+    empty_first_source_vector p hEmpty D c d M x,
+    empty_second_source_vector p hEmpty D c d M x] using h
+
+end WP.V5.Stage1.FullPairSource

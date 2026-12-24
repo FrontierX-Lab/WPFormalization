@@ -1,0 +1,3 @@
+import Papers.WP.Proof.RandomGeometry.V5BCNative.LegacyBase.BCPrefixCoding
+
+/-! Compatibility module. See MIGRATION.md for the canonical source path. -/

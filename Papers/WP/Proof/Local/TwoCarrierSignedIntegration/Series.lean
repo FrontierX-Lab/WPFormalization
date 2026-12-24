@@ -1,0 +1,63 @@
+import Papers.WP.Proof.Local.TwoCarrierSignedIntegration.ExteriorSeries
+import Papers.WP.Proof.Local.TwoCarrierSignedIntegration.EmptySeries
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+universe u v w z
+open Set MeasureTheory
+open scoped UpperHalfPlane MatrixGroups Classical ENNReal BigOperators
+namespace WP.V5.Stage1.PairSignedIntegral
+open WP.External WP.External.HyperbolicPacking
+open WP.V5.Local WP.V5.Local.Joint WP.V5.Local.Representation WP.V5.Local.TupleIntegral
+open WP.V5.Local.WPSource WP.V5.Local.BorderedWP WP.V5.Local.BorderedSource
+open WP.V5.RawFibre WP.V5.ActualSignedFibre WP.V5.ActualCutFibres WP.V5.GenuineChildCut
+open WP.V5.SourceUnbox WP.V5.SourceSlotRealization WP.V5.Local.CutSlot WP.V5.CutSupport
+open WP.V5.Stage1.FullJointMatching WP.V5.Stage1.FullPairAdmissible WP.V5.CutEdgeReindex
+variable {P:WP.PsiTheory}{G:WeilPeterssonGeometry.{u,v} P}
+ {H:HyperbolicCurveGeometry.{u,v,w} G}{A:AmbientRealization H}{hcA:CompleteAmbient A}
+ {SB:SourceBundle A hcA}(W0:ClassicalWPSource SB)(S0:ClassicalBorderedSlices W0)
+ (F:FibreFamily G)
+ (hF:∀(g n:ℕ)(st:WP.Stable g n)(L:Fin n→ℝ)(hL:∀i,0≤L i)
+   (R:ℝ)(hR:0≤R)(j:ℕ)(hj:0<j)(f:BorelWindowTest R j)
+   (rho:MarkedRepresentation (W0.typeData g n st).referencePeripheral L),
+   F g n st L hL R hR j hj f ((S0.typeSource g n st).toOriginal L hL (toModuli rho))=
+     signedFibre (representedCoreGroup (W0.typeData g n st).referencePeripheral L rho)
+       R j (extendWindowTest f.val))
+
+
+
+
+
+
+
+
+
+open WP.V5.Stage1.PairWhole
+include hF in
+/-- Exact flattening of all original codes; all root guards, cusp
+multinomials and both ordered slot factorials remain in the kernels. -/
+theorem complete_NN_series (g n M:ℕ)
+    (R S:ℝ)(hR:0≤R)(hS:0≤S)(j k:ℕ)(hj:0<j)(hk:0<k)
+    (f:BorelWindowTest R j)(q:BorelWindowTest S k):
+    (∑'i:PrintedTermIndex n M,nnTermIntegral F g n M R S hR hS j k hj hk f q i)=
+      (ENNReal.ofReal (cuspVolume G g n))⁻¹*
+        wholePrintedAllocationIntegral F g n M R S hR hS j k hj hk f q:=by
+  rw [ENNReal.summable.tsum_sum ENNReal.summable]
+  simp only [ExteriorTermIndex,EmptyTermIndex,ENNReal.tsum_sigma']
+  simp_rw [exterior_inner_NN_series W0 S0 F hF g n M,
+    show ∀k1 k2:Fin (M+3),
+      (∑'p:EmptyPatternIndex (k1.val+k2.val),∑'h0:ℕ,∑'h1:ℕ,
+        ∑'a:{a:Fin 2→₀ℕ // a∈Finset.finsuppAntidiag Finset.univ n},
+          nnTermIntegral F g n M R S hR hS j k hj hk f q (.inr ⟨k1,k2,p,h0,h1,a⟩))=
+        (ENNReal.ofReal (cuspVolume G g n))⁻¹*
+          (((k1.val.factorial:ℝ≥0∞)*(k2.val.factorial:ℝ≥0∞))⁻¹*
+            wholePrintedEmptyIntegral F g n M k1.val k2.val R S hR hS j k hj hk f q)
+      from fun k1 k2=>empty_inner_NN_series W0 S0 F hF g n M k1 k2 R S hR hS j k hj hk f q]
+  simp only [tsum_fintype]
+  unfold wholePrintedAllocationIntegral
+  rw [←Fin.sum_univ_eq_sum_range]
+  simp_rw [←Fin.sum_univ_eq_sum_range]
+  simp only [Finset.mul_sum,mul_add,Finset.sum_add_distrib]
+
+end WP.V5.Stage1.PairSignedIntegral

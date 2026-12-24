@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/glaroton/lc-analysis",
+  "commit": "0188d8946eee2bedbc1cea4ee194e0c5f454fb50",
+  "license": "Apache-2.0",
+  "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+  "notice_sha256": "35cab92a7beddf832e41e75256ca85bcafde888f278b76c8dca9b7064fba1206",
+  "lean_version": "v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "sources": [
+    {
+      "upstream_path": "LocallyConvexAnalysis/Calculus/MichalBastiani.lean",
+      "upstream_sha256": "c7127b06f363abddbe70d8c53e25455e050ddf58a6637b41cf32a34f72812697",
+      "local_path": "Vendor/SmoothODE/Calculus/MichalBastiani.lean",
+      "local_sha256": "c7127b06f363abddbe70d8c53e25455e050ddf58a6637b41cf32a34f72812697"
+    },
+    {
+      "upstream_path": "LocallyConvexAnalysis/Calculus/MBFrechet.lean",
+      "upstream_sha256": "8cd002c8d4610452eb4b907df06b971bba64bd0b67e0e687e0216161012d96ca",
+      "local_path": "Vendor/SmoothODE/Calculus/MBFrechet.lean",
+      "local_sha256": "4f5d0ee7958d7030a4faa17894161d6ea50aebd19fa0cf53a1906286bb6406a2"
+    },
+    {
+      "upstream_path": "LocallyConvexAnalysis/ODE/Quadratic.lean",
+      "upstream_sha256": "fc7e248cb87144ef2395e7d393476caa4dda4a39311539afb6ff081d7928402a",
+      "local_path": "Vendor/SmoothODE/ODE/Quadratic.lean",
+      "local_sha256": "2dfdd28a013be49fbdf691221d373c65495fa02a0260ca58fff01038fb5638fa"
+    },
+    {
+      "upstream_path": "LocallyConvexAnalysis/ODE/Flow.lean",
+      "upstream_sha256": "5a777ce26b422e29e6b9b0a2d8955f0f8bbe8f2fb16322e6c5a9551e5fcfe17a",
+      "local_path": "Vendor/SmoothODE/ODE/Flow.lean",
+      "local_sha256": "253333d5dc3a8ef82564ecde7d6d83aa6f174f542f6d8e7d28a2575929ace5ef"
+    }
+  ],
+  "adaptations": [
+    "Redirect the four upstream modules' internal imports to Vendor.SmoothODE."
+  ]
+}

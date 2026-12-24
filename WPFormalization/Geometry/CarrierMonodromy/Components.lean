@@ -1,0 +1,3 @@
+import Papers.WP.Proof.Geometry.CarrierMonodromy.Components
+
+/-! Compatibility module. See MIGRATION.md for the canonical source path. -/

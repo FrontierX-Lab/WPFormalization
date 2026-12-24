@@ -17,3 +17,6 @@ __pycache__/
 *.trace
 *.prof
 .DS_Store
+
+# Optional local paper attachments used only by WPBlueprintMain
+/source/

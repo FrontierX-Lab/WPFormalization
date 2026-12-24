@@ -1,0 +1,81 @@
+import Papers.WP.Proof.Critical.SupercriticalEndpoint.PruningFixedCapCutIntegral
+
+/-! Disintegrate the actual Q.7 cap weight through the original
+one-waist WP law with its exact outer twist and exterior masses. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+set_option maxHeartbeats 5000000
+
+open Set MeasureTheory
+open scoped UpperHalfPlane MatrixGroups ENNReal Classical BigOperators
+
+namespace WP.V5.Stage1.PruningAttachment
+
+open WP WP.External WP.External.HyperbolicPacking
+open WP.V5.Local WP.V5.Local.Representation WP.V5.Local.WPSource WP.V5.Local.Joint
+open WP.V5.Local.BorderedSource WP.V5.Local.BorderedWP
+open WP.V5.Local.ConformalWitness.ScreenedFiniteCap WP.V5.GenuineChildCut
+open WP.V5.Local.CutSlot WP.V5.ActualCutFibres WP.V5.Local.FN
+open WP.V5.Stage1.CoherentLift WP.V5.Spectral.PlanarCutoffs WP.V5.Spectral
+open WP.V5.Stage1.TrueCutRecording
+open WP.Geometry.HyperbolicCusps
+
+universe u v w
+
+local notation "CoreGroup" => {Γ : SurfaceGroup // (interior (CoreCover.coreDomain Γ.val.group)).Nonempty}
+
+variable {P : PsiTheory} {G : WeilPeterssonGeometry.{u,v} P}
+  {H : HyperbolicCurveGeometry.{u,v,w} G} {A : AmbientRealization H}
+  {hc : CompleteAmbient A} {SB : SourceBundle A hc} {W : ClassicalWPSource SB}
+  {M : HuangBorderedModuliFamily.{u,v,w} G}
+
+theorem exists_original_fixed_cap_attachment_cut_disintegration
+    (N : ClassicalBorderedWPSource W M) (hCap : ClosedPlanarBoundaryCapping) {g n : ℕ}
+    (D : MulticurveCutData n 1)
+    (st : ∀ c, Stable (D.genus c) (D.boundaryCount c)) (c : Fin D.components)
+    (hPlanar : D.genus c = 0) (hUnique : ∀ j, D.genus j = D.genus c → j = c)
+    (lab : Fin 1 ≃ CarrierSide D c) (hs : Stable 0 (cuspCount D c + 1)) (d : ℝ)
+    (β : ∀ X : G.Moduli g n (fun _ => 0),
+      Fin n ≃ ParabolicCuspClass (chosenSourceLift (A.model g n X).surface).group)
+    (hg : Stable g n) (hβ : SourceLabelsAgree A hc β W hg)
+    (h11 : (g,n) ≠ (1,1)) (h20 : (g,n) ≠ (2,0))
+    (hConn : D.ConnectedWithin Finset.univ)
+    (hEuler : (∑ j, D.genus j) + 1 + 1 = g + D.components) :
+    ∃ (f : CoreGroup → ℝ≥0∞)
+      (hfConj : ∀ Γ Δ q, Γ.val.val.group.map (MulAut.conj q).toMonoidHom = Δ.val.val.group → f Γ = f Δ)
+      (F : ∀ p : ActualPoint A hc β D d, PieceTuple (G := G) D (actualLengths A hc β D d p).val),
+      let k := cuspCount D c
+      let Ψ := cutIntrinsicNumericTest W N.slices D st f hfConj c
+      PointwiseReindexedFamily A hc β D d W N.slices st F ∧
+      (∀ (L : ℝ) (hL : 0 < L)
+        (ρ : MarkedRepresentation (W.typeData 0 (k+1) hs).referencePeripheral
+          (carrierBoundaryLengths k (fun _ : Fin 1 => L))),
+        f (representedCoreGroup _ _ ρ) =
+          nativeFixedCapAttachmentMajorant M k hs L hL d
+            (nativeSourcePoint N.slices 0 k 1 hs (fun _ => L) (fun _ => hL) ρ)) ∧
+      Measurable (trueShapeSum A hc β D d W N.slices st F Ψ) ∧
+      (∫⁻ X, trueShapeSum A hc β D d W N.slices st F Ψ X ∂G.wpMeasure g n (fun _ => 0)) =
+        (D.orientationStabilizerIndex : ℝ≥0∞)⁻¹ *
+          ∫⁻ x : PositiveLengths 1 in {x | ∀ e, x.val e ≤ d},
+            let L := x.val 0
+            let μ := G.wpMeasure 0 (k+1) (carrierBoundaryLengths k (fun _ : Fin 1 => L))
+            ((∏ j ∈ Finset.univ.erase c,
+              G.wpMeasure (D.genus j) (D.boundaryCount j) (D.boundaryLengths x.val j) univ) *
+              (∫⁻ Y, nativeFixedCapAttachmentMajorant M k hs L (x.property 0) d Y ∂μ)) *
+              ∏ e, ENNReal.ofReal (x.val e) ∂positiveLengthMeasure := by
+  obtain ⟨f,hfConj,hMeas,hInvariant,hRead,hProduct⟩ :=
+    exists_original_fixed_cap_attachment_cut_product N hCap D st c hPlanar hUnique lab hs d
+  obtain ⟨F,hF,hIntegral⟩ := WP.V5.ReindexedCut.actual_genuine_child_integration
+    A hc W N.slices D d β st hg hβ h11 h20 hConn hEuler
+  obtain ⟨hSum,_,hEq⟩ := hIntegral _ hMeas hInvariant
+  refine ⟨f,hfConj,F,hF,hRead,hSum,hEq.trans ?_⟩
+  apply congrArg ((D.orientationStabilizerIndex : ℝ≥0∞)⁻¹ * ·)
+  apply lintegral_congr
+  intro x
+  rw [hProduct x]
+
+end WP.V5.Stage1.PruningAttachment

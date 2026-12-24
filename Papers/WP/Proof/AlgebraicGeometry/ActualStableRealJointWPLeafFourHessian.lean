@@ -1,0 +1,90 @@
+import Papers.WP.Proof.AlgebraicGeometry.ActualStableRealJointWPLeafFourRatio
+
+/-! All components of the curvature in an actual four-point family. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+open WP.Geometry.Cohomology Filter
+open scoped Topology ContDiff
+
+namespace WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint
+
+open ComplexEtale MeasureTheory WP.External.TopPairing WP.External
+open OpenSmoothChartArrows WP.V5.GenuineChildCut Set
+
+variable {g n : ℕ} (hr : 2 < 2 * g + n)
+
+open WP.V5.Local WP.V5.Local.FN WP.V5.Local.Statements WP.V5.Local.Representation
+open WP.V5.Local.Joint
+open Forget Forget.Descent Pieces Pieces.Moving
+open Collision (stable_succ dimension_succ)
+open Collision.FibrePatch Forget.Fibre.System
+open Physical Physical.SmoothCurves Physical.Holonomy.Goldman.Periods
+namespace Drop
+
+attribute [local instance] finiteType
+local notation "hr₁" => stable_succ hr
+local notation "V" => RealModel (WP.dimension g n)
+local notation "Idx" => Index (families hr)
+local notation "d₀" => WP.dimension g n
+local notation "c₀" => complexify d₀
+local notation "R₀" => comparisons hr
+local notation "D₀" => dimension_succ hr
+
+open scoped Real
+
+open WP.Geometry.Prestable Physical.Boundary Surface Surface.Sphere Forget.Fibre
+open Physical.Liouville Moving.FibreIntegral Metric
+local notation "h₄" => (of_decide_eq_true rfl : 2 < 2 * 0 + 4)
+local notation "h₅" => (of_decide_eq_true rfl : 2 < 2 * 0 + 5)
+local notation "U₄" => genusZero_uniformizes h₄
+local notation "d₄" => WP.dimension 0 4
+local notation "d₅" => WP.dimension 0 5
+local notation "Q₅" => domains h₅
+local notation "B" => Model d₄ × ℂ
+local notation "R₄" => comparisons h₄
+local notation "D₄" => dimension_succ h₄
+variable {i : Index (families h₄)} {x y : Model d₄}
+local notation "Y" => Pieces.curve (domains h₄) i x
+local notation "Y'" => Pieces.curve (domains h₄) i y
+local notation "coords" => FramedChart.coordinates (domains h₄ i)
+local notation "base" => StableMarkedFamilyOver.family (Pieces.family (domains h₄) i)
+local notation "pr" => PointedPrestableFamily.projection (StableMarkedCurveFamily.prestable base)
+local notation "oldMark" => PointedPrestableFamily.marks (StableMarkedCurveFamily.prestable base)
+variable (hx : x ∈ (domains h₄ i).coordinates.domain)
+    [Smooth ((domains h₄).curve i x).prestable.projection]
+    (S : Forget.Fibre.System (forget h₄) ((domains h₄).curve i x))
+    (k : Fin S.size) {z : ℂ}
+local notation "D" => System.patch S k
+local notation "L" => Patch.sheet (D) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "H" => Patch.familyPoint (D) R₄ hx D₄ (atlas h₄) (atlas h₅)
+local notation "G" p:max => Pieces.curve (domains h₅) (Patch.i (D)) ((L) p)
+
+local notation "K" => prodJ (Hermitian.J d₄)
+
+theorem fourth_hessian_near (hz : z ∈ ball (0 : ℂ) (S.disk k).small.r) :
+    ∀ᶠ p in 𝓝 (x, z), (∀ᶠ q in 𝓝 p, offSection hx S k q) → ∀ u v : B,
+      hessian K (leafWeight fourMetric hx S k) u v p =
+      -hessian K (leafLog fourMetric hx S k) u v p := by
+  have h₁ := leaf_regular fourMetric U₄ hx S k (fun _ _ _ => rfl) hz
+  have h₂ := leaf_regular_near fourMetric U₄ hx S k (fun _ _ _ => rfl) hz
+  filter_upwards [h₁.eventually_nhds, h₂.eventually_nhds, fourth_ratio hx S k hz]
+    with p hw hl hr' ho
+  obtain ⟨c, hc, hn, he⟩ := hr' ho
+  exact total_logarithmic ((ho.eventually_nhds.mp hl).mono fun _ h => h.1)
+    ((ho.mp hw).mono fun _ h => h.1) hc hn he
+
+theorem fourth_hessian (hz : z ∈ ball (0 : ℂ) (S.disk k).small.r)
+    (ho : ∀ t, (S.disk k).point z ≠ (Y).prestable.marks t) (u v : B) :
+    hessian K (leafWeight fourMetric hx S k) u v (x, z) =
+      -hessian K (leafLog fourMetric hx S k) u v (x, z) := by
+  have hd := ball_subset_closedBall (ball_subset_ball (S.disk k).small_lt.le hz)
+  have he : ∀ᶠ p in 𝓝 (x, z), offSection hx S k p :=
+    eventually_all.mpr fun t => S.avoids_mark R₄ hx D₄ (atlas h₄) (atlas h₅) k hd t (ho t)
+  exact (fourth_hessian_near hx S k hz).self_of_nhds he u v
+
+end Drop
+end WP.AlgebraicGeometry.MarkedCurves.StableReal.Joint
