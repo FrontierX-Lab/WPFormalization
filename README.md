@@ -1,29 +1,54 @@
 # WPFormalization
 
-Lean 4 proofs for [*Uniform large-genus asymptotics of Weil–Petersson volumes*](https://arxiv.org/abs/2610.35492v5), version 5.
+Lean 4 formalization of [*Uniform large-genus asymptotics of Weil–Petersson volumes* (v5)](https://arxiv.org/abs/2610.35492v5).
 
-[Theorem 1.1](Papers/WP/MainResult.lean#L12) · [Results by paper number](docs/RESULTS.md) · [Verification and scope](docs/VERIFICATION.md) · [中文导读](docs/README.zh-CN.md)
+**G2 passed on 24 December 2026.** All **689** registered paper contributions were verified and all **138** proof obligations were resolved. An independent replay of the archived checks reproduced the [G2 result](audit/g2.json).
 
-**Stage two passed the project's G2 checks.** All 689 results classified as `paper_new` have status `VERIFIED`. The registry also contains 327 entries outside that set. The [G2 record](audit/g2.json) covers the registered checks. The [scope notes](docs/VERIFICATION.md) explain the manuscript revisions and the limits of the correspondence.
+[Main theorem](Papers/WP/MainResult.lean#L12) · [Results by paper number](docs/RESULTS.md) · [Verification and scope](docs/VERIFICATION.md) · [中文流程与验收结果](docs/README.zh-CN.md)
 
-## Read the proof
+## Main result
 
-Theorem 1.1 gives an expansion of the normalized Weil–Petersson volume at large genus, uniformly in the number of cusps. The factorial bound on the remainder yields an exponentially small error when the truncation order grows linearly with the genus.
+Theorem 1.1 gives a large-genus expansion of the normalized Weil–Petersson volume, uniformly in the number of cusps. The factorial remainder bound gives exponentially small error at truncation order ⌊tg⌋ for every sufficiently small fixed positive *t*. The exponential decay rate may depend on *t*.
 
-1. Read the [quantified statement](Papers/WP/Challenge/Main.lean#L16) for an intersection theory and a geometric model.
-2. Follow [the geometric construction](Papers/WP/Main.lean#L16) to see which objects realize those parameters.
-3. Inspect [`WP.actual_theorem_one_one`](Papers/WP/MainResult.lean#L12) and the [cutoff at ⌊tg⌋](Papers/WP/MainResult.lean#L18). The latter works for every sufficiently small positive `t`.
+The Lean statement below identifies the intersection theory and geometry used in the proof. The [linear cutoff theorem](Papers/WP/MainResult.lean#L18) gives the final assertion separately.
 
-## Check a checkout
+```lean
+theorem actual_theorem_one_one :
+    Papers.WP.Challenge.absoluteExpansion jointTheory jointGeometry :=
+  joint_absolute_expansion
+```
 
-Run these commands at the repository root. The first check uses Python 3.9+ and the files in this checkout. It checks the snapshot and recorded evidence without compiling Lean.
+## Formalization workflow
+
+1. **Register the statements.** Map paper labels to [targets](audit/targets.json) and record their [dependencies](audit/dependency-graph.json). The [result index](docs/RESULTS.md) links 26 theorems and 11 corollaries directly to Lean declarations.
+2. **Prove the parameterized results.** Stage one states the mathematical hypotheses explicitly. For Theorem 1.1, compare the [independent statement](Papers/WP/Challenge/Main.lean#L16) with the [parameterized proof](Papers/WP/Proof/Statements/V5/HigherOrder/GevreyOneStatements.lean#L213).
+3. **Construct the objects and apply the proofs.** Stage two proves the external inputs and checks that the interfaces use compatible objects. Follow the [geometric realization](Papers/WP/Main.lean#L16) to [`WP.actual_theorem_one_one`](Papers/WP/MainResult.lean#L12). The [application index](audit/application-locations.json) locates the corresponding results across the project.
+4. **Build and audit.** Compile the [recorded Lake targets](audit/build-targets.txt), check declaration axioms, and validate the [Verso blueprint](WPBlueprint/Blueprint.lean) against the dependency graph.
+5. **Run G2 and replay it.** The project checked the registry, proof inputs, build records and generated site. It then unpacked the delivery archive in a fresh directory and repeated the checks. The two records agree after excluding the working directory. See the [evidence summary](audit/evidence.json).
+
+## G2 acceptance results
+
+| Check | Recorded result | Evidence |
+| --- | --- | --- |
+| Paper contributions | 689 of 689 marked `VERIFIED` | [Targets](audit/targets.json) |
+| Proof obligations | 138 of 138 resolved, including 101 external inputs | [Obligations](audit/obligations.json) |
+| Declaration audit | 1,830 checked, no `sorryAx` or custom axioms found | [Axioms](audit/axioms.json) |
+| Lean build and source scan | 1,062 build targets passed, 46,872 files scanned with no reported placeholders | [Build and scan](audit/evidence.json) |
+| Blueprint and registry | Graph validated for 1,016 targets and 3,753 dependency edges | [G2 record](audit/g2.json) |
+| Final gate | No errors, warnings or failures. All three review queues were empty. | [G2 record](audit/g2.json) |
+
+**Scope.** The registry contains a further 327 entries outside the `paper_new` set. They retain status `INCOMPLETE` and include definitions, literature references and items pending review. The formalization follows the revised manuscript and the authors’ 1 December 2026 correction to Appendix V.4. The [scope notes](docs/VERIFICATION.md) explain the Huang estimates, the fixed-genus error rate and the limits of the comparisons in Appendices M, N and V.
+
+## Verify a checkout
+
+Run the following from the repository root with Python 3.9 or later. The first command checks 47,266 file hashes, seven checkpoint inputs, registry links, recorded axioms and declaration locations offline. The second locates Theorem 1.1.
 
 ```sh
 python3 scripts/check_release.py
-python3 scripts/lookup.py 1.1
+python3 scripts/lookup.py v5:thm:intro-absolute
 ```
 
-For a Lean build, use elan with the [pinned toolchain](lean-toolchain) and [dependency revisions](lake-manifest.json). The first build needs network access and substantial local storage.
+To compile the main theorem and inspect its axiom dependencies, use elan with the pinned [Lean 4.34.1 toolchain](lean-toolchain) and [dependency revisions](lake-manifest.json). The first build needs network access and substantial disk space.
 
 ```sh
 lake exe cache get
@@ -39,23 +64,17 @@ LEAN
 | Goal | Command |
 | --- | --- |
 | Compile the paper library | `lake build Papers.WP` |
-| Compile the 1,062 targets in the archived build list | `python3 scripts/check_release.py --build` |
+| Rebuild the 1,062 archived targets | `python3 scripts/check_release.py --build` |
 | Compile the Verso blueprint | `lake build WPBlueprint` |
 | Check the vendored Jordan–Schönflies sources | `python3 scripts/check_planar_jordan_vendor.py` |
 
-Bare `lake build` selects only the shared default libraries. Rebuilding the recorded targets is one part of the original [verification process](docs/VERIFICATION.md).
+Bare `lake build` selects only the shared default libraries. The full G2 replay also uses the archived verification scripts, original receipts and rendered site. This repository provides the proof sources, build inputs and recorded evidence. The [verification guide](docs/VERIFICATION.md) describes the scope of each check.
 
 ## Source map
 
-| Location | Contents |
-| --- | --- |
-| [Papers/WP/Proof](Papers/WP/Proof) | Proof modules, geometric realizations and applications |
-| [Common](Common) and [Math](Math) | Shared infrastructure and mathematical libraries |
-| [WPBlueprint](WPBlueprint/Blueprint.lean) | Verso chapters and dependency references |
-| [WPFormalization](WPFormalization) | Compatibility imports for earlier names. See [module migration](MIGRATION.md). |
-| [audit](audit) | Targets, declarations, obligations, dependencies, source hashes and recorded checks |
-| [Vendor](Vendor/README.md) | Adapted upstream Lean sources with attribution and licenses |
+- [Papers/WP/Proof](Papers/WP/Proof) contains the paper proofs, geometric constructions and applications.
+- [Common](Common) and [Math](Math) provide shared infrastructure and mathematical libraries.
+- [WPFormalization](WPFormalization) provides compatibility imports. See the [module map](MIGRATION.md).
+- [audit](audit) contains the declaration registry, dependency graph, source hashes and verification records.
 
-The [earlier v3 stage-one snapshot](https://github.com/FrontierX-Lab/WPFormalization/tree/a4cbfea43f77f03170195cdf3518333b8576f5c2) is preserved in Git history. This branch contains the v5 buildable snapshot, its verification data and reading guides. Paper attachments, generated sites and local build products are omitted.
-
-See the [repository license](LICENSE) and the [third-party notices](Vendor/README.md).
+See the [repository license](LICENSE) and [third-party notices](Vendor/README.md).
