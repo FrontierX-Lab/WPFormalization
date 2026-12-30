@@ -2,6 +2,8 @@
 
 [Project overview](../README.md) · [Result index](RESULTS.md) · [G2 receipt](../audit/g2.json)
 
+The authors posted [arXiv v6](https://arxiv.org/abs/2610.35492v6) on 28 December 2026, four days after G2. The [result index](RESULTS.md) uses the numbering and pages of the reviewed manuscript. Target IDs and Lean module names retain their original `v5` and `V5` prefixes so the archived checks remain reproducible.
+
 The proof snapshot comes from commit `75e801b2c66b97fb667348e6871804986cc84773` of the working project. The publication commit has its own Git history. The [evidence summary](../audit/evidence.json) records the archive digest, the original receipt and replay digests, the manuscript fingerprints and the recorded build and scan results. The original and replayed G2 records agree after removing the working directory.
 
 ## What passed

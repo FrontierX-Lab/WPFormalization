@@ -1,8 +1,8 @@
 # WPFormalization 形式化流程与 G2 验收结果
 
-本仓库保存了论文 [《Uniform large-genus asymptotics of Weil–Petersson volumes》第五版](https://arxiv.org/abs/2610.35492v5) 的 Lean 4 形式化成果。
+本仓库收录了论文 [《Uniform large-genus asymptotics of Weil–Petersson volumes and phase transitions of random hyperbolic surfaces》第六版（v6）](https://arxiv.org/abs/2610.35492v6) 中相关结果的 Lean 4 形式化证明。
 
-**2026 年 12 月 24 日，G2 验收和独立解压复验均通过。** 689 项论文新结论全部核验通过，138 项证明义务全部解决。详见 [G2 回执](../audit/g2.json)和[构建、扫描及复验记录](../audit/evidence.json)。
+**2026 年 12 月 24 日，G2 验收和独立解压复验均通过。** 验收依据的是[第六版发布前的送审稿](VERIFICATION.md)。689 项论文新结论全部核验通过，138 项证明义务全部解决。详见 [G2 回执](../audit/g2.json)和[构建、扫描及复验记录](../audit/evidence.json)。
 
 ## 从论文到 Lean
 
@@ -33,7 +33,7 @@ HUANG 逐点估计适用于同一实际带边界几何族。固定亏格体积�
 
 ```sh
 python3 scripts/check_release.py
-python3 scripts/lookup.py v5:thm:intro-absolute
+python3 scripts/lookup.py thm:intro-absolute
 python3 scripts/lookup.py U.4
 ```
 

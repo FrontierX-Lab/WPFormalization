@@ -1,8 +1,8 @@
 # WPFormalization
 
-Lean 4 formalization of [*Uniform large-genus asymptotics of Weil–Petersson volumes* (v5)](https://arxiv.org/abs/2610.35492v5).
+Lean 4 formalization of results from [*Uniform large-genus asymptotics of Weil–Petersson volumes and phase transitions of random hyperbolic surfaces* (v6)](https://arxiv.org/abs/2610.35492v6).
 
-**G2 passed on 24 December 2026.** All **689** registered paper contributions were verified and all **138** proof obligations were resolved. An independent replay of the archived checks reproduced the [G2 result](audit/g2.json).
+**G2 passed on 24 December 2026.** The checks covered the [manuscript reviewed before the v6 release](docs/VERIFICATION.md). All **689** registered paper contributions were verified and all **138** proof obligations were resolved. An independent replay of the archived checks reproduced the [G2 result](audit/g2.json).
 
 [Main theorem](Papers/WP/MainResult.lean#L12) · [Results by paper number](docs/RESULTS.md) · [Verification and scope](docs/VERIFICATION.md) · [中文流程与验收结果](docs/README.zh-CN.md)
 
@@ -45,7 +45,7 @@ Run the following from the repository root with Python 3.9 or later. The first c
 
 ```sh
 python3 scripts/check_release.py
-python3 scripts/lookup.py v5:thm:intro-absolute
+python3 scripts/lookup.py thm:intro-absolute
 ```
 
 To compile the main theorem and inspect its axiom dependencies, use elan with the pinned [Lean 4.34.1 toolchain](lean-toolchain) and [dependency revisions](lake-manifest.json). The first build needs network access and substantial disk space.
